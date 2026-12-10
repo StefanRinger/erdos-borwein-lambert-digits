@@ -1,0 +1,21 @@
+\subsection{A model example}\label{sec:example}
+For $\alpha_2(\omega)$, the word after position $m$ is read from
+$\sum_{j\ge1}\omega(m+j)2^{-j}$ modulo one. A single prime-factor
+count has fluctuations of order $\sqrt{\log\log m}$, but this alone
+does not control a word: neighboring coefficients and carries are
+coupled. The useful sample reads many words at once, at
+$m_d=\lceil n/d\rceil$. Writing
+$n+t_d+dj=d(m_d+j)$, with $t_d=dm_d-n$, identifies the shared
+source offsets. Once the small-prime residue is fixed, the central
+prime-factor counts at these offsets have the independent model of
+Lemma~\ref{lem:model}. The omitted prime information is retained,
+with its entropy charged only at offsets actually read.
+
+A site belonging to only one dilation can then reveal many possible
+values without disturbing the other words. Lemma~\ref{lem:tower}
+turns separated possible contributions into a small word atom, and
+Proposition~\ref{prop:frame} subtracts the entropy cost of the
+remainder. Truncation pays for the carries. The resulting word
+entropy approaches its maximum; Lemma~\ref{lem:deficit} turns this
+into normality. The same separation is achieved by exchanges of
+size classes for multiplicative coefficients.

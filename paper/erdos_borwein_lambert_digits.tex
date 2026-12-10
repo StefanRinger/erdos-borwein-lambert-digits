@@ -1,0 +1,103 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,longtable}
+\usepackage{microtype,tikz,url}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Erd\H{o}s--Borwein constant and the digits of Lambert series},pdfauthor={Stefan Ringer},pdfcreator={}}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gp}{\mathfrak d}
+\newcommand{\xb}{x_{\mathrm b}}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\title[The Erd\H{o}s--Borwein constant and the digits of Lambert series]{The Erd\H{o}s--Borwein constant\\
+and the digits of Lambert series}
+\author[Stefan Ringer]{Stefan Ringer}
+\thanks{This paper was prepared with substantial assistance from the AI systems Claude Fable 5.2 (Anthropic), GPT 6.2 Astra (OpenAI) and Gemini 4 Neon (Google DeepMind), which drafted most of the text and proofs and the Lean formalization under the author's direction. The author takes full responsibility for the content. The proofs are accompanied by a Lean formalization; see Appendix~\ref{app:formalization}.\nopunct}
+\date{}
+\begin{abstract}
+The Erd\H{o}s--Borwein constant $E(2)$ is not simply normal in
+base two. Every binary word has positive natural frequency, but
+zero has frequency in
+$[0.50754291,0.50754579]$, disproving the equidistribution assertion
+in Bailey--Crandall's Conjecture~5.3. Yet $\sum_p(2^p-1)^{-1}$ is
+normal in base two. For every Pisot base $\beta>1$, $E(\beta)=\sum_{n\ge1}(\beta^n-1)^{-1}$ is normal
+in base $\beta$ exactly when $\beta$ is not a power of two.
+Thus $E(10)$ is normal in base ten. In the golden base $\phi=(1+\sqrt5)/2$,
+the Fibonacci and Lucas sums
+$\sum_{n\ge1}1/F_n$, $\sum_p1/F_p$ and $\sum_p1/L_p$ are normal.
+The latter two lie outside $\mathbb Q(\sqrt5)$.
+
+For nonnegative integer-valued additive $w$ with $w(p)=1$ at every
+prime, the number of representations $m=n+w(n)$ has a Poisson$(1)$
+limit for $m$ uniform on $\{1,\ldots,X\}$. For $n+\omega(n)$ we prove
+the linear repeated-value asymptotics conjectured by
+Erd\H{o}s--Pomerance--S\'ark\"ozy and determine their constants.
+For every fixed integer $b\ge1$, as $x\to\infty$ through all real values,
+$\#\{n\le x:\omega(n)=\omega(n+b)\}\sim x/(2\sqrt{\pi\log\log x})$.
+
+Most proofs model counts of intermediate prime divisors at nearby
+integers by independent Poisson variables. Carrying gives the explicit
+digit law of $E(2)$, and related counts without carries give the
+representation law. Both also use a quantitative two-point estimate.
+Sufficient scatter in the coefficients gives normality.
+For integers $a,B\ge2$ and $G:\mathbb Z_{\ge0}\to\mathbb Z_{\ge0}$
+with $G(0)=1$, $G(1)=a$ and $G(v)\le K^v$ for fixed $K\ge2$,
+$\sum_{n\ge1}B^{-n}\prod_pG(v_p(n))$ is normal in base $B$ exactly
+when $a$ and $B$ are multiplicatively independent.
+We classify ideal Lambert series over number fields and locate a
+normality threshold for prime-factor profiles at scale $\sqrt{\log\log n}$.
+All theorems, propositions and corollaries in the main text are
+formally verified in Lean~4.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{sections/introduction}
+\input{sections/arithmetic_framework}
+\input{sections/counting_example}
+\input{sections/binary_digit_laws}
+\input{sections/representations}
+\input{sections/independent_bases}
+\input{sections/resonance}
+\input{sections/pisot_bases}
+\input{sections/profile_criterion}
+\input{sections/applications}
+\clearpage
+\appendix
+\input{sections/auxiliary_estimates}
+\input{sections/counting_proofs}
+\input{sections/correlation}
+\input{sections/carry_certificates}
+\input{sections/two_point_estimate}
+\input{sections/normality_proofs}
+\input{sections/partial_primes_and_ideals}
+\input{sections/formalization}
+\input{sections/references}
+\end{document}

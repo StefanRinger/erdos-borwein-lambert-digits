@@ -1,0 +1,576 @@
+\subsection{Binary laws for non-Galois fields}\label{app:fields-binary}
+
+For the remaining binary case the prime exponents need not be equal.
+Their fixed-point polynomial identifies every possible resonance.
+The only additional resonance is a quadratic character; its marked
+period mean is zero.  A one-sided sum over completely split primes
+handles the case in which the polynomial vanishes at $-1$ without
+giving a character.  The finite counting theorem then gives the
+same phase-dependent Poisson laws as for a single prime exponent.
+
+Let $K$ be non-Galois, let $L$ be its Galois closure, and write
+$G=\operatorname{Gal}(L/\mathbb Q)$ and
+$\mathcal X=\operatorname{Hom}(K,L)$.  Suppose
+\[
+ 1+\#\mathcal X^\sigma=2^{k(\sigma)}\quad(\sigma\in G).
+\]
+The action is faithful and transitive, and
+$[K:\mathbb Q]=2^s-1$ for an integer $s\ge2$.  Put
+\[
+ \begin{gathered}
+ d_j=|G|^{-1}\#\{\sigma:k(\sigma)=j\},\qquad
+ P(z)=\sum_{j=0}^s d_jz^j,\\
+ g=\gcd\{j\ge1:d_j>0\},\qquad
+ \epsilon(\sigma)=(-1)^{k(\sigma)}.
+ \end{gathered}
+\]
+Choose a finite $S_0$ containing $2$ and the ramified primes of $L$.
+At every prime, including those in $S_0$, use the actual local values
+\[
+ e_p(v)=v_2(g_K(p^v)),\qquad u_p(v)=2^{-e_p(v)}g_K(p^v).
+\]
+Thus $g_K(n)=2^{\varkappa(n)}U(n)$ with $U(n)$ positive and odd, and
+$\mathsf h(n)=n-\varkappa(n)$.  The ideal count
+\eqref{galois:localbound} gives
+\begin{equation}\label{eq:fields-binary-local}
+ 0\le e_p(v)\le sv,\qquad 1\le u_p(v)\le(v+1)^{[K:\mathbb Q]},
+ \qquad (e_p(1),u_p(1))=(k({\rm Frob}_p),1)\quad(p\notin S_0).
+\end{equation}
+For odd $u$ and $\phi\bmod g$ define
+\[
+ \pi^\infty_{u,\phi}
+ =d\{n:U(n)=u,\ \varkappa(n)-n\equiv\phi\pmod g\},\qquad
+ \pi_{\gamma,\phi}=\sum_{u\equiv\gamma\;(2^R)}\pi^\infty_{u,\phi}.
+\]
+These are natural densities.  Indeed, outside $S_0$ a prime of
+valuation one contributes one to $U$ and a multiple of $g$ to
+$\varkappa$.  The finite-cutoff proof of
+Lemma~\ref{lem:res-local-densities} therefore applies to the mark
+and this phase.  Its divisor majorant also gives
+\begin{equation}\label{eq:fields-mark-moment}
+ \sum_{u,\phi}\pi^\infty_{u,\phi}=1,\qquad
+ \sum_{u,\phi}u\pi^\infty_{u,\phi}<\infty,
+ \qquad \sum_{n\le x}U(n)\ll_K x.
+\end{equation}
+
+\begin{lemma}[The binary spectrum]\label{lem:fields-spectrum}
+Put $F(\theta)=1-\Re P(e(\theta))$ and
+\[
+ \mathcal R=\{\theta\in\mathbb T:
+       \sigma\mapsto e(\theta k(\sigma))\text{ is a character of }G\}.
+\]
+Then $d_0>0$, $d_s=1/|G|$, $P$ has no unit-circle zero except
+possibly $-1$, and
+\[
+ F(\theta)\gg_G\operatorname{dist}(\theta,g^{-1}\mathbb Z)^2.
+\]
+If $P(-1)=0$, then $g=1$ and $s$ is even.
+The following four cases are disjoint and exhaustive:
+\[
+\begin{array}{c|l|c}
+ &\text{condition}&\mathcal R\\\hline
+ \mathrm I&g=1,\ P(-1)\ne0&\{0\}\\
+ \mathrm {II}&\epsilon\text{ is a nontrivial character}&\{0,1/2\}\\
+ \mathrm {III}&g\ge2&g^{-1}\mathbb Z/\mathbb Z\\
+ \mathrm {IV}&P(-1)=0,\ \epsilon\text{ is not a character}&\{0\}.
+\end{array}
+\]
+In case \textup{II}, $\ker\epsilon$ is transitive, $k=1$ outside
+that kernel, and $k$ is even on it.
+\end{lemma}
+
+\begin{proof}
+Burnside's lemma gives $\sum_j2^jd_j=2$, whence
+$d_0=\sum_{j\ge2}(2^j-2)d_j>0$; faithfulness gives $d_s=1/|G|$.
+For $z=e^{it}$,
+\[
+ |P(z)|\ge|\Im(\bar zP(z))|
+ \ge\left(d_0-\sum_{j\ge2}(j-1)d_j\right)|\sin t|
+ \ge\tfrac12d_0|\sin t|.
+\]
+Here $|\sin(lt)|\le l|\sin t|$ and $2(j-1)\le2^j-2$;
+$P(1)=1$ excludes the other endpoint.  The nonnegative summands
+of $F$ vanish together exactly when $g\theta\in\mathbb Z$.
+Near these points the $j=s$ term is bounded below by a positive
+constant times the squared distance; compactness treats the rest.
+
+An element and its inverse have equal fixed-point counts.
+A character in the definition of $\mathcal R$ is consequently
+real, so $2g\theta\in\mathbb Z$.  The only possible extra character
+is $(-1)^{k/g}$.  If it has kernel $H$ of index two and $H$ has
+$b$ orbits, then
+\[
+ |G\setminus H|^{-1}\sum_{\sigma\notin H}\#\mathcal X^\sigma=2-b\le1.
+\]
+For $g\ge2$ every summand is at least three, a contradiction.
+For $g=1$ every summand is at least one, forcing $b=1$ and $k=1$
+throughout the coset.  This proves all assertions about characters.
+If $P(-1)=0$, the odd exponents have mass $1/2$.  Writing
+$a=\sum_{j\ge3,\ j\ {\rm odd}}d_j$, Burnside gives
+$1\ge d_1+7a=1/2+6a$, so $d_1\ge5/12$ and $g=1$.
+
+It remains to exclude odd $s$.  For every odd $s\ge3$ there is an
+odd prime $l$ with $\operatorname{ord}_l(2)=s$.  Here is the elementary
+special case needed.  The cyclotomic product gives
+$\Phi_s(2)\ge(5/12)2^{\varphi(s)}$: the omitted negative factors
+only increase it, and
+$\prod_{d\ge1,\ d\ {\rm odd}}(1-2^{-d})\ge(1/2)(1-1/6)=5/12$.
+For $l\mid\Phi_s(2)$ put $r=\operatorname{ord}_l(2)$.  If $r<s$,
+M\"obius inversion and
+$v_l(2^{ru}-1)=v_l(2^r-1)+v_l(u)$ give
+\[
+ v_l(\Phi_s(2))=
+ \sum_{u\mid s/r}\mu((s/r)/u)
+       \bigl(v_l(2^r-1)+v_l(u)\bigr)
+ =\ind_{\{s/r\text{ is a positive power of }l\}}.
+\]
+Since $r\mid l-1$, an imprimitive prime is the largest prime divisor
+$p$ of $s$ and occurs only once.  But $\Phi_s(2)>p$: for $p\ge5$
+use $\varphi(s)\ge p-1$, while for $p=3$ use $\Phi_3(2)=7$ or
+$\varphi(s)\ge6$.  A primitive prime therefore exists.
+Choose $\tau\in G$ of order $l$.  Its fixed count is divisible by
+$l$, so $k(\tau)$ is $0$ or $s$; faithfulness excludes $s$.
+Every orbit of $\tau$ thus has length $l$.  For
+$\sigma\in C_G(\tau)$ its fixed set is a union of these orbits;
+the same argument makes $k(\sigma)=0$ unless $\sigma=1$.
+Conjugation by $\tau$ on $\{\sigma:k(\sigma)\text{ odd}\}$ has
+exactly one fixed element, the identity.  Its size is $1\bmod l$,
+whereas balance would make twice its size $|G|\equiv0\bmod l$.
+This contradiction proves that $s$ is even.
+\end{proof}
+
+\begin{lemma}[A one-sided split-prime bound]\label{lem:fields-split-sign}
+Fix a Galois field $L/\mathbb Q$. There is a finite set $S_L$ of primes
+such that every primitive quadratic character $\chi$ whose conductor
+$q$ is not supported on $S_L$ satisfies, uniformly for $z\ge3$,
+\begin{equation}\label{eq:fields-split-sign}
+ \sum_{\substack{p\le z\\p\text{ splits completely in }L}}
+       \frac{\chi(p)}p\le C_L(1+\log\log(3q)).
+\end{equation}
+The bound is one-sided.
+\end{lemma}
+
+\begin{proof}
+The useful cancellation is over complete lattice cubes, in the fixed
+field $L$.  Put $d_L=[L:\mathbb Q]$.  Choose integral ideals
+$\mathfrak b$ representing the inverse ideal classes, put
+$b=N\mathfrak b$, and let $S_L$ contain $2$, the ramified primes,
+and all prime divisors of these finitely many $b$.
+Only finitely many primitive quadratic conductors are supported on
+$S_L$: their odd parts are squarefree and their $2$-parts divide eight.
+For any other conductor choose $r\mid q$, $r\notin S_L$.
+For each $\mathfrak b$, with $M=qb$, there is a totally positive
+$\beta\in\mathcal O_L$ with $(N\beta,M)=1$ and $\chi(N\beta)=-1$.
+Indeed $\mathcal O_L/r$ is a product of finite fields, whose product
+norm maps its units onto $\mathbb F_r^\times$.  Prescribe nonsquare
+norm there and $\beta=1\bmod(M/r)\mathcal O_L$; CRT applies because
+$v_r(M)=1$.  Adding a sufficiently large positive multiple of $M$
+makes every real embedding positive.
+
+We claim
+\begin{equation}\label{eq:fields-ideal-cancellation}
+ A_\chi(x):=\sum_{N\mathfrak a\le x}\chi(N\mathfrak a)
+       \ll_L q^{d_L}+q x^{1-1/d_L}
+       \quad\text{in absolute value}.
+\end{equation}
+In the class of $\mathfrak b^{-1}$ write
+$\mathfrak a=(\alpha)\mathfrak b^{-1}$, with
+$0\ne\alpha\in\mathfrak b$ modulo units.  Use a bounded half-open
+fundamental parallelotope for the logarithms of units
+\cite[Theorem~4.4, Proposition~5.8 and Theorem~5.9]{MilneANT}.
+In each sector of fixed real signs, representatives with
+$|N\alpha|\le bx$ form a dilation by $(bx)^{1/d_L}$ of a fixed
+bounded region. Across all sign sectors, each ideal is counted
+$|\mu(L)|$ times.
+To see its boundary regularity, put
+$l_i=\log|\alpha^{(i)}|-d_L^{-1}\log|N\alpha|$ and parametrize
+the embedding moduli by $t e^{l_i}$, $0\le t\le1$, with $l$ in
+the closed parallelotope and the complex arguments in $[0,2\pi]$.
+The cap, parallelotope faces, argument seams and origin are finitely
+many Lipschitz images of dimension at most $d_L-1$.
+
+On each sign sector the weight is the restriction of the periodic
+function $\alpha\mapsto\chi(\pm N\alpha/b)$ on
+$\mathfrak b/M\mathfrak b$.  Changing $\alpha$ by $M\mathfrak b$
+preserves $N\alpha$ modulo $qb$; the quotient is integral.
+Multiplication by $\beta$ permutes this quotient and changes the
+weight's sign, so its complete sum is zero.  Tile a fixed lattice
+basis by cubes of side $M$.  Complete cubes therefore contribute
+zero.  At most
+$O_L(1+(x^{1/d_L}/M)^{d_L-1})$ cubes meet the dilated boundary:
+subdivide each Lipschitz parameter box at mesh
+$\min(1,M/(bx)^{1/d_L})$.  Their total contribution is
+$O_L(M^{d_L}+Mx^{1-1/d_L})$.  Sum over sign sectors and ideal
+classes and divide by $|\mu(L)|$ to obtain
+\eqref{eq:fields-ideal-cancellation}.
+
+For $1<\sigma\le2$ the Euler product of
+$\mathcal L_\chi(\sigma)=\sum_{\mathfrak a}
+\chi(N\mathfrak a)(N\mathfrak a)^{-\sigma}$ has positive factors.
+Split at $x_1=(3q)^{2d_L}$.  The absolute initial sum is at most
+$e\zeta_L(1+1/\log x_1)\le e\zeta(1+1/\log x_1)^{d_L}
+\ll_L(1+\log q)^{d_L}$; partial summation using
+\eqref{eq:fields-ideal-cancellation} bounds the tail by
+$O_L(q^{d_L}/x_1+q x_1^{-1/d_L})=O_L(1)$.
+Consequently $\log\mathcal L_\chi(\sigma)
+\le C_L(1+\log\log(3q))$.
+Higher prime-ideal powers and residue degrees at least two have
+bounded total contribution in its logarithmic Euler series.  As $L$
+is Galois, its degree-one primes give
+\[
+ d_L\sum_{p\text{ split in }L}\chi(p)p^{-\sigma}
+       =\log\mathcal L_\chi(\sigma)+O_L(1).
+\]
+At $\sigma=1+1/\log z$, the bounded Abel-to-harmonic comparison
+used for \eqref{galois:mertens}, applied in absolute value to the
+removed terms, proves \eqref{eq:fields-split-sign}.
+\end{proof}
+
+\begin{proposition}[Distance outside the resonances]\label{prop:fields-distance}
+Put $\lambda=\log\log X$, $T=\lambda^{1/4}$ and
+$Q_X=(\log X)^{1/125}$.  If
+$\operatorname{dist}(\theta,\mathcal R)\ge T^{-1}$, every normalized
+$1$-bounded multiplicative $f$ with
+$f(p)=e(\theta k({\rm Frob}_p))$ for $p\notin S_0$, $p\le X^2$,
+satisfies
+\[
+ M(f;X^2,Q_X)\gg_K\sqrt\lambda.
+\]
+The constant and threshold may depend on $K$, and the estimate is
+uniform in $f,\theta$ and the competing twists.
+\end{proposition}
+
+\begin{proof}
+Fix $h(p)=\chi(p)p^{it}$, $q\le Q_X$, $|t|\le X^2$, and write
+$D_{\mathcal B}(f,h)^2=\sum_{p\in\mathcal B}|f(p)-h(p)|^2/(2p)$ on blocks avoiding
+$qS_0$.  This is the squared distance; $D_{\mathcal B}$ obeys the triangle
+inequality.  On the first or second block of Lemma~\ref{as:twists},
+according as $\chi$ is nonprincipal or $|t|\ge10\lambda$, or
+$\chi$ is principal and $(\log X)^{-1/2}\le|t|<10\lambda$,
+the twist sum is $O(1)$ and the mass $m_{\mathcal B}$ is at least
+$\lambda/4-O(1)$.
+The class masses from \eqref{eq:fields-prime-mass} give, with a
+nonnegative $E_X=o_K(\lambda)$ independent of $\theta$,
+\[
+ D_{\mathcal B}(f,h)^2\ge
+   \frac{[m_{\mathcal B}|P(e(\theta))|-E_X]_+^2}{2m_{\mathcal B}}.
+\]
+This is $\gg_K\lambda$ outside $|\theta-1/2|<\delta_1$, where
+$\delta_1=1/(4s)$ in case II and $\delta_1=\delta_0$ in case IV,
+and everywhere in cases I and III. The fixed $\delta_0>0$ is chosen below.
+For the remaining principal twists, $|t|<(\log X)^{-1/2}$, use
+$I_0=(Q_X,\exp((\log X)^{1/4})]$.
+Its mass is $m_0=\lambda/4-O(\log\lambda)$, and each nonempty
+class has mass at least $d_jm_0/2$ eventually.  Nonnegativity gives
+\[
+ D_{I_0}(f,h)^2\ge\tfrac12m_0F(\theta)-1
+       \ge c_K\lambda\operatorname{dist}(\theta,g^{-1}\mathbb Z)^2-1.
+\]
+This is $\gg_K\sqrt\lambda$ outside the stated arcs.
+
+In case II put $\theta=1/2+\delta$, $|\delta|\le1/(4s)$.
+For the large-twist block write
+$M_j=\sum_{p\in\mathcal B,k({\rm Frob}_p)=j}p^{-1}$.
+The identity in Lemma~\ref{lem:fields-spectrum} gives
+$M_0-\sum_{j\ge2}(j-1)M_j\ge d_0m_{\mathcal B}/3$ eventually.
+Taking the imaginary part after multiplication by $e(-\theta)$,
+\[
+ \left|\sum_{p\in\mathcal B}f(p)/p\right|
+       \ge(d_0/3)m_{\mathcal B}|\sin(2\pi\theta)|.
+\]
+Subtract the $O(1)$ twist sum and apply Cauchy--Schwarz.
+For $|\delta|\ge T^{-1}$ the resulting squared distance is
+$\gg_K m_{\mathcal B}T^{-2}\gg_K\sqrt\lambda$.
+
+In case IV it remains to treat $|\delta|\le\delta_0$, for a
+sufficiently small fixed $\delta_0>0$.
+If $\chi^2$ is nonprincipal or
+$2|t|\ge(\log X)^{-1/2}$, choose the block for $\chi^2p^{2it}$.
+When $X^2<|2t|\le2X^2$, use Lemma~\ref{as:twists} at
+$X'=\sqrt2X$ and return to the original first block; Mertens'
+estimate bounds the endpoint change by $O(1)$.
+Thus $D_{\mathcal B}(\bar h,h)^2\ge m_{\mathcal B}-O(1)$, while
+$D_{\mathcal B}(f,\bar f)^2\le8\pi^2s^2\delta_0^2m_{\mathcal B}$.
+Choose $\delta_0$ to make the latter at most $m_{\mathcal B}/16$.
+The inequality
+$D_{\mathcal B}(\bar h,h)\le2D_{\mathcal B}(f,h)+D_{\mathcal B}(f,\bar f)$ proves
+$D_{\mathcal B}(f,h)^2\gg_K\lambda$.
+
+Otherwise $\chi$ is real and $2|t|<(\log X)^{-1/2}$.
+The principal character was treated on $I_0$.
+Write any other $\chi$ as the character induced from the primitive
+quadratic $\chi_F$.  If $F\subseteq L$, its sign is a character
+$\psi_F$ of $G$; since $\epsilon$ is not a character, the set
+$\epsilon\psi_F=-1$ is nonempty and has positive harmonic density.
+The required joint masses follow from the same zeta-pole argument
+as \eqref{eq:fields-prime-mass}: the $G$-set
+$\mathcal X^j\times G/\ker\psi_F$ has fixed-point count
+$(\#\mathcal X^\sigma)^j(1+\psi_F(\sigma))$, and interpolation
+isolates each pair of values.
+On this set in $I_0$, the distance numerator is at least one
+when $2\pi s\delta_0\le1/2$, giving $\gg_K\lambda$.
+
+Finally let $F\not\subseteq L$.  By
+Lemma~\ref{lem:fields-spectrum}, $s$ is even.  Among the split
+primes of $L$ in $I_0$, Lemma~\ref{lem:fields-split-sign} bounds
+the signed mass from above by $C_L\log\lambda$, uniformly for
+$q_F\le Q_X$, after deleting primes below $Q_X$.
+Their total mass is $\lambda/(4|G|)+o_K(\lambda)$.
+Hence those with $\chi_F(p)=-1$ have mass
+$\lambda/(8|G|)+o_K(\lambda)$ as a lower bound.
+For the finitely many excluded characters use instead
+\eqref{galois:mertens} for the fixed fields $L$ and $LF$:
+split primes of $L$ with $\chi_F=-1$ are exactly the split primes
+of $L$ which do not split in $LF$, up to finitely many primes,
+and $[LF:L]=2$.  The same lower bound follows.
+At these primes $k({\rm Frob}_p)=s$ and the numerator is
+$1+\cos(2\pi s\delta-t\log p)\ge1$ for large $X$.
+This completes the proof without a uniform prime-ideal theorem
+for varying fields.
+\end{proof}
+
+\begin{theorem}[Binary non-Galois Lambert series]\label{thm:fields-binary}
+With the data above, for every $\psi\bmod g$ the law of
+$\{2^mE_K(2)\}$, with $m$ uniform on
+$(Y,2Y]\cap(\psi+g\mathbb Z)$, converges to
+\begin{equation}\label{eq:fields-binary-law}
+ \mu_\psi=\mathcal L\left(
+  \left\{\sum_{j\ge1}2^{-j}\sum_{u\ {\rm odd}}uP_{j,u}^{(\psi)}\right\}\right),
+ \qquad
+ P_{j,u}^{(\psi)}\sim
+       \operatorname{Pois}(g\pi^\infty_{u,-(\psi+j)\bmod g})
+ \quad\text{independently}.
+\end{equation}
+The same limit holds on prefixes in that phase.
+Each $\mu_\psi$ is atomless, charges every open arc, and has
+$\widehat\mu_\psi(1)\ne0$.
+Every binary word $w$ has conditional natural frequency
+$\mu_\psi(I_w)$ in this phase and overall natural frequency
+$g^{-1}\sum_\psi\mu_\psi(I_w)$; both frequencies are positive.
+In particular $E_K(2)$ is not normal in base two or in any
+base $2^a$, $a\ge1$.
+\end{theorem}
+
+\begin{proof}
+The collision calculation supplies exactly the target square sum
+in the finite counting theorem.  We check the two points affected
+by varying prime exponents: the low-frequency means and the
+phase of a source's landing cell.
+
+\emph{Collision means.}
+Fix $R$, an odd class $\gamma\bmod2^R$, and put
+$F_\gamma(n)=\ind_{U(n)\equiv\gamma\;(2^R)}$.
+Let $C_\gamma(X)$ count, divided by $X$, unordered pairs of
+distinct sources in $(X,2X]$ of mark $\gamma$ and equal height.
+We claim
+\begin{equation}\label{eq:fields-collision}
+             2C_\gamma(X)\longrightarrow
+                        g\sum_{\phi\bmod g}\pi_{\gamma,\phi}^2.
+\end{equation}
+The large-gap and endpoint estimates in the proof of
+Proposition~\ref{prop:res-collision-upper} use only
+$0\le\varkappa(n)\le s\Omega(n)$.  Thus
+\eqref{eq:res-pair-fourier} holds with $\mathsf r=1$ and
+$H=\lceil\lambda^2\rceil$, $\lambda=\log\log X$.
+Use the cutoff and kernel \eqref{eq:res-kernel} at
+$T=\lambda^{1/4}$, translated to each $a\in\mathcal R$.
+On their complement Proposition~\ref{prop:fields-distance} and
+Proposition~\ref{prop:AS-distance}, with
+$L_0=\lambda^A$, $A>\max(300,4/\tau)$, give $o(1)$ after
+summing the $O(H)$ gaps.  The mark expansion has absolute
+coefficient sum one; its multiplicative tests
+$\xi(U(n))e(\pm\theta\varkappa(n))$ have the prescribed prime
+values.  Prefix subtraction and translation cover both signs of
+the gap, within the endpoint range of the distance criterion.
+
+At a center $a$, set
+$G_a(n)=F_\gamma(n)e(a(\varkappa(n)-n))$.
+That arc contributes
+\[
+ \sum_{0<|b|\le H}
+  \left\langle\overline{G_a(n)}G_a(n+b)
+       K_T(\varkappa(n+b)-\varkappa(n)-b)\right\rangle_X.
+\]
+For $a\in g^{-1}\mathbb Z$, $G_a$ has the fixed periodic
+approximants used for the densities.  In case II the additional
+center $a=1/2$ has mean zero, as follows on all sources.
+Let $\Delta$ be the discriminant of the quadratic field
+$L^{\ker\epsilon}$ and define the completely multiplicative sign
+$\chi^*(p)=\chi_\Delta(p)$ off $\Delta$, $\chi^*(p)=1$ on $\Delta$.
+Then, with $n_\Delta=\prod_{p\mid\Delta}p^{v_p(n)}$,
+\[
+ (-1)^{\mathsf h(n)}=(-1)^n\chi_\Delta(n/n_\Delta)
+       \prod_{p\mid n}\bigl((-1)^{e_p(v_p(n))}
+                                  \chi^*(p)^{-v_p(n)}\bigr).
+\]
+The correction at exponent one is one outside $S_0$.
+Truncate at $p\le P_0$ and $v_p\le k$, setting the test to zero
+at an excessive small valuation.  A period is
+$q=2|\Delta|\prod_{p\le P_0}p^{k+1}$.
+For every fixed valuation list, parity and mark are fixed and
+$n/n_\Delta$ is uniform among the units modulo $|\Delta|$.
+CRT leaves $v_p(|\Delta|)$ free unit digits at every conductor
+prime, also at $2$.  The nonprincipal character has mean zero.
+Thus every signed approximant has zero period mean.
+Its error in any prefix is at most
+\[
+ \varepsilon(P_0,k)=\sum_{p>P_0}p^{-2}
+                       +\sum_{p\le P_0}p^{-k-1}.
+\]
+
+For the kernel calculation take $P=\lceil\lambda^{12}\rceil$,
+$z=X^{1/\lambda^4}$, $w=\lceil(\log\lambda)^2\rceil$ and
+$Q=2|\Delta|g\prod_{p\le P}p^{\lceil30\log\lambda/\log p\rceil}$
+(put $|\Delta|=1$ outside II).
+On the good event there, of complement $O(\lambda^{-9})$,
+the tests $G_a$ are periodic modulo this modulus and
+\[
+ \varkappa(n+b)-\varkappa(n)-b
+   =\sum_{j=1}^s j(Z_{b,j}-Z_{0,j})-b+O_s(w),
+\]
+where $Z_{b,j}$ counts window primes of exponent $j$.
+Lemma~\ref{lem:model} couples these colored counts to independent
+Poisson variables with error $4\lambda^{-4}$.
+The difference $J_X$ of two independent weighted sums has mean
+zero and variance $2\sum_jj^2\mu_j=O_K(\lambda)$.
+The kernel and grid estimates
+\eqref{eq:res-kernel-bounds}--\eqref{eq:res-grid-bounds}, now with
+grid spacing one, give the total replacement error
+\[
+ O_K\left(w/T+Hw\lambda^{-4}/T^2
+                 +H(\lambda^{-9}+\lambda^{-4})/T\right)=o(1).
+\]
+The resulting weight is $\psi_X(b)=\E K_T(J_X-b)$, with
+$\sum_b|\psi_X(b)|=O(1)$.
+Hence a fixed periodic approximation costs
+$O(\varepsilon(P_0,k)+q/X)$ after summing, as in
+\eqref{eq:res-low-weighted}; it does not cost $H\varepsilon(P_0,k)$.
+Restoring $b=0$ and extending the gaps costs
+$O(T^{-1}+\lambda/H^2+T/H)$.
+For fixed $q$ and $T>2q$, Poisson summation gives
+$\sum_{b\equiv c\;(q)}K_T(v-b)=1/q$.
+The contribution is therefore the squared absolute value of the
+period mean of $G_a$.  Let $X\to\infty$ first and then remove
+the fixed cutoffs.  The means at $a=l/g$ are
+$\sum_\phi\pi_{\gamma,\phi}e(l\phi/g)$; their squared moduli
+sum to the right side of \eqref{eq:fields-collision} by finite
+Fourier orthogonality.  The extra mean in II is zero.  This proves
+the claim in every case.
+
+\emph{The counting array.}
+Use the positions, dilations, deletions and cells of
+Appendix~\ref{app:counting}, with $C=s$, $\mathsf r=1$, one subcell,
+and the parameters \eqref{eq:arith-parameters}.  At an offset $t$
+use the scalar variable
+\[
+ Z_t^*=\sum_{k=1}^s kZ^*_{t,k},\qquad
+ V_t=\min\left(sw,\sum_{p>N^{1/\lambda^4},\ p\mid n+t}e_p(1)\right),
+ \qquad Y_t=Z_t^*+V_t.
+\]
+The $Z_t^*$ are independent conditional on the initial residue.
+The colored form of Lemma~\ref{lem:model} gives the same global
+coupling bound \eqref{eq:arith-coupling}; squares, saturated
+valuations and the two caps have the bounds
+\eqref{eq:arith-squares}--\eqref{eq:arith-pair-coupling-error}.
+The landing is $x=j-Y_t-\varkappa(A_t/d)$, with mark $U(A_t/d)$.
+The deletion estimates depend only on $\Omega(A_t)$ and incidence
+multiplicity.  The co-degree is at most $2\lceil sB_1\rceil+1$,
+because the terms from primes above $D$ are fixed when $d$ varies.
+The entropy estimate uses addition by the fixed remainder in the
+scalar variable, which is injective.  Thus
+$\overline K/I\ll\nu^{-1/32}\log(sw+1)$.
+The class $k=s$ has window mass $\asymp_K\lambda$; its weighted
+Poisson law has largest atom $O_K(\lambda^{-1/2})$, and convolution
+cannot increase this bound.  Equation~\eqref{eq:arith-antipin}
+therefore verifies $S_2=o(J)$ separately from
+$c\overline K=o(J)$.
+
+Prescribe the targets
+\[
+       \lambda_{d,x,\gamma}
+                    =g\pi_{\gamma,-(m_d+x)\bmod g}.
+\]
+They are fixed by the initial residue, since $dg\mid Q$ eventually.
+Moreover $Y_t\in g\mathbb Z$ everywhere, even at the cap, because
+$g\mid s$.  The weight of an incidence landing in $x$ is consequently
+$g\pi_{\gamma_{dj},\phi_{dj}}$, where
+\[
+ \gamma_{dj}=U(A_t/d)\bmod2^R,\qquad
+ \phi_{dj}=\varkappa(A_t/d)-(m_d+j)\bmod g.
+\]
+It is independent of the landing value.
+Since $Z_t^*\le s\sum_kZ_{t,k}^*$, a Poisson Chernoff bound gives
+$Z_t^*\le2s\lambda$ outside an event of probability $e^{-c_K\lambda}$.
+The resulting displacement is at most $2s\lambda+2sw<x_0$, so the
+central source range used for the first moment is retained.
+For every fixed local-data period, \eqref{eq:arith-period-divisibility}
+makes these source labels asymptotically distributed as
+$\pi_{\gamma,\phi}$ before the field is read.  The square sum and
+the target-weighted first moment in
+\eqref{eq:arith-target-squares} and \eqref{eq:arith-weighted-first},
+divided by $I$, thus both tend to
+$g\sum_{\gamma,\phi}\pi_{\gamma,\phi}^2$.
+The pair comparison \eqref{eq:arith-pair-transfer}, separately for
+each $\gamma$, and \eqref{eq:fields-collision} give exactly the
+matching upper bound.  All hypotheses of
+Theorem~\ref{thm:inc-array}(iii) hold.
+
+For a fixed $\psi\bmod g$ select all windows with
+$m_d+x\equiv\psi\pmod g$, not just rows of that phase.
+There are $(\ell-R-x_0)/g+O(1)$ per row; the target vector is
+$(g\pi_{\gamma,-(\psi+j)})_{1\le j\le R,\gamma}$.
+The scheme is admissible and its mean absolute conditional error
+tends to zero.  Restoring sources uses only
+$\varkappa\le s\Omega$ and therefore has the same exterior and
+deletion bounds as in Appendix~\ref{app:counting}.
+Insert the phase indicator in the position estimate
+\eqref{eq:arith-positions} and translate the whole bounded test,
+including that indicator, by $x$.
+With $B_\psi(v)=(g/v)\sum_{v<m\le2v,\ m\equiv\psi\;(g)}A(m)$
+and the fixed Poisson value $\Phi_\psi$, Jensen gives
+\[
+       M^{-1}\sum_{D/2<d\le D}
+               |B_\psi(N/d)-\Phi_\psi|=o_R(1),
+\]
+as in \eqref{eq:arith-absolute-dilation}.
+For $(1-\eta)D<d\le D$ replace $N/d$ by $Y$ at cost
+$O_R(\eta+1/Y)$; let $Y\to\infty$ before $\eta\downarrow0$.
+This proves the required finite-height independent Poisson law.
+
+\emph{The circle and normality.}
+Since $g_K(n)2^{-n}=U(n)2^{-\mathsf h(n)}$, sources below the
+starting height contribute integers.  At the next $R$ heights only
+$U\bmod2^R$ matters.  Poisson addition over exact marks in the
+prescribed phase gives the first $R$ columns of
+\eqref{eq:fields-binary-law}.
+The moment bound \eqref{eq:fields-mark-moment} and the tail argument
+of \eqref{eq:res-weighted-tail} give mean arithmetic tail
+$O_K(g\sum_{j>R}2^{-j}(1+j/Y))$; the model tail is $O_K(g2^{-R})$.
+Let $Y\to\infty$, then $R\to\infty$.
+This proves the circle law, and dyadic summation gives prefixes.
+Independence gives the absolutely convergent expression
+\[
+ \widehat\mu_\psi(1)=
+ \exp\left(\sum_{j\ge1}\sum_u
+      g\pi^\infty_{u,-(\psi+j)}(e(u2^{-j})-1)\right)\ne0.
+\]
+All marks are odd.  A column of total intensity $\nu_j$ has largest
+parity probability $(1+e^{-2\nu_j})/2$.
+The $\nu_j$ are periodic, and some are positive by
+\eqref{eq:fields-mark-moment}.
+Successively reducing the partial sums modulo two bounds their
+largest atom by the product of these parity probabilities, which
+tends to zero.  Adding the independent tail and reducing modulo
+one preserve atomlessness. Squarefree integers coprime to $S_0$ have
+$U=1$, so $\pi^\infty_{1,\phi_0}>0$ for some $\phi_0$. The cells
+$(j,1)$ with $j\equiv-\psi-\phi_0\pmod g$ have the common positive
+mean $g\pi^\infty_{1,\phi_0}$ and jumps $2^{-j}\to0$.
+Lemma~\ref{lem:res-full-support} gives positive mass to every open arc.
+Cylinder boundaries have zero measure, so the asserted positive natural
+word frequencies follow.
+If $E_K(2)$ were normal in base two, Lemma~\ref{lem:normal-transfers}
+would make each phase orbit $\{2^{\psi+gk}E_K(2)\}$ equidistributed,
+contradicting $\widehat\mu_\psi(1)\ne0$.
+The same lemma excludes normality of this fixed number in every
+base $2^a$.
+\end{proof}

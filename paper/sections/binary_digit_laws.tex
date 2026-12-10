@@ -1,0 +1,1247 @@
+
+\section{Resonant heights and digit laws}\label{sec:binary}
+\label{sec:resonant-law}
+
+A law of resonant arithmetic heights, carried to digits, proves
+Theorem~\ref{thm:main-binary} (Corollary~\ref{cor:bindigits}) and
+the dependent-base laws of Theorem~\ref{thm:main-multiplicative}
+(Theorem~\ref{thm:res-general}). Lemmas~\ref{lem:model}
+and~\ref{lem:erdos} verify one counting interface with lower bounds
+at every scale; Theorem~\ref{thm:AS} supplies the matching pair
+upper bound. Integer marks come first, then finite auxiliary marks
+encoding arbitrary local values.
+
+\subsection{Heights, local data and collision counts}
+\label{subsec:res-setting}
+
+Fix integers $c\ge2$ and $\mathsf r,\mathsf t\ge1$, and put
+\[
+ B=c^{\mathsf r},\qquad a=c^{\mathsf t},\qquad
+ g_0=\gcd(\mathsf r,\mathsf t),\qquad
+ \mathsf r'=\mathsf r/g_0,\quad \mathsf t'=\mathsf t/g_0.
+\]
+The integers $\mathsf r,\mathsf t$ are fixed throughout every scale
+limit.  The letter $t$, without the sans-serif font, will also denote
+a source offset in the arithmetic construction.
+
+\begin{definition}[Pure local factors]\label{def:res-pure}
+Let $S_0$ be a finite set of primes.  Consider the integer coefficients
+\[
+ g(n)=\prod_{p\in S_0}H_p(v_p(n))
+          \prod_{p\notin S_0}G_p(v_p(n)),
+ \qquad G_p(0)=1,\quad G_p(1)=a,\quad H_p(0)\ne0 .
+\]
+They are called $c$-pure here if every nonzero local value has a
+factorization
+\[
+ G_p(v)=c^{e_p(v)}u_p(v)\quad\hbox{or}\quad
+ H_p(v)=c^{e_p(v)}u_p(v),
+ \quad e_p(v)\in\mathbb Z_{\ge0},\quad u_p(v)\in\mathbb Z,\quad (u_p(v),c)=1,
+\]
+and, for one fixed $C\ge1$,
+\[
+ e_p(v)\le Cv\ (p\notin S_0),\qquad
+ e_p(v)\le e_p(0)+Cv\ (p\in S_0),\qquad
+ |u_p(v)|\le C(1+v)^C .
+\]
+At a zero local value set $e_p(v)=u_p(v)=0$.  Outside $S_0$ set
+$e_p(0)=0,u_p(0)=1$; in particular
+$e_p(1)=\mathsf t,u_p(1)=1$ there.
+\end{definition}
+
+Keep the notation of Definition~\ref{def:res-pure}. Let
+$\mathcal P_0$ be a set of primes outside $S_0$ satisfying
+\eqref{class:active-mertens} with $\kappa_0>0$.
+For \emph{partially active pure data} change only the first
+values at the non-exceptional primes in that definition to
+\begin{equation}\label{eq:partial-data}
+ G_p(1)=a^{\ind_{\{p\in\mathcal P_0\}}}\qquad(p\notin S_0).
+\end{equation}
+
+
+Higher-prime-power signs and zeros are allowed. Finite auxiliary
+marks later handle arbitrary local factors in $\mathcal M_a^*$
+when every prime outside $S_0$ is active;
+Section~\ref{subsec:res-partial} treats partially active pure data.
+Nonresonant bases retain the hypotheses of $\mathcal M_a^*$
+(Section~\ref{sec:frame}).
+
+Put
+\[
+ A_0=\sum_{p\in S_0}e_p(0).
+\]
+Define
+\begin{align*}
+ \varkappa(n)&=\sum_{p\in S_0}e_p(v_p(n))
+           +\sum_{\substack{p\notin S_0\\p\mid n}}e_p(v_p(n)),
+ \\
+ U(n)&=\prod_{p\in S_0}u_p(v_p(n))
+           \prod_{\substack{p\notin S_0\\p\mid n}}u_p(v_p(n)).
+\end{align*}
+These definitions are global, including local zeros.  They give
+\[
+ g(n)=c^{\varkappa(n)}U(n),\qquad 0\le \varkappa(n)\le A_0+C\Omega(n).
+\]
+The support is $\{n:U(n)\ne0\}$, and $U$ is coprime to $c$ on it.
+The function $\varkappa-\varkappa(1)$ is additive and $U/U(1)$ is multiplicative
+on coprime arguments; $U(1)\ne0$.  Keeping these constant factors
+is necessary when some $H_p(0)\ne1$.
+
+For a source $n$ in the support define its height and subcell by
+\[
+ \mathsf h(n)=n-\left\lfloor\frac{\varkappa(n)}{\mathsf r}\right\rfloor,
+ \qquad
+ \rho(n)=\varkappa(n)-\mathsf r
+              \left\lfloor\frac{\varkappa(n)}{\mathsf r}\right\rfloor
+          \in\{0,\ldots,\mathsf r-1\},
+ \qquad W(n)=U(n)c^{\rho(n)}.
+\]
+The identity
+\begin{equation}\label{eq:res-normalform}
+ \alpha_B(g)=\sum_{n\ge1}g(n)B^{-n}
+       =\sum_{n:\,U(n)\ne0}W(n)B^{-\mathsf h(n)}
+\end{equation}
+is exact.  All series here converge absolutely, because the local
+growth assumptions imply $|g(n)|\le C_g n^{C_g}$ for some $C_g$.
+
+The source phase is
+\begin{equation}\label{eq:res-phase}
+ \phi(n)=(\varkappa(n)-\mathsf r n)\bmod\mathsf t .
+\end{equation}
+Two sources have the same height and subcell precisely when
+\[
+ \varkappa(n')-\varkappa(n)=\mathsf r(n'-n).
+\]
+Every source in a subcell $(h,\rho)$ therefore has phase
+$(\rho-\mathsf r h)\bmod\mathsf t$.  The dependence on $h$ has
+period $\mathsf t'$, not necessarily $\mathsf t$.
+
+Fix an integer $R\ge1$.  For a unit
+$\gamma\in(\mathbb Z/B^R\mathbb Z)^\times$ and
+$\phi\in\mathbb Z/\mathsf t\mathbb Z$, let
+\[
+ \pi_{\gamma,\phi}
+ =d\{n:U(n)\ne0,\ U(n)\equiv\gamma\pmod{B^R},\
+                         \phi(n)=\phi\}.
+\]
+Here $d$ is the elementary natural density of local-data sets;
+height-count and digit laws are proved later.
+For a nonzero integer $u$ coprime to $c$ also put
+\[
+ \pi^\infty_{u,\phi}
+ =d\{n:U(n)=u,\ \phi(n)=\phi\},\qquad
+ \delta=d\{n:U(n)\ne0\}.
+\]
+
+\begin{lemma}[Densities and the mark moment]\label{lem:res-local-densities}
+All these densities exist,
+\[
+ \pi_{\gamma,\phi}
+   =\sum_{\substack{u\ne0,\ (u,c)=1\\u\equiv\gamma\ (B^R)}}
+                     \pi^\infty_{u,\phi},\qquad
+ \sum_{u,\phi}\pi^\infty_{u,\phi}=\delta>0,
+ \qquad
+ \sum_{u,\phi}|u|\pi^\infty_{u,\phi}<\infty.
+\]
+Moreover, for all $x\ge1$,
+\[
+ \sum_{n\le x}|U(n)|\le C_U x
+\]
+with a constant depending only on the fixed local data.
+\end{lemma}
+\begin{proof}
+Outside $S_0$, a prime of valuation one contributes zero to $\varkappa$
+modulo $\mathsf t$ and one to $U$.  Fix a prime cutoff $P_1$ containing
+$S_0$ and cap its valuations at a fixed integer $k$.  After excluding
+a square of a prime above $P_1$ and a valuation above $k$ below
+$P_1$, the support, mark, and phase are periodic functions of $n$.
+A period can be chosen divisible by $\mathsf t$ and by
+$\prod_{p\le P_1}p^{k+1}$.  For every $x$ the excluded set has
+cardinality at most
+\[
+ x\left(\sum_{p>P_1}p^{-2}
+                 +\sum_{p\le P_1}p^{-k-1}\right).
+\]
+Let $x\to\infty$ at fixed cutoffs, then $P_1\to\infty$, then
+$k\to\infty$. This gives all finite local-test densities.
+The excluded-set bound also makes exact marks tight, proving the
+displayed decomposition and total mass. Squarefree integers avoiding
+$S_0$ have positive density and lie in the support, so $\delta>0$.
+
+For the uniform moment bound, outside $S_0$ majorize
+$|u_p(v)|$ by
+\[
+ A_p(v)=\max_{0\le j\le v}|u_p(j)|.
+\]
+Then $A_p(0)=A_p(1)=1$, the increments
+$b(p^v)=A_p(v)-A_p(v-1)$ are nonnegative for $v\ge1$, and
+$b(p)=0$.  At the finitely many exceptional primes use the same
+construction after division by the positive value $A_p(0)$.
+The product of the resulting monotone majorants is
+$C_1\sum_{d\mid n}b(d)$ with $b$ nonnegative and multiplicative.
+The polynomial local bound gives
+\[
+ \sum_{d\ge1}\frac{b(d)}d
+ =\prod_p\left(1+\sum_{v\ge1}\frac{b(p^v)}{p^v}\right)<\infty;
+\]
+outside $S_0$ each nonconstant local contribution is $O_C(p^{-2})$,
+and each exceptional local series converges.  Counting multiples
+of $d$ proves the prefix bound.  Applying it to finitely many
+exact mark classes and taking their density limits gives the
+finite first moment of the density distribution.
+\end{proof}
+
+The subcell intensities and the unordered collision constants are
+\begin{equation}\label{eq:res-intensity}
+ \lambda_{\rho,\gamma}(h)
+    =\frac{\mathsf t}{\mathsf r}
+       \pi_{\gamma,\,(\rho-\mathsf r h)\bmod\mathsf t},
+ \qquad
+ \Gamma_\gamma=\frac{\mathsf t}{2\mathsf r}
+                        \sum_{\phi\bmod\mathsf t}\pi_{\gamma,\phi}^2 .
+\end{equation}
+The average total intensity of a height is $\delta$:
+\[
+ \frac1{\mathsf t'}\sum_{h\bmod\mathsf t'}
+       \sum_{\rho=0}^{\mathsf r-1}\sum_\gamma
+                   \lambda_{\rho,\gamma}(h)=\delta.
+\]
+Indeed, for each $\rho$, as $h$ traverses one period the phase
+traverses the residues congruent to $\rho$ modulo $g_0$ once.
+Each such congruence class occurs $\mathsf r'$ times among the
+$\rho$'s.  The resulting factor
+$(\mathsf t/\mathsf r)(\mathsf r'/\mathsf t')$ is one.
+
+For $u>1$ define
+\begin{equation}\label{eq:res-collision}
+ C_\gamma(u)=\frac1u\#\left\{
+ \begin{array}{l}
+ u<n<n'\le2u:\ U(n),U(n')\ne0,\\
+ U(n)\equiv U(n')\equiv\gamma\pmod{B^R},\\
+ \varkappa(n')-\varkappa(n)=\mathsf r(n'-n)
+ \end{array}\right\}.
+\end{equation}
+This counts unordered pairs by their sources. Let $N_{2,\gamma}(x)$
+count the same pairs with $1\le n<n'\le x$. For $u>1$,
+\[
+ N_{2,\gamma}(2u)-N_{2,\gamma}(u)=uC_\gamma(u)+O_g(\log^2(2u)).
+\]
+The error counts pairs with $n\le u<n'\le2u$. Their gap is at most
+$\varkappa(n')/\mathsf r\ll_g\log(2u)$.
+With
+\[
+ D(Y)=\left\lfloor
+      \exp\sqrt{\log\log\log Y}\right\rfloor,\qquad
+ M=\#\{d:D/2<d\le D\},
+\]
+the relevant positive excess at an output scale $Y$ is
+\begin{equation}\label{eq:res-excess}
+ \operatorname{Ex}_R(Y)=
+ \frac1M\sum_{D/2<d\le D}\ \sum_\gamma
+             \bigl(C_\gamma(DY/d)-\Gamma_\gamma\bigr)_+ .
+\end{equation}
+The locations $DY/d$ in this definition are part of the hypothesis
+of the counting theorem. For convergence through all scales, equivalent
+criteria are given in Corollary~\ref{cor:res-natural-conditional}.
+
+Finally, for integer $m$ and $j\ge1$ put
+\[
+ N_{j,\rho,\gamma}(m)=
+ \#\{n\ge1:U(n)\ne0,\ \mathsf h(n)=m+j,\
+                  \rho(n)=\rho,\ U(n)\equiv\gamma\pmod{B^R}\}.
+\]
+The arithmetic interface below gives their joint laws, conditionally
+on $m\bmod\mathsf t'$.  For $\omega$ and the two maps
+$n\pm\omega(n)$, the unmarked intensity is one.  For
+$n-v_2(\tau(n))$ the marks are the odd parts of $\tau(n)$, and
+the intensities are their densities.  These are three separate
+laws; we do not consider the joint law of the three maps.
+
+
+
+\subsection{The counting mechanism}
+In Theorem~\ref{thm:inc-array} (Appendix~\ref{sec:inc-array}), cells
+are target heights with optional subcells and marks; each source
+hits at most one cell of a finite window. Arithmetic source labels
+determine the intensities, which need not equal the product-reference
+means. Small entropy, conditional hit probabilities and co-degree
+give collision and void lower bounds. A matching pair upper bound
+gives independent Poisson windows, with an absolute conditional
+characteristic-function error stable under bounded sampling changes.
+Voids use a stopped change of measure without a pair upper bound.
+
+\subsection{The arithmetic interface}
+\label{subsec:arith-interface}
+
+Fix the data of Definition~\ref{def:res-pure} and
+\eqref{eq:res-intensity}--\eqref{eq:res-excess} before the scale
+limit; in particular $\varkappa(n)\le A_0+C\Omega(n)$ even if
+$H_p(0)\ne1$. Constants may depend on these data; a subscript $R$
+also permits dependence on mark modulus and window size.
+The proof uses Lemmas~\ref{lem:model}, \ref{lem:erdos}
+and~\ref{lem:res-local-densities}, elementary Poisson bounds, and
+Theorem~\ref{thm:inc-array}, including part~(ii). The larger modulus
+is checked against the model hypotheses below;
+Lemma~\ref{lem:rest} is used only with its stated modulus.
+
+For the two unmarked maps put, separately for each
+$\sigma\in\{-1,1\}$,
+\[
+ h^\omega_\sigma(n)=n+\sigma\omega(n),\qquad
+ C^\omega_\sigma(u)=\frac1u
+   \#\{u<n<n'\le2u:h^\omega_\sigma(n)=h^\omega_\sigma(n')\},
+\]
+and
+\[
+ \operatorname{Ex}^\omega_\sigma(Y)
+ =\frac1M\sum_{D/2<d\le D}
+              \bigl(C^\omega_\sigma(DY/d)-\tfrac12\bigr)_+.
+\]
+Their single target intensity is one. Write $N^\omega_{2,\sigma}(x)$
+for the corresponding count of pairs $1\le n<n'\le x$. The minus case is also the
+specialization $\mathsf r=\mathsf t=1$, $\varkappa=\omega$, $U=1$ of the
+resonant construction.  The plus case will be checked with its own
+sign; we do not consider the joint law of different maps.
+
+\begin{proposition}[The arithmetic counting interface]
+\label{prop:arith-interface}\label{thm:res-local}\label{cor:omega-void-local}
+Fix fully or partially active pure data with $\kappa_0>0$.
+The following statements hold.
+\begin{enumerate}
+\item[\textup{(i)}]
+For every fixed $R$ and unit class $\gamma\bmod B^R$, as $Y\to\infty$
+through all real scales,
+\begin{equation}\label{eq:arith-collision-lower}
+ \frac1M\sum_{D/2<d\le D}C_\gamma(DY/d)
+       \ge\Gamma_\gamma-o_R(1).
+\end{equation}
+For each unmarked map, replace $C_\gamma$ by $C^\omega_\sigma$
+and $\Gamma_\gamma$ by $1/2$ in this inequality.
+These bounds also hold for the mean over $(1-\eta)D<d\le D$,
+with error $o_{R,\eta}(1)$ for each fixed $0<\eta<1/4$. Moreover,
+\[
+ \liminf_{x\to\infty} N_{2,\gamma}(x)/x\ge\Gamma_\gamma,\qquad
+ \liminf_{x\to\infty} N^\omega_{2,\sigma}(x)/x\ge\tfrac12
+ \quad(\sigma=\pm1).
+\]
+
+\item[\textup{(ii)}]
+Fix $R$.  Along any scales $Y\to\infty$ for which
+$\operatorname{Ex}_R(Y)\to0$, and for each
+$b\in\mathbb Z/\mathsf t'\mathbb Z$, choose $m$ uniformly from
+$(Y,2Y]\cap(b+\mathsf t'\mathbb Z)$.
+Then
+\[
+ (N_{j,\rho,\gamma}(m))_{
+   1\le j\le R,\ 0\le\rho<\mathsf r,\ \gamma\bmod B^R}
+\]
+converges jointly to independent Poisson variables with means
+$\lambda_{\rho,\gamma}(b+j)$, with $\gamma$ running over the unit
+classes.
+Without conditioning on $m\bmod\mathsf t'$, the limit is the equal
+mixture of these $\mathsf t'$ laws.
+If the excess hypothesis holds for every fixed $R$ on the same set
+of scales, the conclusion holds there for all fixed windows.
+
+For either fixed $\sigma$, the condition
+$\operatorname{Ex}^\omega_\sigma(Y)\to0$ gives independent
+$\operatorname{Pois}(1)$ limits for the numbers of preimages of
+$m+1,\ldots,m+R$ under $h^\omega_\sigma$, with $m$ uniform in
+$(Y,2Y]$.
+The scale hypotheses are used separately for the maps.
+In each case it suffices that the corresponding mean excess,
+with the positive parts omitted, have limsup at most zero along
+the chosen scales.
+
+\item[\textup{(iii)}]
+Let
+\[
+ Z_g(Y)=\frac1Y\#\{Y<m\le2Y:
+       \mathsf h(n)\ne m\text{ for every }n\text{ with }U(n)\ne0\}.
+\]
+Then, through all real scales,
+\begin{equation}\label{eq:arith-merged-void}
+ Z_g(Y)\ge e^{-\delta}-o(1).
+\end{equation}
+The corresponding set of empty heights has lower natural density
+at least $e^{-\delta}$.
+For each of the two unmarked maps $h^\omega_\sigma$, the same
+assertions hold with $\delta=1$.
+\end{enumerate}
+The unmarked conclusions also hold for
+$h^f_\sigma(n)=n+\sigma f(n)$, $\sigma=\pm1$, whenever $f$ is a
+nonnegative integer-valued additive function with $f(p)=1$ and
+$f(p^v)\le Cv$ for one fixed $C$. Its collision and excess counts
+are defined by replacing $\omega$ by $f$ above. The two signs are
+separate laws. Parts \textup{(i)} and \textup{(iii)} use no upper
+pair bound or two-point correlation theorem.
+\end{proposition}
+
+The proof is given in Appendix~\ref{app:proof-arithmetic-counting}.
+
+\subsection{Two-point correlations}
+\label{subsec:res-correlation-input}
+Write $e(v)=\exp(2\pi i v)$ and
+\[
+ M(g;Z,Q)=\inf_{\substack{|t|\le Z,\ q\le Q\\\chi\ ({\rm mod}\ q)}}
+ \sum_{p\le Z}\frac{1-\operatorname{Re}(g(p)\overline{\chi(p)}p^{-it})}{p}.
+\]
+Appendix~\ref{app:AS} proves Theorem~\ref{thm:AS} for natural
+averages, including progressions and partial activity, using the
+prime-distance bounds of Appendix~\ref{app:proof-prime-distance} and
+Proposition~\ref{prop:partial-import}.
+
+Theorem~\ref{thm:AS} gives an error $C e^{-a\sqrt\lambda}$,
+$\lambda=\log\log X$, uniformly for an arbitrary $1$-bounded
+multiplicative second factor, first factors with $g_1(p)=e(\vartheta)$
+on $\lambda^A<p\le X^2$ ($A\ge1$ fixed) and
+$\|\vartheta\|\ge\lambda^{-1/4}/2$, other
+local values in the closed unit disk, and moduli and distinct shifts
+up to $e^{a\sqrt\lambda}$.
+It holds on prefixes and dyadic intervals for every
+$\sqrt X\le u\le X$. The fully active case has absolute constants.
+The collision proof uses modulus one; fixed-gap asymptotics also
+use growing progressions. The hypothesis at half activity is given
+separately by Proposition~\ref{prop:half-import}.
+
+\paragraph{A sufficient correlation hypothesis.}
+\label{par:log-correlation-contract}
+For the one-frequency collision calculation and its pure digit
+laws, including each fixed finite encoding, the following weaker
+prefix estimate is sufficient. Fix $A\ge1$ and a prime set
+$\mathcal P_0$ satisfying \eqref{class:active-mertens} with
+$\kappa_0>0$. Put $\lambda_Z=\log\log Z$.
+Uniformly for $1\le h\le\lceil2\lambda_Z^2\rceil$, for
+$\|\vartheta\|\ge\tfrac12\lambda_Z^{-1/4}$, and for $1$-bounded
+multiplicative functions with
+\[
+ g_1(p)=e(\vartheta\ind_{p\in\mathcal P_0}),\qquad
+ g_2(p)=e(-\vartheta\ind_{p\in\mathcal P_0})
+ \quad(\lambda_Z^A<p\le2Z),
+\]
+require the following estimate:
+\begingroup\renewcommand*{\theHequation}{unique-H-natural-correlation}
+\begin{equation}\tag{$\mathsf H_{\rm nat}$}\label{hyp:log-correlation}
+ \frac1Z\left|\sum_{1\le n\le Z}g_1(n+h)g_2(n)\right|
+       =o(\lambda_Z^{-2}).
+\end{equation}\endgroup
+The values at the remaining primes and at higher prime powers are
+arbitrary in the closed unit disk, including zero. The uniform
+threshold depends only on $A,\kappa_0$, the error bound in
+\eqref{class:active-mertens}, and the prescribed accuracy; at half
+density it also depends on the onset of the distance hypothesis.
+For $\kappa_0\ne1/2$ this follows from Theorem~\ref{thm:AS};
+for $\kappa_0=1/2$ it follows under the distance hypothesis of
+Proposition~\ref{prop:half-import}(i). Both results in fact allow
+an arbitrary second factor. Extending the first prime prescription
+above $2Z$ leaves this prefix unchanged. The one-frequency
+reduction is given in
+\hyperref[app:log-correlation-contract]{Appendix~\ref*{app:correlations}}.
+The two-frequency nonlinear shift argument uses the stronger
+arbitrary-second-factor form of Theorem~\ref{thm:AS}.
+
+
+\subsection{The collision asymptotic at every scale}
+\label{subsec:res-collision-upper}
+
+We first bound the source-interval count \eqref{eq:res-collision},
+then the dilation average \eqref{eq:res-excess} required by the interface.
+
+\begin{proposition}[The collision asymptotic at every scale]
+\label{prop:res-collision-upper}
+Fix fully or partially active pure data and $R\ge1$. Assume either
+$\kappa_0\ne1/2$, or the distance hypothesis in
+Proposition~\ref{prop:half-import}(i). With the constants in
+\eqref{eq:res-intensity},
+\begin{equation}\label{eq:res-collision-integrated}
+ G_R(u):=\sum_{\gamma\in(\mathbb Z/B^R\mathbb Z)^\times}
+             |C_\gamma(u)-\Gamma_\gamma|\longrightarrow0
+ \qquad(u\to\infty\hbox{ through all real values}).
+\end{equation}
+For every fixed dataset and every fixed resolution one may therefore
+use the full set of output scales
+\begin{equation}\label{eq:res-good-scale-measure}
+ \mathcal Y=[2,\infty).
+\end{equation}
+At those scales the full dilation mean satisfies
+\begin{equation}\label{eq:res-absolute-excess}
+ \frac1M\sum_{D/2<d\le D}\sum_\gamma
+       |C_\gamma(DY/d)-\Gamma_\gamma|\longrightarrow0
+       \qquad(Y\to\infty\hbox{ through all real values}).
+\end{equation}
+In particular, $\operatorname{Ex}_R(Y)\to0$ through all scales.
+The same assertion, with limit $1/2$, holds for each $n\pm f(n)$
+in the unmarked class of Proposition~\ref{prop:arith-interface}.
+Every fixed auxiliary truncation
+is covered; the estimate is for fixed data and a fixed resolution,
+without uniformity in either.
+\end{proposition}
+
+The proof is given in Appendix~\ref{app:proof-collisions}.
+
+
+\subsection{The circle law and its digit frequencies}
+\label{subsec:res-digits}
+
+Fix the pure data of Definition~\ref{def:res-pure}.  For each phase
+$\psi\in\mathbb Z/\mathsf t'\mathbb Z$, let
+\[
+ P_{j,\rho,u}^{(\psi)}
+ \sim\operatorname{Pois}\left(
+       \frac{\mathsf t}{\mathsf r}
+       \pi^\infty_{u,\,(\rho-\mathsf r(\psi+j))\bmod\mathsf t}
+                         \right)
+ \quad(j\ge1,\ 0\le\rho<\mathsf r,\ (u,c)=1,\ u\ne0)
+\]
+be independent.  Define
+\begin{equation}\label{eq:res-circle-model}
+ S_j^{(\psi)}=\sum_{\rho,u}uc^\rho P_{j,\rho,u}^{(\psi)},
+ \qquad
+ T_\psi=\sum_{j\ge1}S_j^{(\psi)}B^{-j},\qquad
+ \mu_\psi=\mathcal L(\{T_\psi\}).
+\end{equation}
+Each column has finite total Poisson intensity.  The mark moment in
+Lemma~\ref{lem:res-local-densities} makes the series absolutely
+convergent almost surely and in $L^1$.  This defines the carry model used below.
+
+\begin{lemma}[Signs and word cylinders]\label{lem:res-digit-reflection}
+For $\alpha\in\mathbb R$ let $\mathcal R_\alpha\nu=\nu$ if
+$\alpha\ge0$, and $\mathcal R_\alpha\nu=\iota_*\nu$ otherwise,
+where $\iota(x)=-x$ on $\mathbb R/\mathbb Z$.
+Any weak empirical circle limit $\nu_\psi$ for $\{B^m\alpha\}$,
+on specified scales and a fixed position phase, becomes
+$\mathcal R_\alpha\nu_\psi$ for $\{B^m|\alpha|\}$ with the same
+normalization. This also holds for natural empirical limits.
+If $\nu_\psi$ is atomless, the frequency of a word $w$ is
+$(\mathcal R_\alpha\nu_\psi)(I_w)$. For $\alpha<0$ this equals
+$\nu_\psi(I_{w^\complement})$, where each digit $d$ is replaced by
+$B-1-d$. Reflection preserves atomlessness and Lebesgue measure, and
+$\widehat{\iota_*\nu}(h)=\widehat\nu(-h)=\overline{\widehat\nu(h)}$.
+\end{lemma}
+\begin{proof}
+For negative $\alpha$, the finite empirical measures satisfy the
+pushforward identity exactly. Reflection is continuous on the circle.
+The preimage of $I_w=[aB^{-r},(a+1)B^{-r})$ differs from
+$I_{w^\complement}$ only at its endpoints, which have zero mass.
+The Fourier identity is a change of variables.
+\end{proof}
+
+The circle laws in \eqref{eq:res-circle-model} retain the sign of
+the original series.  For the declared digits of its absolute
+value, put
+\[
+ \nu_\psi^{\rm dig}:=\mathcal R_{\alpha_B(g)}\mu_\psi.
+\]
+
+\begin{theorem}[Resonant digit law]\label{thm:res-digits}
+The following conclusions hold as the scale tends to infinity
+through all real values.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every phase $\psi$, the law of $\{B^m\alpha_B(g)\}$,
+with $m$ uniform in $(Y,2Y]$ and $m\equiv\psi\pmod{\mathsf t'}$,
+converges weakly to $\mu_\psi$ as $Y\to\infty$.
+All fixed windows and mark resolutions are covered.
+\item Each $\mu_\psi$ is atomless and has a nonzero first Fourier
+coefficient. In particular, $\alpha_B(g)$ is not normal in base $B$.
+\item If $w$ is any fixed base-$B$ word and $I_w$ is its half-open
+cylinder interval, its natural frequency in the digits of
+$|\alpha_B(g)|$ satisfies
+\[
+ \lim_{X\to\infty}
+ \frac{\mathsf t'}X
+ \sum_{\substack{1\le m\le X\\m\equiv\psi\ (\mathsf t')}}
+       \ind_{\{\{B^m|\alpha_B(g)|\}\in I_w\}}
+       =\nu_\psi^{\rm dig}(I_w).
+\]
+Consequently its unrestricted natural frequency is
+$\mathsf t'^{-1}\sum_\psi\nu_\psi^{\rm dig}(I_w)$.
+\end{enumerate}
+The two-point estimate enters through
+Proposition~\ref{prop:res-collision-upper}. No effective rate of
+convergence is proved.
+\end{theorem}
+
+\begin{proof}
+For every fixed $R$, the collision proposition gives
+$\operatorname{Ex}_R(Y)\to0$ at every scale; the interface gives
+joint Poisson limits for the marked subcells.
+Terms with $\mathsf h(n)\le m$ are integral; those with
+$1\le\mathsf h(n)-m\le R$ are determined modulo one by $\rho(n)$
+and $U(n)\bmod B^R$. Thus the finite-height sums converge to
+\eqref{eq:res-circle-model} with the same mark residues.
+
+We justify the removal of the height cutoff by an averaged
+weighted estimate.  The inequality
+$\mathsf h(n)\ge n-(A_0+C\log_2n)/\mathsf r$ implies
+$n\le2\mathsf h(n)+C_2$ for all sources of sufficiently large
+positive height, with a fixed $C_2$.
+For $j>R$ the sources with
+$Y+j<\mathsf h(n)\le2Y+j$ therefore lie below
+$4Y+2j+C_2$.  By Lemma~\ref{lem:res-local-densities},
+\begin{align}
+ &\frac1Y\sum_{Y<m\le2Y}
+       \sum_{\mathsf h(n)>m+R}|W(n)|B^{m-\mathsf h(n)}
+       \notag\\
+ &\qquad\le C_3\sum_{j>R}B^{-j}(1+j/Y)
+ \ll_g B^{-R}\left(1+\frac{R+1}{Y}\right).
+ \label{eq:res-weighted-tail}
+\end{align}
+A fixed phase costs at most $\mathsf t'$; the model tail is
+$O_g(B^{-R})$. This is an average over starting positions, not a
+uniform distant-column bound. Apply Lipschitz tests, let $Y\to\infty$
+at fixed $R$, then $R\to\infty$, proving (i).
+
+For an integer $k$, independence gives
+\begin{equation}\label{eq:res-fourier}
+ \widehat\mu_\psi(k)=
+ \exp\left(
+ \sum_{j\ge1}\sum_{\rho,u}
+ \frac{\mathsf t}{\mathsf r}
+ \pi^\infty_{u,\,(\rho-\mathsf r(\psi+j))\bmod\mathsf t}
+      \bigl(e(kuc^\rho B^{-j})-1\bigr)\right).
+\end{equation}
+The exponent is absolutely convergent, since
+$|e(v)-1|\le2\pi|v|$ and the mark moment is finite.
+Its exponential at $k=1$ is nonzero.
+
+For atomlessness choose a mark and phase with
+$\pi^\infty_{u,\phi}>0$, possible since their countable sum is
+$\delta>0$. Choose $0\le\rho<\mathsf r$ with $\rho\equiv\phi\pmod{g_0}$
+and a positive $j_0$ solving
+$\rho-\mathsf r(\psi+j_0)\equiv\phi\pmod{\mathsf t}$.
+The columns $j_0+k\mathsf t'$ contain an independent component
+that is a nonzero real multiple of $\sum_{k\ge1}P_kb^{-k}$,
+where $b=B^{\mathsf t'}$ and the $P_k$ are independent Poisson
+variables of a fixed positive mean. Put
+$q=\max_{r\bmod b}\P(P_k\equiv r\pmod b)<1$.
+For $\sum_{k=1}^LP_kb^{L-k}$ every point mass is at most $q^L$:
+reduce modulo $b$, condition on the last $P_k$, and induct.
+Conditioning on the infinite tail proves atomlessness as
+$L\to\infty$. Nonzero scaling, reduction modulo one, and convolution
+with the independent remaining contribution preserve it. This
+argument applies to signed marks as well.
+
+By reflection and the base-power transfer
+(Lemmas~\ref{lem:res-digit-reflection} and~\ref{lem:normal-transfers}(b)),
+normality would make $\{B^m\alpha_B(g)\}$ equidistributed on each
+progression $m\equiv\psi\pmod{\mathsf t'}$, after a fixed initial
+digit deletion. Its dyadic first Fourier mean would vanish,
+contradicting (i) and $\widehat\mu_\psi(1)\ne0$.
+
+Atomlessness makes word intervals continuity sets, so reflection
+in (i) gives dyadic frequencies $\nu_\psi^{\rm dig}$.
+The phase normalization costs $O(1/Y)$ because
+$\mathsf t'\#\{Y<m\le2Y:m\equiv\psi\pmod{\mathsf t'}\}/Y
+=1+O(1/Y)$. Apply Corollary~\ref{cor:inc-logfrequency} to the bounded
+word indicator times $\mathsf t'$ and the phase indicator to get
+(iii) at every prefix endpoint.
+\end{proof}
+
+\begin{lemma}[Full support and positive word frequencies]
+\label{lem:res-full-support}
+Let $(P_x)_{x\in\mathcal X}$ be independent Poisson variables on a
+countable set, with means $\lambda_x\ge0$, and let $v_x\in\mathbb R$
+satisfy $\sum_x\lambda_x\|v_x\|_{\mathbb R/\mathbb Z}<\infty$. Let
+$\mu$ be the law of $\Theta=\sum_xP_xv_x\in\mathbb R/\mathbb Z$.
+If $I$ is an open arc of length $|I|$ and $x_0$ satisfies
+$\lambda_{x_0}>0$ and $0<|v_{x_0}|<|I|$, then
+\[
+ \mu(I)\ge\min_{0\le k\le K}
+        e^{-\lambda_{x_0}}\frac{\lambda_{x_0}^k}{k!}>0,
+ \qquad K=\lceil1/|v_{x_0}|\rceil .
+\]
+Consequently every $\mu_\psi$ in \eqref{eq:res-circle-model} charges
+every open arc, and $\nu_\psi^{\rm dig}(I_w)>0$ for every base-$B$
+word $w$ and every phase $\psi$. All conditional and unrestricted
+natural word frequencies in
+Theorem~\ref{thm:res-digits}\textup{(iii)} are therefore positive.
+\end{lemma}
+
+\begin{proof}
+The series for $\Theta$ converges almost surely on the circle, since
+$\E\sum_xP_x\|v_x\|_{\mathbb R/\mathbb Z}
+=\sum_x\lambda_x\|v_x\|_{\mathbb R/\mathbb Z}<\infty$.
+Put $v=v_{x_0}$ and $P=P_{x_0}$. Then $\Theta=vP+\Theta'$, where
+$\Theta'$ is a function of the remaining variables and hence
+independent of $P$. Replacing $(\Theta',v,I)$ by $(-\Theta',-v,-I)$
+if necessary, let $v>0$, and let $I$ be the image of $(s,s+L)$ with
+$v<L\le1$. Given $\theta\in\mathbb R/\mathbb Z$, take its
+representative $y\in(s-1,s]$ and the least integer $k\ge0$ with
+$y+kv>s$. Then $k\ge1$, $y+kv\le s+v<s+L$ and $(k-1)v\le s-y<1$,
+so that $\theta+kv\in I$ and $k\le K$. Hence the events
+$\{\Theta'+kv\in I\}$, $0\le k\le K$, cover the sample space, and
+\[
+ \mu(I)=\sum_{k\ge0}\P(P=k)\,\P(\Theta'+kv\in I)
+ \ge\min_{0\le k\le K}\P(P=k)\sum_{k=0}^{K}\P(\Theta'+kv\in I)
+ \ge\min_{0\le k\le K}\P(P=k).
+\]
+In \eqref{eq:res-circle-model} the index set consists of the cells
+$(j,\rho,u)$, with $v_x=uc^\rho B^{-j}$; the summability follows from
+the mark moment in Lemma~\ref{lem:res-local-densities}. Choose
+$u,\phi,\rho$ and $j_0$ as in the proof of atomlessness in
+Theorem~\ref{thm:res-digits}. The cells
+$(j_0+k\mathsf t',\rho,u)$, $k\ge0$, have the common mean
+$(\mathsf t/\mathsf r)\pi^\infty_{u,\phi}>0$ and the nonzero jumps
+$uc^\rho B^{-j_0-k\mathsf t'}\to0$. Thus $\mu_\psi(I)>0$ for every
+open arc $I$. Both $I_w$ and $-I_w$ contain an open arc, so
+Lemma~\ref{lem:res-digit-reflection} gives
+$\nu_\psi^{\rm dig}(I_w)>0$. For partially active pure data the
+same cells exist, because Lemma~\ref{lem:res-local-densities} holds
+by Theorem~\ref{thm:res-partial}\textup{(i)}.
+\end{proof}
+
+\begin{theorem}[The three binary hitting laws]\label{thm:binhit}
+Fix one of the following maps:
+\[
+ h_+(n)=n+\omega(n),\qquad h_-(n)=n-\omega(n),\qquad
+ h_\tau(n)=n-v_2(\tau(n)).
+\]
+For that map, as $Y\to\infty$ through all real scales,
+the preimage counts of any fixed finite collection of distinct
+heights $m+r$, with $m$ uniform in $(Y,2Y]$, converge jointly to
+independent Poisson variables.  For $h_+$ and $h_-$ each mean is one.
+For $h_\tau$, fix $R$ and distinguish the marks
+\[
+ U(n)=\frac{\tau(n)}{2^{v_2(\tau(n))}}\pmod{2^R}.
+\]
+The counts at the distinct heights and odd mark classes converge
+jointly to independent Poisson variables of means
+\[
+ \pi_\gamma=d\{n:U(n)\equiv\gamma\pmod{2^R}\}.
+\]
+The same joint limit holds when the starting position is sampled
+uniformly from $1\le m\le X$ and $X\to\infty$. Every fixed
+window and mark modulus of the chosen map is covered. The three
+maps are treated separately; the joint law of different maps is not
+determined here.
+\end{theorem}
+\begin{proof}
+For $h_-$ use $c=2,\mathsf r=\mathsf t=1,\varkappa=\omega,U=1$;
+for $h_\tau$ use $\varkappa=v_2(\tau)$ and the odd mark.
+The collision bound and Proposition~\ref{prop:arith-interface}(ii)
+apply, including the plus sign through its reversed scalar calculation.
+Fixed negative target offsets translate the dyadic interval at cost
+$O(1/Y)$. Corollary~\ref{cor:inc-logfrequency}, applied to bounded
+count-vector tests, gives the prefix law.
+\end{proof}
+
+\begin{corollary}[Binary digits of the two Lambert series]
+\label{cor:bindigits}
+The numbers
+\[
+ E(2)=\sum_{n\ge1}\tau(n)2^{-n},\qquad
+ Q_2=\sum_{n\ge1}2^{\omega(n)}2^{-n}
+\]
+are not normal in base $2$. Every fixed binary word has a positive
+natural frequency, equal to its cylinder probability under
+\[
+ \mu=\mathcal L\left(\left\{\sum_{j\ge1}S_j2^{-j}\right\}\right).
+\]
+For $Q_2$, the $S_j$ are independent $\operatorname{Pois}(1)$
+variables.  For $E(2)$, they are independent copies of
+\[
+ S=\sum_{\substack{u\ge1\\u\ {\rm odd}}}uP_u,\qquad
+ P_u\sim\operatorname{Pois}(\pi^\infty_u)
+ \quad\hbox{independently},
+ \qquad
+ \pi^\infty_u=d\{n:\operatorname{odd}(\tau(n))=u\}.
+\]
+Both laws are atomless. If $p_0$ denotes the natural frequency
+of the digit zero, rigorous interval enclosures are
+\[
+ \begin{array}{ll}
+ E(2):&0.50754291\le p_0\le0.50754579,\\
+ Q_2:&0.5140071734829\le p_0\le0.5140071734830.
+ \end{array}
+\]
+These are probabilities of the first fractional digit of the circle
+model, equivalently frequencies of the digit following position
+$m$ in the natural average. The corollary gives no effective
+convergence rate and no effective starting position.
+\end{corollary}
+\begin{proof}
+The distributional statement is Theorem~\ref{thm:res-digits} with
+$\mathsf r=\mathsf t=1$.  The exact integer mark distribution can
+also be constructed from independent valuations $V_p$ with
+$\mathbb P(V_p=v)=(1-1/p)p^{-v}$:
+\[
+ U=\prod_p\operatorname{odd}(V_p+1).
+\]
+Only finitely many factors differ from one almost surely, since
+$\sum_p\mathbb P(V_p\ge2)<\infty$.
+Lemma~\ref{lem:res-local-densities} identifies this distribution
+with the natural densities above.
+
+For either binary model the total Poisson intensity in a column
+is one and all marks are odd.  Hence
+$\mathbb E(-1)^{S_j}=e^{-2}$.
+If
+\[
+ p=(1-e^{-2})/2,\qquad q=(1+e^{-2})/2,
+\]
+then, after any fixed right carry, either parity has probability
+between $p$ and $q$.  Successively integrating the independent
+columns gives
+\[
+ p^{|w|}\le\mu(I_w)\le q^{|w|}
+\]
+for every binary word $w$.  In particular every word occurs
+infinitely often.  This supplies neither an effective starting
+position nor a convergence rate.
+
+Proposition~\ref{prop:zero-digit-certificates} proves the interval
+bounds by exact rational carry recurrences, with explicit bounds
+for every discarded prime, valuation, Poisson count and carry tail.
+Its 60-column certificate gives the stated interval for the
+unmarked law.
+\end{proof}
+
+\begin{corollary}[Collision criteria for natural frequencies]
+\label{cor:res-natural-conditional}
+Fix pure coefficients.  Suppose that for every fixed $R$,
+\[
+ \operatorname{Ex}_R(Y)\longrightarrow0
+ \qquad\hbox{as }Y\longrightarrow\infty
+ \quad\hbox{through all scales}.
+\]
+Then the phase-conditioned hitting laws and circle laws above hold
+on every dyadic scale.  The digit laws of $|\alpha_B(g)|$ are
+$\nu_\psi^{\rm dig}$, including the reflection in
+Lemma~\ref{lem:res-digit-reflection}.  The corresponding word frequencies are
+natural frequencies, conditionally on the position phase and
+after averaging the phases.  For either map $n\pm\omega(n)$,
+the analogous hypothesis on its unmarked collision excess gives
+natural frequencies of the preimage counts.
+
+For fixed $R$, vanishing of $\operatorname{Ex}_R$ through all scales
+is equivalent to
+\[
+ \limsup_{x\to\infty}x^{-1}\sum_\gamma N_{2,\gamma}(x)
+       \le\sum_\gamma\Gamma_\gamma .
+\]
+It is also equivalent to $N_{2,\gamma}(x)/x\to\Gamma_\gamma$
+for every $\gamma$, or to $C_\gamma(u)\to\Gamma_\gamma$ for every
+$\gamma$. For either unmarked map the cumulative upper bound is
+$\limsup_{x\to\infty}N^\omega_{2,\sigma}(x)/x\le1/2$.
+\end{corollary}
+\begin{proof}
+The interface and circle-cutoff argument apply at every scale.
+Atomlessness gives dyadic word frequencies; bounded-test dyadic
+summation, with the number of blocks increasing after $x\to\infty$,
+gives natural frequencies, since the omitted prefix has arbitrarily
+small relative length.
+
+Write $N=\sum_\gamma N_{2,\gamma}$, $C=\sum_\gamma C_\gamma$
+and $\Gamma=\sum_\gamma\Gamma_\gamma$. Under the cumulative upper
+bound, subtract the lower bounds of Proposition~\ref{prop:arith-interface}(i)
+for all other marks to get $N_{2,\gamma}(x)/x\to\Gamma_\gamma$.
+The crossing-pair estimate following \eqref{eq:res-collision} now gives
+$C_\gamma(u)\to\Gamma_\gamma$ for every mark. Since $DY/d\ge Y$,
+this implies $\operatorname{Ex}_R(Y)\to0$.
+
+Conversely fix $\varepsilon>0$, $0<\eta<1/4$ and put
+$\rho=(2-2\eta)^{-1}$. At $Y=x/2$ the excess is eventually less
+than $\eta\varepsilon$. Fewer than $\eta M$ dilations then have
+$C(DY/d)>\Gamma+\varepsilon$, whereas at least $\eta D$ have
+$d>(1-\eta)D$. Thus some $u=DY/d\in[x/2,\rho x]$ satisfies
+$C(u)\le\Gamma+\varepsilon$. For all sufficiently large $x$,
+the crossing-pair estimate gives
+\[
+ N(x)\le N(2u)\le N(u)+(\Gamma+2\varepsilon)u .
+\]
+Iterate to a fixed threshold. The successive arguments sum to at
+most $x\rho/(1-\rho)$, so $\limsup N(x)/x\le
+(\Gamma+2\varepsilon)/(1-2\eta)$. Let $\varepsilon,\eta\downarrow0$.
+The proof for a single unmarked class is the same.
+\end{proof}
+
+For the pure data of Proposition~\ref{prop:res-collision-upper},
+these equivalent conditions are satisfied for every fixed
+resolution. The criteria retain their conditional meaning for
+data outside the scope of the two-point estimate.
+
+
+\subsection{General local coefficients by finite marks}
+\label{subsec:res-impure}
+
+For composite $c$, pure factorization can fail: $d_6(p^2)=21$ is
+not a power of $6$ times an integer coprime to $6$. Exponential local growth need not
+give polynomial marks either. Finite encoding removes both
+restrictions without a correlation theorem for the original values.
+
+Suppose now that
+\begin{equation}\label{eq:res-general-local}
+ g(n)=\prod_{p\in S_0}H_p(v_p(n))
+             \prod_{p\notin S_0}G_p(v_p(n)),
+ \quad G_p(0)=1,\quad G_p(1)=a=c^{\mathsf t},\quad H_p(0)\ne0,
+\end{equation}
+where the values are integers and, for fixed constants,
+\[
+ |G_p(v)|\le K^v,\qquad |H_p(v)|\le C_pK^v.
+\]
+Every prime outside the finite set $S_0$ is active.
+The resonant argument below permits signs also at higher powers
+outside $S_0$.  For the classification using
+Theorem~\ref{thm:I} we retain its class $\mathcal M_a^*$, where
+these latter factors are nonnegative.
+
+Define the proxy height and subcell
+\[
+ h_0(n)=n-\left\lfloor\frac{\mathsf t\omega(n)}{\mathsf r}\right\rfloor,
+ \qquad
+ \rho_0(n)=\mathsf t\omega(n)\bmod\mathsf r
+\]
+and the rational weight
+\begin{equation}\label{eq:res-proxy-weight}
+ W_0(n)=
+ \prod_{p\in S_0}\frac{H_p(v_p(n))}{a^{\ind_{\{p\mid n\}}}}
+ \prod_{\substack{p\notin S_0\\v_p(n)\ge2}}
+                       \frac{G_p(v_p(n))}{a}.
+\end{equation}
+Then $W_0(n)\in\mathbb Z[1/B]$ and
+\begin{equation}\label{eq:res-proxy-identity}
+ g(n)B^{-n}=c^{\rho_0(n)}W_0(n)B^{-h_0(n)}.
+\end{equation}
+This identity is exact, including zeros and signs.
+
+A \emph{type} $T$ records all valuations at $S_0$, the finite list
+of prime powers $p^v$ with $p\notin S_0,v\ge2$ that divide $n$
+exactly, and the residue $\xi(T)=n\bmod\mathsf t'$.
+The types form a countable partition, with natural densities
+$\pi_T$ summing to one. Indeed, prescribe finitely many valuations
+and a residue by the Chinese remainder theorem, then exclude
+large prime squares, at upper-density cost $\sum_{p>P}p^{-2}$.
+This bound and capped valuations give tightness. These are local-data
+densities, not individual-source Poisson laws.
+
+Write $W(T)$ for the weight in \eqref{eq:res-proxy-weight}.
+For every $\psi\bmod\mathsf t'$, every integer column $j$,
+$0\le\rho<\mathsf r$, and every type $T$, introduce independent
+Poisson variables of means
+\begin{equation}\label{eq:res-proxy-rates}
+ \lambda_{j,\rho,T}^{(\psi)}
+ =\frac{\mathsf t}{\mathsf r}\pi_T\,
+ \ind_{\{\rho-\mathsf r(\psi+j)
+                    \equiv-\mathsf r\xi(T)\pmod{\mathsf t}\}} .
+\end{equation}
+The residue is included in the type for bookkeeping; at a fixed
+subcell it is already specified by the phase condition.
+The corresponding jump on the circle is
+$c^\rho W(T)B^{-j}$.  Zero weights give zero jumps.
+The total density of types with a specified residue $\xi$ is
+$1/\mathsf t'$.  Exactly $\mathsf r'$ values of $\rho$ admit
+that phase congruence as $\xi$ varies.  Hence, before removing
+zero jumps, the total intensity of each proxy column is
+$(\mathsf t/\mathsf r)(\mathsf r'/\mathsf t')=1$.
+
+\begin{theorem}[Resonance with general local factors]
+\label{thm:res-general}
+Under \eqref{eq:res-general-local}, the Poisson jumps
+\eqref{eq:res-proxy-rates} define a probability law
+$\widetilde\mu_\psi$ on the circle.  It is atomless and its first
+Fourier coefficient is nonzero. For uniform
+$m\in(Y,2Y]$ of fixed phase $\psi$, the law of
+$\{B^m\alpha_B(g)\}$ converges to $\widetilde\mu_\psi$ as
+$Y\to\infty$ through all real scales.
+Consequently $\alpha_B(g)$ is not normal in base $B$.  Set
+\[
+ \widetilde\nu_\psi^{\rm dig}
+       :=\mathcal R_{\alpha_B(g)}\widetilde\mu_\psi.
+\]
+Every fixed word in the digits of $|\alpha_B(g)|$ has natural
+frequency given by $\widetilde\nu_\psi^{\rm dig}$, with the phase
+normalization of Theorem~\ref{thm:res-digits}. Its unrestricted
+frequency is the equal average over the position phases.
+All these frequencies are positive.
+For pure local data the circle law is exactly $\mu_\psi$ of
+\eqref{eq:res-circle-model}, and hence
+$\widetilde\nu_\psi^{\rm dig}=\nu_\psi^{\rm dig}$.
+\end{theorem}
+
+The proof is given in Appendix~\ref{app:proof-finite-marks}.
+
+
+\begin{corollary}[A natural-frequency criterion for general local factors]
+\label{cor:res-general-natural-conditional}
+Fix coefficients satisfying \eqref{eq:res-general-local}.
+For each fixed pair $P,k$ in the finite-encoding construction of
+Appendix~\ref{app:counting} (proof of Theorem~\ref{thm:res-general}),
+fix its unit mark $U^*_{P,k}$ and consider the pure auxiliary coefficients
+\[
+ g^*_{P,k}(n)=a^{\omega(n)}U^*_{P,k}(n).
+\]
+For these coefficients let
+$C^{P,k,R'}_\gamma$, $\Gamma^{P,k,R'}_\gamma$ and
+$\operatorname{Ex}^{P,k}_{R'}$ be the quantities in
+\eqref{eq:res-collision} and \eqref{eq:res-excess}.
+Suppose that, for every fixed $P,k$ and every fixed $R'\ge1$,
+\begin{equation}\label{eq:res-general-all-scale-excess}
+ \operatorname{Ex}^{P,k}_{R'}(Y)
+ =\frac1{M(Y)}\sum_{D(Y)/2<d\le D(Y)}\sum_\gamma
+ \bigl(C^{P,k,R'}_\gamma(D(Y)Y/d)
+                  -\Gamma^{P,k,R'}_\gamma\bigr)_+
+ \longrightarrow0
+\end{equation}
+as $Y\to\infty$ through all real scales.
+
+Then, for every phase $\psi\bmod\mathsf t'$, the law of
+$\{B^m\alpha_B(g)\}$ with $m$ uniform in
+$(Y,2Y]\cap(\psi+\mathsf t'\mathbb Z)$ converges to
+$\widetilde\mu_\psi$ through all scales.  In particular, every
+fixed base-$B$ word $w$ in the digits of $|\alpha_B(g)|$
+has the conditional natural frequency
+\[
+ \lim_{X\to\infty}\frac{\mathsf t'}X
+ \sum_{\substack{1\le m\le X\\m\equiv\psi\;(\mathsf t')}}
+       \ind_{\{\{B^m|\alpha_B(g)|\}\in I_w\}}
+       =\widetilde\nu_\psi^{\rm dig}(I_w).
+\]
+Its unrestricted natural frequency is
+$\mathsf t'^{-1}\sum_\psi\widetilde\nu_\psi^{\rm dig}(I_w)$.
+The hypothesis concerns the auxiliary encodings and their full
+dilation means. Equivalently, for every fixed $P,k,R'$ the pure
+coefficients $g^*_{P,k}$ satisfy the cumulative upper bound of
+Corollary~\ref{cor:res-natural-conditional}. Under the stated
+fully active hypotheses, Proposition~\ref{prop:res-collision-upper}
+verifies this condition for every fixed $P,k,R'$.
+\end{corollary}
+
+\begin{proof}
+In Appendix~\ref{app:proof-finite-marks}, replace the sole use
+of the two-point estimate, for fixed-encoding Poisson laws, by
+\eqref{eq:res-general-all-scale-excess} and the arithmetic interface.
+The translations, truncation bounds and limit order remain valid.
+Atomlessness and Corollary~\ref{cor:inc-logfrequency} give natural
+word frequencies; Corollary~\ref{cor:res-natural-conditional}
+gives the cumulative criterion for each fixed encoding.
+\end{proof}
+
+
+\begin{corollary}[Phase diagram for all active primes]
+\label{cor:res-phase-diagram}
+Let $a\ge2$, let $g\in\mathcal M_a^*$, and suppose that
+every prime outside its finite exceptional set is active.
+Write $a=c^{\mathsf t}$ with $c\ge2$ not a perfect power.
+For every integer base $B\ge2$,
+\[
+ \alpha_B(g)\text{ is normal in base }B
+       \quad\Longleftrightarrow\quad
+ B\notin\{c^{\mathsf r}:\mathsf r\ge1\}.
+\]
+For each excluded base the natural word laws are the digit
+measures $\widetilde\nu_\psi^{\rm dig}$ of
+Theorem~\ref{thm:res-general}, with reflection when the total
+series value is negative.
+\end{corollary}
+
+\begin{proof}
+The prime exponents of $c$ have gcd one, so unique factorization
+makes dependence equivalent to $B=c^{\mathsf r}$, $\mathsf r\ge1$.
+Apply Theorem~\ref{thm:I} in independent bases and
+Theorem~\ref{thm:zero}, using $\delta(g)\le1<\log B$, in dependent
+bases $B\ge3$ without the two-point estimate.
+Theorem~\ref{thm:res-general} supplies the binary case and all
+dependent-base word laws.
+\end{proof}
+
+
+\subsection{Examples and the scope of the classification}
+\label{subsec:res-examples}
+
+After $E(2)$ and its certified bias (Corollary~\ref{cor:bindigits}),
+the following examples vary the local data in the same circle model.
+
+\begin{corollary}[Powers of the prime-factor counts]
+\label{cor:res-omega-powers}
+For every integer $t\ge1$, the two numbers
+\[
+ \sum_{n\ge1}2^{t\omega(n)}2^{-n},\qquad
+ \sum_{n\ge1}2^{t\Omega(n)}2^{-n}
+\]
+have, in base two, the same natural word probabilities as
+$\{\sum_{j\ge1}P_j2^{-j}\}$ with independent
+$P_j\sim\operatorname{Pois}(1)$.
+Every binary word has positive natural frequency.
+Both numbers are nonnormal, and their zero-digit frequency
+lies in
+$[0.5140071734829,\,0.5140071734830]$.
+\end{corollary}
+\begin{proof}
+Use $c=2$, $\mathsf r=1$, $\mathsf t=t$, unit mark one and exponent
+$t\omega$ or $t\Omega$. Each source phase $-n\bmod t$ has density
+$1/t$, giving column intensity one in every starting phase.
+The limiting circle and carry laws coincide; apply
+Corollary~\ref{cor:bindigits}. This asserts equality of limiting
+laws, not finite-height digits.
+\end{proof}
+
+\begin{corollary}[The plus Lambert series]
+\label{cor:res-plus-lambert}
+The number
+\[
+ L_+(2):=\sum_{n\ge1}\frac1{2^n+1}
+\]
+is not normal in base two.  Every binary word has a positive
+natural frequency given by an atomless signed compound
+Poisson circle law.
+\end{corollary}
+The proof is given in Appendix~\ref{app:proof-plus-lambert}.
+
+\paragraph{Genuine phase dependence.}
+For $d_4$ in base two, write
+$\binom{v+3}{3}=2^{e(v)}u(v)$ with $u(v)$ odd.
+Here $\mathsf r=1$, $\mathsf t=2$, and the source phase is
+$v_2(d_4(n))-n\bmod2$.
+The two circle laws $\mu_0$ and $\mu_1$ are different, including
+after all carries. Proposition~\ref{prop:carry-phase-d4} proves
+\[
+ \frac1{2^{20}}\sum_{k=0}^{2^{20}-1}(-1)^k
+     \log\frac{|\widehat\mu_0(k)|}{|\widehat\mu_1(k)|}
+       >\frac15.
+\]
+Thus at least one finite word has different probabilities in
+the two phases.  This statement specifies neither a particular
+word nor a difference already in the one-digit marginal.
+In contrast, Corollary~\ref{cor:res-omega-powers} with $t=2$ shows
+exact phase independence for $4^\omega$ and $4^\Omega$.
+
+\paragraph{Impure local values.}
+For $d_6$ in base six, $d_6(p)=6$ and $d_6(p^2)=21$.
+Theorem~\ref{thm:res-general} uses $\omega(n)$ for heights, encodes
+prime-power data by a finite unit mark, then inserts the rational
+weight after decoding. It gives nonnormality and natural word laws
+without treating $21$ as a base-six unit, throughout the all-active
+part of $\mathcal M_a^*$, including $\mathcal M_a$.
+
+\subsection{Global consequences}
+\label{subsec:res-global-corollaries}
+
+\begin{corollary}[The Lambert series in every Pisot base]
+\label{cor:pisot-lambert-complete}
+For every Pisot number $\beta>1$, put
+\[
+ E(\beta)=\sum_{n\ge1}\frac1{\beta^n-1}.
+\]
+Then
+\[
+ E(\beta)\text{ is normal in base }\beta
+ \quad\Longleftrightarrow\quad
+ \beta\notin\{2^j:j\in\mathbb Z_{\ge1}\}.
+\]
+For a nonintegral Pisot base, normality means genericity of the
+full greedy expansion for the Parry measure, as in
+Lemma~\ref{lem:mme}(ii).  For an integer base this is normality
+in the usual sense.  The only branch of this classification that
+uses the two-point estimate is $\beta=2$.
+\end{corollary}
+
+The proof is given in Appendix~\ref{app:proof-pisot-lambert}.
+
+\begin{remark}[Positive natural frequency and word occurrences]
+\label{rem:log-positive-occurrence}
+If a set of positions $A$ has positive natural density $p$, then
+\[
+ \#(A\cap[1,X])=pX+o(X)\longrightarrow\infty.
+\]
+Thus every cylinder with positive probability in the digit laws
+occurs infinitely often. In particular this applies to every binary
+word for both numbers in Corollary~\ref{cor:bindigits}.
+This deduction supplies no effective bound for the first
+occurrence and no effective rate of convergence of the word
+frequencies. By Lemma~\ref{lem:res-full-support} and
+Theorems~\ref{thm:res-general} and~\ref{thm:res-partial}\textup{(ii)}
+it applies to every word in every resonant digit law of this section.
+
+At scale $x$ the number of sources
+landing in a column is a sum of indicators with probabilities
+$\mathbb P(v_2(\tau(n))=e)$, the largest of which should be of order
+$(\log\log x)^{-1/2}$; it is Poisson only in the limit. Numerically,
+the frequency of the digit $0$ of $E(2)$ on $(Y,2Y]$ is $0.5063$ for
+$Y=2^{22},2^{23},2^{24}$, and $0.4983$ on $(9\,126\,805\,504,2^{34}]$.
+A finite simulation on $2^{24}$ columns, with the empirical odd parts
+of $\tau(n)$ as marks, gives $0.4957$, $0.5041$, $0.5068$ for exponents
+$1+\operatorname{Pois}(\lambda)$ with $\lambda=3.16,100,2000$, and
+$0.5074$ for exponents uniform on $\{0,\ldots,4095\}$. Independently of
+these experiments, Corollary~\ref{cor:bindigits} certifies
+$p_0\in[0.50754291,0.50754579]$. Computations of this size therefore
+do not reveal the sign of $p_0-1/2$.
+\end{remark}
+
+\begin{corollary}[The Bailey--Crandall sequence]
+\label{cor:bailey-crandall}
+Put
+\[
+ x_d=\left\{\sum_{k=1}^{d}\frac{2^d-1}{2^k-1}\right\},\qquad d\ge1.
+\]
+This sequence is not equidistributed with respect to Lebesgue measure.
+Its empirical limiting distribution is the rotation by
+$-E(2)$ of the law in Corollary~\ref{cor:bindigits}. In particular,
+\[
+ \lim_{X\to\infty}\frac1X
+ \sum_{1\le d\le X}\mathbf1_{[2-E(2),\,5/2-E(2))}(x_d)
+       =p_0\in[0.50754291,0.50754579].
+\]
+This disproves Conjecture~5.3 of Bailey--Crandall \cite{BC}.
+\end{corollary}
+The proof is given in Appendix~\ref{app:proof-bailey-crandall}.
+
+This makes no assertion about the finite-attractor alternative
+in Bailey--Crandall's separate Hypothesis~3.1. Positive cylinder
+probabilities make $(x_d)$ dense though not equidistributed:
+$E(2)$ is $2$-dense in the terminology of \cite[Definition~2.1]{BC},
+as already proved in \cite{CS26} (Section~\ref{intro:literature}).
+
+\subsection{Partially active primes}\label{subsec:res-partial}
+
+\begin{theorem}[The active-prime alternatives]\label{thm:res-partial}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For partially active pure data with $\kappa_0>0$,
+Lemma~\ref{lem:res-local-densities}, Proposition~\ref{prop:arith-interface}
+and Corollary~\ref{cor:res-natural-conditional} hold, including
+\eqref{eq:arith-collision-lower} and the every-scale void bound
+\eqref{eq:arith-merged-void}.
+\item Suppose either $\kappa_0\ne1/2$, or $\kappa_0=1/2$ and
+$\Delta_A(X)\ge C_{\rm AS}\log\log\log X$ for all sufficiently
+large $X$ at one fixed $A\ge1$, as in
+Proposition~\ref{prop:half-import}.
+Then Proposition~\ref{prop:res-collision-upper} and
+Theorem~\ref{thm:res-digits} hold through all real scales, with
+natural conditional and unrestricted frequencies.
+\end{enumerate}
+\end{theorem}
+
+Appendix~\ref{app:partial-proof} checks the inputs to counting and
+collisions, which already include the active set. Lower bounds hold
+at every positive density; the full digit law holds away from one
+half, and there when the active set stays far from every real
+character's minus set.
+
+\begin{remark}[Scope of partially active data]
+Theorem~\ref{thm:res-partial} gives the phase-conditioned
+circle laws of Theorem~\ref{thm:res-digits} when $\kappa_0\ne1/2$, and at density one half under
+$\Delta_A(X)\ge C_{\rm AS}\log\log\log X$ eventually.
+Its lower bounds and conditional conclusions always apply at
+half density. A general digit law in the character case of
+Definition~\ref{def:half-character-case} remains open here.
+The modulo-four example in Remark~\ref{rem:res-partial-scope}
+has $\liminf\operatorname{Ex}_1(Y)>0$.
+Outside the character case the method leaves open data for which
+the distance bound fails at arbitrarily large scales.
+A digit law for general partially active impure data remains open here.
+In every resonant Poisson digit law proved here, every word has
+positive natural frequency in every position phase, by
+Lemma~\ref{lem:res-full-support}.
+Theorem~\ref{thm:zero} still gives nonnormality when
+$\delta(g)<\log B$, and the collision criteria in
+Corollaries~\ref{cor:res-natural-conditional} and
+\ref{cor:res-general-natural-conditional} retain their stated scope.
+We do not prove a rate of convergence of the arithmetic frequencies.
+\end{remark}
+
+The model case is the Lambert series over the ideals of a Galois
+number field, whose active primes are the completely split ones
+(Corollary~\ref{cor:galois}). Appendix~\ref{app:partial-ideal} gives
+its binary laws at density below one half, the laws for quadratic
+fields in powers of three at density one half, and the character
+example of Remark~\ref{rem:res-partial-scope}, in which the upper
+pair bound fails.

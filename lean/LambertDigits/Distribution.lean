@@ -1,0 +1,152 @@
+import LambertDigits.Distribution.Main
+
+import LambertDigits.Distribution.PartiallyActive
+import LambertDigits.Distribution.PartialPrefixCases
+import LambertDigits.Distribution.HalfCases
+import LambertDigits.ThirdParty.Arithmetic.NumberTheory.TwoPoint.Correlation.PartiallyActive.PaperGraphMoment
+import LambertDigits.ThirdParty.Arithmetic.NumberTheory.TwoPoint.Correlation.PartiallyActive.PaperGraphLiteral
+import LambertDigits.Distribution.Resonance
+
+import LambertDigits.Distribution.Additive
+
+import LambertDigits.Distribution.Applications
+
+import LambertDigits.Distribution.Pisot
+
+import LambertDigits.Distribution.PisotApplications
+
+import LambertDigits.Distribution.SingleGap
+
+import LambertDigits.Distribution.BinaryApplications
+
+import LambertDigits.Distribution.Profile
+
+import LambertDigits.Distribution.BoundedPrimeValues
+
+import LambertDigits.Distribution.BoundedPrimeLaws
+
+import LambertDigits.Distribution.NonlinearCollisions
+
+import LambertDigits.Distribution.ConstantPrimeUniformLaws
+
+import LambertDigits.Distribution.NonlinearLowerBounds
+
+import LambertDigits.Distribution.NonlinearLaws
+
+import LambertDigits.Distribution.PatternLowerBounds
+
+import LambertDigits.Distribution.EPS
+
+import LambertDigits.Distribution.RepeatedSources
+import LambertDigits.Distribution.ProfileSharpness
+
+import LambertDigits.Distribution.PairCriteria
+
+import LambertDigits.Distribution.ArithmeticCounting
+
+import LambertDigits.Distribution.NaturalResonance
+
+import LambertDigits.Distribution.TameCountingLower
+
+import LambertDigits.Distribution.CountingInterface
+
+import LambertDigits.Distribution.TameCountingLaws
+
+import LambertDigits.Distribution.PartialCorrelations
+import LambertDigits.Distribution.PartialDistance
+import LambertDigits.Distribution.PartialArithmetic
+import LambertDigits.Distribution.PartialActiveNaturalAssembly
+import LambertDigits.Distribution.PartialActiveHalfAssembly
+
+import LambertDigits.Distribution.ThinPisot
+import LambertDigits.Distribution.QuadraticReciprocals
+import LambertDigits.Distribution.PrimeIndices
+import LambertDigits.Distribution.AdditiveScope
+import LambertDigits.Distribution.CharacterScope
+import LambertDigits.Distribution.SignedLambert
+import LambertDigits.Distribution.FrameworkShort
+import LambertDigits.Distribution.GaussianFramework
+import LambertDigits.Distribution.AnalyticTools
+import LambertDigits.Distribution.PoissonEstimates
+import LambertDigits.Distribution.CommonTruncation
+import LambertDigits.Distribution.NormalityTransfers
+import LambertDigits.Distribution.BilateralIdentity
+import LambertDigits.Distribution.FrameStructure
+import LambertDigits.Distribution.OmittedPrimeStatisticsNat
+import LambertDigits.Distribution.RealPrimeMoments
+
+import LambertDigits.Distribution.GaussianDistance
+import LambertDigits.Distribution.NegativeCharacterDistance
+
+import LambertDigits.Distribution.CharacterCase
+import LambertDigits.Distribution.GaloisBinary
+import LambertDigits.Distribution.GaloisClassification
+import LambertDigits.Distribution.GaussianNatural
+import LambertDigits.Distribution.GaussianUnitMass
+import LambertDigits.Distribution.OriginalNaturalConsequences
+import LambertDigits.Distribution.OriginalPartialPairs
+import LambertDigits.Distribution.PureGaloisNatural
+import LambertDigits.Distribution.QuadraticCharacterLaws
+
+import LambertDigits.Distribution.CarryPhaseMoments
+import LambertDigits.Distribution.CarryPhaseSeparation
+
+import LambertDigits.Distribution.ThinDigitBlocks
+import LambertDigits.Distribution.ThinSeriesAssembly
+
+import LambertDigits.Distribution.DigitReflection
+import LambertDigits.Distribution.MantissaCells
+import LambertDigits.Distribution.ParryMeasure
+import LambertDigits.Distribution.RealCoverage
+import LambertDigits.Distribution.RealOmittedPrimeStatistics
+import LambertDigits.Distribution.RealRemainderEntropy
+import LambertDigits.Distribution.RealRowSquares
+import LambertDigits.Distribution.UnsharedRealSources
+import LambertDigits.Distribution.RealCommonTail
+import LambertDigits.Distribution.ExistingFrameworkHeads
+import LambertDigits.Distribution.HalfOpenDigitTargets
+import LambertDigits.Distribution.RealCellFullness
+import LambertDigits.Distribution.RealFrameOrders
+import LambertDigits.Distribution.CoverageDetails
+import LambertDigits.Distribution.QLogarithmIdentities
+import LambertDigits.Distribution.RealInformationGain
+import LambertDigits.Distribution.OriginalIncidenceMoments
+import LambertDigits.Distribution.RealWordAtoms
+import LambertDigits.Distribution.ErdosLambertDetails
+
+import LambertDigits.Distribution.PoissonFullSupport
+import LambertDigits.Distribution.QuadraticFieldMismatch
+import LambertDigits.Distribution.QuadraticFieldPoissonModel
+import LambertDigits.Distribution.PositiveResonance
+import LambertDigits.Distribution.QuadraticFieldNatural
+import LambertDigits.Distribution.PureGaloisNaturalAllDegrees
+
+import LambertDigits.Distribution.ArithmeticAntipinning
+
+import LambertDigits.Distribution.OriginalArithmeticAntipinning
+import LambertDigits.Distribution.MergedAntipinning
+import LambertDigits.Distribution.MergedSupportIntensity
+import LambertDigits.Distribution.UnmarkedMergedIntensity
+import LambertDigits.Distribution.OriginalSignedFourier
+import LambertDigits.Distribution.RationalPoissonGapTail
+import LambertDigits.Distribution.PaperGlobalBad
+import LambertDigits.Distribution.PaperCappedDecomposition
+import LambertDigits.Distribution.PaperLowWeighted
+import LambertDigits.Distribution.LiteralPaperSupplies
+import LambertDigits.Distribution.FiniteSampling
+import LambertDigits.Distribution.LiteralRoughShifts
+import LambertDigits.Distribution.LiteralCentering
+import LambertDigits.Distribution.PaperGraphNorm
+import LambertDigits.Distribution.DirectedBin
+import LambertDigits.Distribution.RealZeroLaws
+import LambertDigits.Distribution.FreeDeletion
+import LambertDigits.Distribution.RealZeroClass
+import LambertDigits.Distribution.LiteralParametric
+import LambertDigits.Distribution.LiteralResidueDeletion
+import LambertDigits.Distribution.ResidueDeletion
+import LambertDigits.Distribution.RealZeroOnePoint
+import LambertDigits.Distribution.RealFourierAtoms
+import LambertDigits.Distribution.IndependentPivots
+import LambertDigits.Distribution.SeparatedTargetAtoms
+import LambertDigits.Distribution.RealZeroExceptions
+import LambertDigits.Distribution.ParryDigitMeasure

@@ -1,0 +1,26 @@
+{
+  "model": "divisor",
+  "lower": "0.50754291",
+  "upper": "0.50754579",
+  "even_lower_numerator": 704478455041235416698122425953,
+  "even_lower_denominator": 1267650600228229401496703205376,
+  "odd_lower_numerator": 281573235909423523514884093025,
+  "odd_lower_denominator": 633825300114114700748351602688,
+  "asserted_endpoints_verified": true
+}
+{
+  "model": "unmarked-common",
+  "lower": "0.51400710",
+  "upper": "0.51400725",
+  "even_lower_numerator": 765026871859154960964788048535,
+  "even_lower_denominator": 1267650600228229401496703205376,
+  "odd_lower_numerator": 502623728369074440531915155505,
+  "odd_lower_denominator": 1267650600228229401496703205376,
+  "asserted_endpoints_verified": true
+}
+{
+  "model": "unmarked-60",
+  "lower": "0.5140071734829",
+  "upper": "0.5140071734830",
+  "asserted_endpoints_verified": true
+}

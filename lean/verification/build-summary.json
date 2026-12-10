@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "PASS: completed local build and verification",
+  "toolchain": {
+    "version": "4.34.1",
+    "runtime": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  },
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "official_cache": {
+    "exit_code": 0,
+    "requested_files": 8908,
+    "downloaded_files": 8908
+  },
+  "modules": {
+    "proof_import_closure": 7498,
+    "generated_audit": 1,
+    "verified_total": 7499
+  },
+  "build": {
+    "initial_project_objects": 0,
+    "exit_code": 0,
+    "lake_slots": 8,
+    "lake_slot_counts": [
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "compiler_threads": 1,
+    "final_incremental_lake_slots": 4,
+    "final_incremental_elapsed_seconds": 12.58,
+    "cold_sequence_wall_elapsed_seconds": 8153.0,
+    "session_build_span_seconds": 14797.0,
+    "last_default_build_phase_seconds": 871.0,
+    "interruptions_without_observed_exit": 0,
+    "controlled_graph_restarts": 10,
+    "completed_default_build_phases": 3
+  },
+  "up_to_date": {
+    "exit_code": 0,
+    "elapsed_seconds": 6.199,
+    "success_output_observed": true
+  },
+  "artifact_freshness": {
+    "all_sources_have_genuine_fresh_traces": true,
+    "verified_modules": 7499
+  },
+  "statement_types": {
+    "status": "PASS: all public statement types checked and printed",
+    "public_entries": 67,
+    "audit_module": "LambertDigits.PaperAudit",
+    "exit_code": 0,
+    "printed_types_file": "statement-types.txt",
+    "printed_types_sha256": "46a014ecb6a7549b71738cc72fc49789065b071e175d34c86ad777596613a67d"
+  },
+  "axioms": {
+    "public_entries": 67,
+    "bundle_declarations": 1,
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unexpected_axioms": 0,
+    "all_requested_source_checks": 13524
+  },
+  "source_manifest_sha256": "3aab6bf251fb8f68d667c752496884586a1b2811243db287bfa6e103962f64a3",
+  "source_binding_sha256": "5106d2d800075d277bce764506cd9fec33de82a698b1909ae19cad22bc46b526",
+  "paper_sha256": {
+    "erdos_borwein_lambert_digits.pdf": "f7edce9417fdada4d232aa4355aea4a84832cf744247056e9fcfb48ec87f6d8b",
+    "overview.pdf": "807af7a6c4852372895d810938982cf254c00b61a3c3502e369bbfb8cf329661"
+  },
+  "limits": [
+    "The scale threshold for the relative rate requires active-mass data. The rate constant and mass threshold are real expressions in the supplied parameters and algebraic data.",
+    "The stated nonformalized remarks are not part of the public index.",
+    "No independent-machine build or full-project fresh-kernel replay is asserted by this record."
+  ]
+}

@@ -1,0 +1,2252 @@
+# Normalized upstream-to-compatibility comparison; see PROVENANCE.md.
+# Original upstream: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd at c39a751132c88b6e8080b74c74023fd95b3d8be0.
+# Compatibility patch: https://github.com/openai/math at 3344da59991ed94f9ba711217b29c1d760badfa6.
+
+--- PrimeNumberTheoremAnd/Auxiliary.lean
++++ Erdos970/Auxiliary.lean
+@@ -1,6 +1,7 @@
+ import Mathlib.Analysis.Complex.RealDeriv
+ import Mathlib.Analysis.InnerProductSpace.Basic
+ namespace Complex
++open _root_.Complex
+ lemma hasDerivAt_ofReal (x : ℝ) : HasDerivAt ofReal 1 x :=
+   HasDerivAt.ofReal_comp <| hasDerivAt_id x
+ lemma deriv_ofReal (x : ℝ) : deriv ofReal x = 1 :=
+@@ -16,14 +17,14 @@
+   hf.hasDerivAt.comp_ofReal.deriv
+ lemma Differentiable.comp_ofReal {e : ℂ → ℂ} (h : Differentiable ℂ e) :
+     Differentiable ℝ (fun x : ℝ ↦ e x) :=
+-  fun _ ↦ h.differentiableAt.comp_ofReal
++  fun _ ↦ DifferentiableAt.comp_ofReal h.differentiableAt
+ lemma DifferentiableAt.ofReal_comp {z : ℝ} {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f z) :
+     DifferentiableAt ℝ (fun (y : ℝ) ↦ (f y : ℂ)) z :=
+   hf.hasDerivAt.ofReal_comp.differentiableAt
+ lemma Differentiable.ofReal_comp {f : ℝ → ℝ} (hf : Differentiable ℝ f) :
+     Differentiable ℝ (fun (y : ℝ) ↦ (f y : ℂ)) :=
+-  fun _ ↦ hf.differentiableAt.ofReal_comp
+-open Complex ContinuousLinearMap in
++  fun _ ↦ DifferentiableAt.ofReal_comp hf.differentiableAt
++open _root_.Complex ContinuousLinearMap in
+ lemma HasDerivAt.of_hasDerivAt_ofReal_comp {z : ℝ} {f : ℝ → ℝ} {u : ℂ}
+     (hf : HasDerivAt (fun y ↦ (f y : ℂ)) u z) :
+     ∃ u' : ℝ, u = u' ∧ HasDerivAt f u' z := by
+@@ -37,7 +38,7 @@
+ lemma DifferentiableAt.ofReal_comp_iff {z : ℝ} {f : ℝ → ℝ} :
+     DifferentiableAt ℝ (fun (y : ℝ) ↦ (f y : ℂ)) z ↔ DifferentiableAt ℝ f z := by
+   refine ⟨fun H ↦ ?_, ofReal_comp⟩
+-  obtain ⟨u, _, hu₂⟩ := H.hasDerivAt.of_hasDerivAt_ofReal_comp
++  obtain ⟨u, _, hu₂⟩ := HasDerivAt.of_hasDerivAt_ofReal_comp H.hasDerivAt
+   exact HasDerivAt.differentiableAt hu₂
+ lemma Differentiable.ofReal_comp_iff {f : ℝ → ℝ} :
+     Differentiable ℝ (fun (y : ℝ) ↦ (f y : ℂ)) ↔ Differentiable ℝ f :=
+
+--- PrimeNumberTheoremAnd/EulerMaclaurin.lean
++++ Erdos970/EulerMaclaurin.lean
+@@ -1,6 +1,4 @@
+-module
+-public import Mathlib.NumberTheory.AbelSummation
+-@[expose] public section
++import Mathlib.NumberTheory.AbelSummation
+ open Finset Interval MeasureTheory
+ variable {𝕜 : Type*} [RCLike 𝕜] {f : ℝ → 𝕜} {a b : ℝ}
+ noncomputable def B1 (x : ℝ) : ℝ := x - ⌊x⌋₊ - 1 / 2
+
+--- PrimeNumberTheoremAnd/Fourier.lean
++++ Erdos970/Fourier.lean
+@@ -9,15 +9,14 @@
+ local instance {E : Type*} : Coe (E → ℝ) (E → ℂ) := ⟨fun f n => f n⟩
+ section lemmas
+ @[simp]
+-theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 :=
+-  NNReal.coe_eq_one.mp (by simp)
++theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 := NNReal.coe_eq_one.mp (by simp)
+ @[simp]
+ theorem nnnorm_circle_smul (z : Circle) (s : ℂ) : ‖z • s‖₊ = ‖s‖₊ := by
+   simp [show z • s = z.val * s from rfl]
+ noncomputable def e (u : ℝ) : ℝ →ᵇ ℂ where
+   toFun v := 𝐞 (-v * u)
+   map_bounded' :=
+-    ⟨2, fun x y => (dist_le_norm_add_norm _ _).trans (by simp [Circle.norm_coe, one_add_one_eq_two])⟩
++    ⟨2, fun x y => (dist_le_norm_add_norm _ _).trans (by simp [one_add_one_eq_two])⟩
+ @[simp] lemma e_apply (u : ℝ) (v : ℝ) : e u v = 𝐞 (-v * u) := rfl
+ theorem hasDerivAt_e {u x : ℝ} : HasDerivAt (e u) (-2 * π * u * I * e u x) x := by
+   have l2 : HasDerivAt (fun v => -v * u) (-u) x := by
+
+--- PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean
++++ Erdos970/Mathlib/Algebra/Notation/Support.lean
+@@ -1,8 +1,8 @@
+ import Mathlib.Algebra.Notation.Support
+ namespace Function
+ variable {α : Type*} [Zero α]
+-theorem support_id : support (id : α → α) = {0}ᶜ := by
++theorem support_id : _root_.Function.support (id : α → α) = {0}ᶜ := by
+   ext; simp
+-theorem support_id' {α : Type*} [Zero α] : support (fun x : α ↦ x) = {0}ᶜ :=
++theorem support_id' {α : Type*} [Zero α] : _root_.Function.support (fun x : α ↦ x) = {0}ᶜ :=
+   support_id
+ end Function
+
+# PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean -> Erdos970/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean: normalized code identical.
+
+--- PrimeNumberTheoremAnd/MellinCalculus.lean
++++ Erdos970/MellinCalculus.lean
+@@ -1,4 +1,3 @@
+-import Architect
+ import Batteries.Tactic.Lemma
+ import Mathlib.Algebra.GroupWithZero.Units.Basic
+ import Mathlib.Analysis.MellinTransform
+@@ -7,7 +6,8 @@
+ import Mathlib.Tactic.GCongr
+ import PrimeNumberTheoremAnd.Auxiliary
+ open scoped ContDiff
+-set_option lang.lemmaCmd true
++open _root_.Complex _root_.Topology _root_.Filter _root_.Real _root_.MeasureTheory
++  _root_.Set _root_.Function
+ theorem MeasureTheory.setIntegral_integral_swap {α : Type*} {β : Type*} {E : Type*}
+     [MeasurableSpace α] [MeasurableSpace β] {μ : MeasureTheory.Measure α}
+     {ν : MeasureTheory.Measure β} [NormedAddCommGroup E]
+@@ -19,7 +19,7 @@
+   apply integral_integral_swap
+   convert hf.integrable
+   exact Measure.prod_restrict s t
+-open Complex Topology Filter Real MeasureTheory Set
++open Erdos970.Complex Erdos970.MeasureTheory
+ variable {𝕂 : Type*} [RCLike 𝕂]
+ lemma MeasureTheory.integral_comp_mul_right_I0i_haar
+     (f : ℝ → 𝕂) {a : ℝ} (ha : 0 < a) :
+@@ -159,18 +159,13 @@
+   filter_upwards [Ioi_mem_atTop b] with c hc; replace hc := mem_Ioi.mp hc
+   refine norm_le_zero_iff.mpr <| Function.support_subset_iff'.mp fSupp c ?_
+   exact fun h ↦ by linarith [mem_Icc.mp h]
++open Erdos970.Filter
+ lemma deriv.ofReal_comp' {f : ℝ → ℝ} :
+     deriv (fun x : ℝ ↦ (f x : ℂ)) = (fun x ↦ ((deriv f) x : ℂ)) :=
+   funext fun _ ↦ deriv.ofReal_comp
+ lemma deriv.comp_ofReal' {e : ℂ → ℂ} (hf : Differentiable ℂ e) :
+     deriv (fun x : ℝ ↦ e x) = fun (x : ℝ) ↦ deriv e x :=
+   funext fun _ ↦ deriv.comp_ofReal (hf.differentiableAt)
+-@[blueprint
+-  (title := "PartialIntegration")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma PartialIntegration (f g : ℝ → ℂ)
+     (fDiff : DifferentiableOn ℝ f (Ioi 0))
+     (gDiff : DifferentiableOn ℝ g (Ioi 0))
+@@ -206,23 +201,9 @@
+     TendstoAtZero_of_support_in_Icc (f * g) ha fgSupp
+   have lim_at_inf : Tendsto (f * g) atTop (𝓝 0) := TendstoAtTop_of_support_in_Icc (f * g) fgSupp
+   apply PartialIntegration f g fDiff gDiff fDerivgInt gDerivfInt lim_at_zero lim_at_inf
+-blueprint_comment
+ local notation (name := mellintransform) "𝓜" => mellin
+-blueprint_comment
+-@[blueprint
+-  (title := "MellinConvolution")
+-  (statement :=
+-)]
+ noncomputable def MellinConvolution (f g : ℝ → 𝕂) (x : ℝ) : 𝕂 :=
+   ∫ y in Ioi 0, f y * g (x / y) / y
+-blueprint_comment
+-@[blueprint
+-  (title := "MellinConvolutionSymmetric")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma MellinConvolutionSymmetric (f g : ℝ → 𝕂) {x : ℝ} (xpos : 0 < x) :
+     MellinConvolution f g x = MellinConvolution g f x := by
+   unfold MellinConvolution
+@@ -258,14 +239,6 @@
+ lemma support_MellinConvolution (f g : ℝ → 𝕂) :
+     (MellinConvolution f g).support ⊆ f.support * g.support :=
+   support_MellinConvolution_subsets subset_rfl subset_rfl
+-blueprint_comment
+-set_option backward.isDefEq.respectTransparency false in
+-@[blueprint
+-  (title := "MellinConvolutionTransform")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ lemma MellinConvolutionTransform (f g : ℝ → ℂ) (s : ℂ)
+     (hf : IntegrableOn (fun x y ↦ f y * g (x / y) / (y : ℂ) * (x : ℂ) ^ (s - 1)).uncurry
+       (Ioi 0 ×ˢ Ioi 0)) :
+@@ -311,7 +284,6 @@
+     {s : ℂ | σ₁ ≤ s.re ∧ s.re ≤ σ₂} ∈
+       𝓟 {s | σ₁ ≤ s.re ∧ s.re ≤ σ₂} :=
+   mem_principal_self _
+-set_option backward.isDefEq.respectTransparency false in
+ lemma MellinOfPsi_aux {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
+     (suppν : ν.support ⊆ Set.Icc (1 / 2) 2)
+     {s : ℂ} (hs : s ≠ 0) :
+@@ -355,13 +327,6 @@
+   · simp only [neg_mul, neg_inj]
+     conv => lhs; rhs; intro; rw [← mul_one_div, mul_comm]
+     rw [integral_const_mul]
+-blueprint_comment
+-@[blueprint
+-  (title := "MellinOfPsi")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ lemma MellinOfPsi {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
+     (suppν : ν.support ⊆ Set.Icc (1 / 2) 2) :
+     ∃ C > 0, ∀ (σ₁ : ℝ) (_ : 0 < σ₁) (s : ℂ) (_ : σ₁ ≤ s.re) (_ : s.re ≤ 2),
+@@ -417,21 +382,8 @@
+     have : 0 ≤ 1 * ‖s‖⁻¹ := by positivity
+     linarith
+   · exact ⟨C, lt_of_le_of_ne Cnonneg fun a ↦ CeqZero (id (Eq.symm a)), mainBnd⟩
+-blueprint_comment
+-@[blueprint
+-  (title := "DeltaSpike")
+-  (statement :=
+-)]
+ noncomputable def DeltaSpike (ν : ℝ → ℝ) (ε : ℝ) : ℝ → ℝ :=
+   fun x ↦ ν (x ^ (1 / ε)) / ε
+-blueprint_comment
+-@[blueprint
+-  (title := "DeltaSpikeMass")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma DeltaSpikeMass {ν : ℝ → ℝ} (mass_one : ∫ x in Ioi 0, ν x / x = 1) {ε : ℝ}
+     (εpos : 0 < ε) : ∫ x in Ioi 0, ((DeltaSpike ν ε) x) / x = 1 :=
+   calc
+@@ -482,13 +434,6 @@
+ lemma DeltaSpikeOfRealContinuous {ν : ℝ → ℝ} {ε : ℝ} (εpos : 0 < ε)
+     (diffν : ContDiff ℝ 1 ν) : Continuous (fun x ↦ (DeltaSpike ν ε x : ℂ)) :=
+   continuous_ofReal.comp <| DeltaSpikeContinuous εpos diffν
+-blueprint_comment
+-set_option backward.isDefEq.respectTransparency false in
+-@[blueprint
+-  (title := "MellinOfDeltaSpike")
+-  (statement :=
+-)
+-  (proof :=  )]
+ theorem MellinOfDeltaSpike (ν : ℝ → ℝ) {ε : ℝ} (εpos : ε > 0) (s : ℂ) :
+     𝓜 (fun x ↦ (DeltaSpike ν ε x : ℂ)) s = 𝓜 (fun x ↦ (ν x : ℂ)) (ε * s) := by
+   unfold DeltaSpike
+@@ -497,23 +442,9 @@
+   simp only [one_div, inv_inv, ofReal_inv, div_inv_eq_mul, real_smul]
+   rw [mul_div_cancel_left₀ _ (ne_zero_of_re_pos εpos)]
+   ring_nf
+-blueprint_comment
+-@[blueprint
+-  (title := "MellinOfDeltaSpikeAt1")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "corollary")]
+ lemma MellinOfDeltaSpikeAt1 (ν : ℝ → ℝ) {ε : ℝ} (εpos : ε > 0) :
+     𝓜 (fun x ↦ (DeltaSpike ν ε x : ℂ)) 1 = 𝓜 (fun x ↦ (ν x : ℂ)) ε := by
+   convert MellinOfDeltaSpike ν εpos 1; simp [mul_one]
+-@[blueprint
+-  (title := "MellinOfDeltaSpikeAt1-asymp")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma MellinOfDeltaSpikeAt1_asymp {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
+     (suppν : ν.support ⊆ Set.Icc (1 / 2) 2)
+     (mass_one : ∫ x in Set.Ioi 0, ν x / x = 1) :
+@@ -528,10 +459,10 @@
+       have := diffν.continuous; continuity
+     · apply Asymptotics.IsBigO.trans_le (g' := fun _ ↦ (0 : ℝ)) ?_ (by simp)
+       apply BigO_zero_atTop_of_support_in_Icc (a := 1 / 2) (b := 2)
+-      rwa [ν.support_ofReal]
++      rwa [Erdos970.Function.support_ofReal (f := ν)]
+     · apply Asymptotics.IsBigO.trans_le (g' := fun _ ↦ (0 : ℝ)) ?_ (by simp)
+       apply BigO_zero_atZero_of_support_in_Icc (a := 1 / 2) (b := 2) (ha := (by norm_num))
+-      rwa [ν.support_ofReal]
++      rwa [Erdos970.Function.support_ofReal (f := ν)]
+   have := ofReal_zero ▸ diff.isBigO_sub
+   simp only [sub_sub_sub_cancel_right, sub_zero] at this
+   convert! this using 1
+@@ -544,24 +475,10 @@
+         integral_congr_ae (Filter.Eventually.of_forall fun t => by push_cast; ring)
+     _ = ((∫ t in Ioi 0, ν t / t : ℝ) : ℂ) := integral_ofReal
+     _ = 1 := by rw [mass_one, ofReal_one]
+-blueprint_comment
+-@[blueprint
+-  (title := "MellinOf1")
+-  (statement :=
+-)
+-  (proof :=  )]
+ lemma MellinOf1 (s : ℂ) (h : s.re > 0) :
+     𝓜 ((fun x ↦ if 0 < x ∧ x ≤ 1 then 1 else 0)) s = 1 / s := by
+   convert (hasMellin_one_Ioc h).right
+   congr
+-blueprint_comment
+-@[blueprint
+-  (title := "Smooth1")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "definition")]
+ noncomputable def Smooth1 (ν : ℝ → ℝ) (ε : ℝ) : ℝ → ℝ :=
+   MellinConvolution (fun x ↦ if 0 < x ∧ x ≤ 1 then 1 else 0) (DeltaSpike ν ε)
+ lemma Smooth1_def_ite {ν : ℝ → ℝ} {ε x : ℝ} (xpos : 0 < x) :
+@@ -604,7 +521,6 @@
+       · exact differentiableAt_fun_id.mul <| differentiableAt_fun_id.log (by linarith)
+       · simp only [differentiableAt_fun_id]
+   exact mono (by rw [mem_Ici]) (mem_Ici.mpr <| le_of_lt hc) hc
+-blueprint_comment
+ lemma Smooth1Properties_below_aux {x ε : ℝ} (hx : x ≤ 1 - Real.log 2 * ε) (εpos : 0 < ε) :
+     x < 2 ^ (-ε) := by
+   calc
+@@ -612,13 +528,6 @@
+     _ < 2 ^ (-ε) := ?_
+   rw [sub_lt_iff_lt_add, add_comm, ← sub_lt_iff_lt_add]
+   exact (div_lt_iff₀ εpos).mp <| Smooth1Properties_estimate εpos
+-@[blueprint
+-  (title := "Smooth1Properties-below")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma Smooth1Properties_below {ν : ℝ → ℝ} (suppν : ν.support ⊆ Icc (1 / 2) 2)
+     (mass_one : ∫ x in Ioi 0, ν x / x = 1) :
+     ∃ (c : ℝ), 0 < c ∧ c = Real.log 2 ∧
+@@ -696,13 +605,6 @@
+     have pos : 0 < y ^ (1 / ε) := rpow_pos_of_pos ypos _
+     rw [ge_iff_le, div_le_iff₀, div_mul_eq_mul_div, le_div_iff₀', mul_comm] <;> try linarith
+   · rw [ge_iff_le, le_div_iff₀ <| ypos]; exact (mul_le_iff_le_one_right zero_lt_two).mpr y1
+-@[blueprint
+-  (title := "Smooth1Properties-above")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma Smooth1Properties_above {ν : ℝ → ℝ} (suppν : ν.support ⊆ Icc (1 / 2) 2) :
+     ∃ (c : ℝ), 0 < c ∧ c = 2 * Real.log 2 ∧
+       ∀ (ε x) (_ : ε ∈ Ioo 0 1), 1 + c * ε ≤ x → Smooth1 ν ε x = 0 := by
+@@ -756,13 +658,6 @@
+     have : 0 < x / y := by positivity
+     have : 0 ≤ g (x / y) := g_nonneg _ this
+     positivity
+-@[blueprint
+-  (title := "Smooth1Nonneg")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma Smooth1Nonneg {ν : ℝ → ℝ} (νnonneg : ∀ x > 0, 0 ≤ ν x) {ε x : ℝ}
+     (xpos : 0 < x) (εpos : 0 < ε) : 0 ≤ Smooth1 ν ε x := by
+   dsimp [Smooth1]
+@@ -782,13 +677,6 @@
+     · have := integral_comp_rpow_I0i_haar_real (fun y ↦ ν y) (one_div_ne_zero εpos.ne')
+       rw [← this, abs_of_pos <| one_div_pos.mpr εpos]
+       field_simp
+-@[blueprint
+-  (title := "Smooth1LeOne")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma Smooth1LeOne {ν : ℝ → ℝ} (νnonneg : ∀ x > 0, 0 ≤ ν x)
+     (mass_one : ∫ x in Ioi 0, ν x / x = 1) {ε : ℝ} (εpos : 0 < ε) {x : ℝ} (xpos : 0 < x) :
+     Smooth1 ν ε x ≤ 1 := by
+@@ -820,14 +708,6 @@
+       apply div_nonneg
+       · apply νnonneg; exact rpow_pos_of_pos (div_pos xpos <| mem_Ioi.mp hy) _
+       · positivity
+-blueprint_comment
+-@[blueprint
+-  (title := "MellinOfSmooth1a")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma MellinOfSmooth1a {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
+     (suppν : ν.support ⊆ Icc (1 / 2) 2)
+     {ε : ℝ} (εpos : 0 < ε) {s : ℂ} (hs : 0 < s.re) :
+@@ -869,9 +749,11 @@
+       simp only [IntegrableOn, Measure.restrict_restrict_of_subset SsubI]
+       apply MeasureTheory.Integrable.mono_measure ?_
+       · apply MeasureTheory.Measure.restrict_mono' SsubT.eventuallyLE le_rfl
++      change Integrable (fun x : ℝ × ℝ => f x.2 * (x.1 : ℂ) ^ (s - 1))
++        (volume.restrict (Tx ×ˢ Ty))
+       have : volume.restrict (Tx ×ˢ Ty) = (volume.restrict Tx).prod (volume.restrict Ty) := by
+         rw [Measure.prod_restrict, MeasureTheory.Measure.volume_eq_prod]
+-      erw [this]; conv => lhs; intro; rw [mul_comm]
++      conv => rw [this]; lhs; intro; rw [mul_comm]
+       apply MeasureTheory.Integrable.mul_prod (f := fun x ↦ (x : ℂ) ^ (s - 1))
+         (μ := Measure.restrict volume Tx)
+       · simp only [Tx]
+@@ -895,12 +777,6 @@
+       algebraMap.coe_zero, g]; rfl
+   · rw [MellinOf1 s hs, MellinOfDeltaSpike ν εpos s]
+     simp
+-@[blueprint
+-  (title := "MellinOfSmooth1b")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma MellinOfSmooth1b {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
+     (suppν : ν.support ⊆ Set.Icc (1 / 2) 2) :
+     ∃ (C : ℝ) (_ : 0 < C), ∀ (σ₁ : ℝ) (_ : 0 < σ₁)
+@@ -926,13 +802,6 @@
+     _                        = C * (ε * ‖s‖ ^ 2)⁻¹ := by
+       simp only [norm_inv, mul_inv_rev]
+       ring
+-@[blueprint
+-  (title := "MellinOfSmooth1c")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma MellinOfSmooth1c {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
+     (suppν : ν.support ⊆ Icc (1 / 2) 2)
+     (mass_one : ∫ x in Ioi 0, ν x / x = 1) :
+@@ -945,13 +814,6 @@
+   rw [MellinOfSmooth1a diffν suppν hε'.1 (s := 1) (by norm_num)]
+   simp only [inv_one, mul_one, one_mul, id_eq, Real.norm_eq_abs]
+   exact hε
+-@[blueprint
+-  (title := "Smooth1ContinuousAt")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma Smooth1ContinuousAt {SmoothingF : ℝ → ℝ}
+     (diffSmoothingF : ContDiff ℝ 1 SmoothingF)
+     (SmoothingFpos : ∀ x > 0, 0 ≤ SmoothingF x)
+
+--- PrimeNumberTheoremAnd/IEANTN/Mertens.lean
++++ Erdos970/MertensClassical.lean
+@@ -14,10 +14,9 @@
+ import Mathlib.Analysis.SpecialFunctions.Log.Summable
+ import Mathlib.Algebra.Group.Submonoid.BigOperators
+ import PrimeNumberTheoremAnd.EulerMaclaurin
+-import Architect
+ theorem Filter.EventuallyEq.iff_eventually {α : Type _} {β : Type _} {l : Filter α} {f g : α → β} : f =ᶠ[l] g ↔ ∀ᶠ (x : α) in l, f x = g x := by rfl
+ namespace Real
+-open Filter Asymptotics
++open _root_.Real _root_.Filter _root_.Asymptotics
+ theorem inv_log_eq_o_one : (fun x ↦ 1 / log x) =o[atTop] (fun _ ↦ (1:ℝ)) := by
+     rw [isLittleO_one_iff]
+     convert tendsto_log_atTop.inv_tendsto_atTop using 1
+@@ -27,7 +26,7 @@
+     exact tendsto_abs_atTop_atTop.comp (tendsto_log_atTop.comp tendsto_log_atTop)
+ end Real
+ section Issue1584
+-open MeasureTheory Set Filter Topology
++open _root_.MeasureTheory _root_.Set _root_.Filter _root_.Topology
+ private lemma integrableOn_log_mul_exp_neg :
+     IntegrableOn (fun v : ℝ => Real.log v * Real.exp (-v)) (Ioi 0) := by
+   rw [← Set.Ioc_union_Ioi_eq_Ioi (zero_le_one' ℝ), integrableOn_union]
+@@ -240,22 +239,12 @@
+   ring
+ end Issue1584
+ namespace Mertens
+-blueprint_comment
+-open Real Finset Filter Asymptotics Topology
++open _root_.Real Erdos970.Real _root_.Finset _root_.Filter _root_.Asymptotics _root_.Topology
+ open ArithmeticFunction hiding log
+ lemma sum_Ioc_one_eq_sum_Ioc_zero {f : ℕ → ℝ} {x : ℕ} (hx : 1 ≤ x) (hf : f 1 = 0) :
+     ∑ n ∈ Ioc 1 x, f n = ∑ n ∈ Ioc 0 x, f n := by
+   rw [(by rfl : Ioc 0 x = Icc 1 x), ← add_sum_Ioc_eq_sum_Icc hx]
+   simpa
+-@[blueprint
+-  "Mertens-sum-log"
+-  (title := "Partial sum of logarithm identity")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")
+-  (discussion := 1303)]
+ theorem sum_log_eq {x : ℝ} (hx : 1 ≤ x) :
+     ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n =
+       x * log x - (x - ⌊x⌋₊ - 1 / 2) * log x - x + 1 + ∫ t in 1..x, (t - ⌊t⌋₊ - 1 / 2) / t := by
+@@ -272,15 +261,6 @@
+     ring
+   · simp only [deriv_log', Set.uIcc_of_le hx]
+     fun_prop (disch := grind)
+-@[blueprint
+-  "Mertens-sum-log-le"
+-  (title := "Partial sum of logarithm upper bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")
+-  (discussion := 1304)]
+ theorem sum_log_le {x : ℝ} (hx : 1 ≤ x) :
+     ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n ≤ x * log x := by
+   calc
+@@ -303,15 +283,6 @@
+     gcongr <;> linarith
+   grw [← norm_eq_abs, intervalIntegral.norm_integral_le_of_norm_le_const this,
+     abs_of_nonneg (by linarith)]
+-@[blueprint
+-  "Mertens-sum-log-ge"
+-  (title := "Partial sum of logarithm lower bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1305)]
+ theorem sum_log_ge {x : ℝ} (hx : 1 ≤ x) :
+     ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n ≥ x * log x - 2 * x := by
+   have one_le_floor : 1 ≤ ⌊x⌋₊ := by simpa
+@@ -340,51 +311,19 @@
+   _ ≥ x * log x - x - log x := by simp only [integral_log, log_one, mul_zero, sub_zero, ge_iff_le,
+     tsub_le_iff_right, sub_add_cancel, le_add_iff_nonneg_right, zero_le_one]
+   _ ≥ _ := by linarith [log_le_self (by linarith : 0 ≤ x)]
+-@[blueprint
+-  "Mertens-sum-log-eq-log-factorial"
+-  (title := "Partial sum of logarithm as logarithm of factorial")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "proposition")
+-  (discussion := 1315)]
+ theorem sum_log_eq_log_factorial (x : ℝ) :
+     ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n = log (Nat.floor x).factorial := by
+     rw [←prod_Ico_id_eq_factorial, ←log_prod, prod_natCast]
+     · congr
+     intro x hx
+     simp at hx ⊢; grind
+-@[blueprint
+-  "Mertens-sum-log-eq-sum-mangoldt"
+-  (title := "Partial sum of logarithm as sum of $\\Lambda(d)/d$")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")
+-  (discussion := 1306)]
+ theorem sum_log_eq_sum_mangoldt {x : ℝ} :
+     ∑ n ∈ Ioc 0 ⌊x⌋₊, log n = ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d * ⌊x / d⌋₊ := by
+   have : ∀ n : ℕ, log n = (Λ * zeta) n := by simp [vonMangoldt_mul_zeta]
+   simp_rw [this, sum_Ioc_mul_zeta_eq_sum, ← Nat.floor_div_natCast]
+-@[blueprint
+-  "Mertens-first-error-mangoldt"
+-  (title := "The remainder term in Mertens first theorem (von Mangoldt form)")
+-  (statement :=
+-)]
+ noncomputable abbrev E₁Λ (x : ℝ) : ℝ := ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d - log x
+ theorem sum_mangoldt_div_eq (x : ℝ) : ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d = log x + E₁Λ x := by
+     grind
+-@[blueprint
+-  "Mertens-first-error-mangoldt-ge"
+-  (title := "Partial sum of $\\Lambda(d)/d$ lower bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1307)]
+ theorem E₁Λ.ge {x : ℝ} (hx : 1 ≤ x) :
+     E₁Λ x  ≥ -2 := by
+   unfold E₁Λ
+@@ -400,15 +339,6 @@
+   _ ≥ x * log x - 2 * x :=
+     sum_log_eq_sum_mangoldt ▸ sum_log_ge hx
+   _ = _ := by ring
+-@[blueprint
+-  "Mertens-first-error-mangoldt-le"
+-  (title := "Partial sum of $\\Lambda(d)/d$ upper bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1308)]
+ theorem E₁Λ.le {x : ℝ} (hx : 1 ≤ x) :
+     E₁Λ x ≤ log 4 + 4 := by
+   unfold E₁Λ
+@@ -429,23 +359,11 @@
+     · exact sum_log_le hx
+     · exact Chebyshev.psi_le_const_mul_self (by linarith)
+   _ = _ := by ring
+-@[blueprint
+-  "Mertens-first-theorem-mangoldt"
+-  (title := "Mertens' first theorem (von Mangoldt form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1309)]
+ theorem sum_mangoldt_div_eq_log {x : ℝ} (hx : 1 ≤ x) :
+     |∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d - log x| ≤ log 4 + 4 := by
+   grind [E₁Λ.le hx, E₁Λ.ge hx, log_nonneg]
+ theorem E₁Λ.bounded' : ∃ c > 0, ∀ x ≥ 1, |E₁Λ x| ≤ c := by
+   exact ⟨log 4 + 4, (by positivity), fun x hx ↦ sum_mangoldt_div_eq_log hx⟩
+-@[blueprint
+-  "Mertens-first-error-mangoldt"
+-  (discussion := 1309)]
+ theorem E₁Λ.bounded : E₁Λ =O[atTop] (fun _ ↦ (1:ℝ)) := by
+   simp only [isBigO_iff, norm_eq_abs, norm_one, mul_one,
+     eventually_atTop]
+@@ -453,30 +371,13 @@
+ theorem one_eq_o_log : (fun _ ↦ (1:ℝ)) =o[atTop] (fun x ↦ log x) := by
+     simp only [isLittleO_one_left_iff, norm_eq_abs]
+     exact tendsto_abs_atTop_atTop.comp tendsto_log_atTop
+-@[blueprint
+-  "Mertens-first-error-mangoldt"
+-  (discussion := 1309)]
+ theorem sum_mangoldt_div_eq_log' :
+     (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d) ~[atTop] (fun x ↦ log x) := by
+     apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log)
+     convert! E₁Λ.bounded using 1
+-@[blueprint
+-  "Mertens-first-error-prime"
+-  (title := "The remainder term in Mertens first theorem (prime form)")
+-  (statement :=
+-)]
+ noncomputable abbrev E₁p (x : ℝ) : ℝ := ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p - log x
+ theorem sum_log_prime_div_eq (x : ℝ) : ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p = log x + E₁p x := by
+     grind
+-@[blueprint
+-  "Mertens-first-error-prime-le-mangoldt"
+-  (title := "Prime error for Mertens first theorem bounded by von Mangoldt error")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1311)]
+ theorem E₁p.le_E₁Λ (x : ℝ) :
+     E₁p x ≤ E₁Λ x := by
+     unfold E₁p E₁Λ; rw [sum_filter]
+@@ -485,14 +386,6 @@
+     · simp [vonMangoldt_apply_prime hp]
+     have : 0 ≤ Λ p := vonMangoldt_nonneg
+     positivity
+-@[blueprint
+-  "Mertens-first-error-prime-le"
+-  (title := "Partial sum of $\\frac{\\log p}{p}$ upper bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")]
+ theorem E₁p.le {x : ℝ} (hx : 1 ≤ x) :
+     E₁p x ≤ log 4 + 4 := by
+     linarith [E₁Λ.le hx, E₁p.le_E₁Λ x]
+@@ -503,14 +396,6 @@
+     suffices 1 ≤ (p : ℝ) by linarith
+     exact_mod_cast h.one_le
+   · rfl
+-@[blueprint
+-  "E1_summable"
+-  (title := "$E_1$ summable")
+-  (statement :=  )
+-  (proof :=
+-)
+-  (latexEnv := "proposition")
+-  (discussion := 1352)]
+ theorem E₁.summable : Summable (fun p : ℕ ↦ if p.Prime then (log p) / (p*(p-1)) else 0) := by
+   refine (Real.summable_one_div_nat_rpow.mpr (by norm_num: 1 < (3 : ℝ) / 2)|>.const_div
+     4).of_nonneg_of_le E₁.summand_nonneg fun n ↦ ?_
+@@ -608,13 +493,6 @@
+     exact antitoneOn_log_div_sq.tsum_add_one_le_integral integrableOn_log_div_sq log_div_sq_nonneg
+   _ = _ := by
+     exact integral_log_div_sq
+-@[blueprint
+-  "E1_bound"
+-  (title := "Upper bound on $E_1$")
+-  (statement :=  )
+-  (proof :=  )
+-  (latexEnv := "proposition")
+-  (discussion := 1316)]
+ theorem E₁.le : E₁ ≤ (5 * log 2 + 3) / 4 := by
+   unfold E₁
+   calc
+@@ -642,15 +520,6 @@
+     rfl
+ theorem E₁.nonneg : E₁ ≥ 0 :=
+   tsum_nonneg E₁.summand_nonneg
+-@[blueprint
+-  "Mertens-first-error-prime-ge"
+-  (title := "Partial sum of $\\frac{\\log p}{p}$ lower bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1312)]
+ theorem E₁Λ.le_E₁p_add_E₁ {x : ℝ} (hx : 1 ≤ x) :
+     E₁Λ x ≤ E₁p x + E₁ := by
+   unfold E₁Λ E₁p
+@@ -696,14 +565,6 @@
+ theorem E₁p.ge {x : ℝ} (hx : 1 ≤ x) :
+     E₁p x ≥ -2 - E₁ := by
+     linarith [E₁Λ.le_E₁p_add_E₁ hx, E₁Λ.ge hx]
+-@[blueprint
+-  "Mertens-first-theorem-prime-bounded"
+-  (title := "Error term in Mertens' first theorem bounded (prime form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (discussion := 1313)]
+ theorem sum_log_prime_div_eq_log {x : ℝ} (hx : 1 ≤ x) :
+     |∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p - log x| ≤ log 4 + 4 := by
+     rw [abs_le']
+@@ -713,41 +574,19 @@
+     grind [E₁p.ge hx, E₁.le]
+ theorem E₁p.bounded : ∃ c > 0, ∀ x ≥ 1, |E₁p x| ≤ c := by
+   exact ⟨log 4 + 4, (by positivity), fun _ hx ↦ sum_log_prime_div_eq_log  hx⟩
+-@[blueprint
+-  "Mertens-first-theorem-prime-bounded"]
+ theorem sum_log_prime_div_eq_log' : E₁p =O[atTop] (fun _ ↦ (1:ℝ)) := by
+     simp only [isBigO_iff, norm_eq_abs, one_mem, CStarRing.norm_of_mem_unitary, mul_one,
+       eventually_atTop, E₁p]
+     exact ⟨ log 4 + 4, 1, fun _ ↦ sum_log_prime_div_eq_log ⟩
+-@[blueprint
+-  "Mertens-first-theorem-prime-bounded"]
+ theorem sum_log_prime_div_eq_log'' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p) ~[atTop] (fun x ↦ log x) := by
+     apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log)
+     convert! sum_log_prime_div_eq_log' using 1
+-@[blueprint
+-  "Euler-Mascheroni-const-alt"
+-  (title := "Alternate Formula for Euler-Mascheroni constant")
+-  (statement :=
+-)]
+ noncomputable abbrev γ : ℝ := (∫ t in Set.Ioi 2, E₁Λ t / (t * log t^2)) + 1 - log (log 2)
+-@[blueprint
+-  "Mertens-second-error-mangoldt"
+-  (title := "The remainder term in Mertens second theorem (von Mangoldt form)")
+-  (statement :=
+-)]
+ noncomputable abbrev E₂Λ (x : ℝ) : ℝ := ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x) - γ
+ lemma sum_Ioc_one_eq_sum_Icc_zero {f : ℕ → ℝ} {x : ℕ} (hx : 1 ≤ x) (hf1 : f 1 = 0) (hf0 : f 0 = 0) :
+     ∑ n ∈ Ioc 1 x, f n = ∑ n ∈ Icc 0 x, f n := by
+   rw [sum_Ioc_one_eq_sum_Ioc_zero hx hf1, ← add_sum_Ioc_eq_sum_Icc (by linarith)]
+   simpa
+-@[blueprint
+-  "Mertens-integral-ident"
+-  (title := "Integral identity involving inverse log weight")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "sublemma")]
+ private theorem sum_div_log_eq {x : ℝ} (hx : 2 ≤ x) (f : ℕ → ℝ) :
+     ∑ n ∈ Ioc 1 ⌊ x ⌋₊, f n / log n =
+       (∑ n ∈ Ioc 1 ⌊ x ⌋₊, f n) / log x + ∫ t in 2..x, (∑ n ∈ Ioc 1 ⌊ t ⌋₊, f n) / (t * log t^2) := by
+@@ -854,15 +693,6 @@
+   rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
+   have : log t ≠ 0 := by simp; grind
+   fun_prop (disch := grind)
+-@[blueprint
+-  "Mertens-second-error-mangoldt-eq"
+-  (title := "Integral form for second error (von Mangoldt form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1317)]
+ theorem E₂Λ.eq {x : ℝ} (hx : 2 ≤ x) :
+     E₂Λ x = E₁Λ x / log x - ∫ t in Set.Ioi x, E₁Λ t / (t * log t^2) := by
+   unfold E₂Λ
+@@ -898,15 +728,6 @@
+       simp; grind
+     convert! tendsto_log_atTop.inv_tendsto_atTop.const_mul (-c) using 1
+     simp
+-@[blueprint
+-  "Mertens-second-error-mangoldt-bound"
+-  (title := "Bound for second Mertens error (von Mangoldt form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1318)]
+ theorem E₂Λ.abs_le {x : ℝ} (hx : 2 ≤ x) :
+     |E₂Λ x| ≤ (log 4 + 6) / log x := by
+     have : 0 < log x := by apply log_pos; linarith
+@@ -936,8 +757,6 @@
+         _ = _ := integ_div_mul_log_sq (log 4 + 4) hx
+     grw [this]
+     grind
+-@[blueprint
+-  "Mertens-second-error-mangoldt-bound"]
+ theorem E₂Λ.bound : E₂Λ =O[atTop] (fun x ↦ 1 / log x) := by
+     simp only [one_div, isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop]
+     use log 4 + 6, 2
+@@ -945,18 +764,7 @@
+     convert E₂Λ.abs_le hx using 1
+     have : 0 < log x := by apply log_pos; linarith
+     grind [abs_of_pos this]
+-@[blueprint
+-  "Mertens-second-error-mangoldt-bound"]
+ theorem E₂Λ.bound' : E₂Λ =o[atTop] (fun _ ↦ (1:ℝ)) := E₂Λ.bound.trans_isLittleO inv_log_eq_o_one
+-@[blueprint
+-  "log-zeta-eq-1"
+-  (title := "Dirichlet series for $\\log \\zeta(s)$")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "sublemma")
+-  (discussion := 1582)]
+ theorem log_zeta_eq_sum (s : ℝ) (hs : 1 < s) :
+     log (riemannZeta (s:ℂ)).re = ∑' n, Λ n / (n^s * log n) := by
+   have hsc : (1 : ℝ) < ((s : ℂ)).re := by simpa using hs
+@@ -1238,39 +1046,12 @@
+     field_simp
+ end LogZetaInteg
+ end
+-@[blueprint
+-  "log-zeta-eq-2"
+-  (title := "Integration by parts identity for $\\log \\zeta(s)$")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "sublemma")
+-  (discussion := 1583)]
+ private theorem log_zeta_eq_integ (s : ℝ) (hs : 1 < s) :
+     log (riemannZeta (s:ℂ)).re = (s - 1) * ∫ x in .Ioi 1, (log (log x) + γ + E₂Λ x) * x^(-s) :=
+   LogZetaInteg.log_zeta_eq_integ_aux s hs
+-@[blueprint
+-  "log-zeta-eq-3"
+-  (title := "First integral identity")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "sublemma")
+-  (discussion := 1584)]
+ private theorem mul_integ_log_log_eq (s : ℝ) (hs : 1 < s) :
+     (s - 1) * ∫ x in .Ioi 1, log (log x) * x^(-s) = - log (s - 1) + deriv Gamma 1 :=
+   mul_integ_log_log_eq_aux s hs
+-@[blueprint
+-  "log-zeta-eq-4"
+-  (title := "Second integral identity")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "sublemma")
+-  (discussion := 1585)]
+ private theorem mul_integ_gamma_eq (s) (hs : 1 < s) : (s - 1) * ∫ x in .Ioi 1, γ * x^(-s) = γ := by
+   rw [MeasureTheory.integral_const_mul γ (· ^ (-s)), @integral_Ioi_rpow_of_lt (-s), one_rpow] <;>
+     grind
+@@ -1370,14 +1151,6 @@
+     have hb2 : (log 4 + 6) / log x ≤ (log 4 + 6) / log 2 :=
+       div_le_div_of_nonneg_left hc hlog2 (Real.log_le_log (by norm_num) (le_of_lt hx))
+     exact (E₂Λ.abs_le (le_of_lt hx)).trans hb2
+-@[blueprint
+-  "log-zeta-eq"
+-  (title := "An identity for $\\log \\zeta(s)$")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "theorem")
+-  (discussion := 1319)]
+ private theorem log_zeta_eq (s : ℝ) (hs : 1 < s) :
+     log (riemannZeta (s:ℂ)).re = - log (s - 1) + deriv Gamma 1 + γ + (s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x^(-s) := by
+   rw [log_zeta_eq_integ s hs]
+@@ -1417,15 +1190,6 @@
+         (nhdsWithin 1 (Set.Ioi 1)) (nhds (1 : ℝ)) :=
+     (Complex.continuous_re.tendsto (1 : ℂ)).comp hcomplex
+   simpa [Complex.ofReal_sub, Complex.ofReal_mul] using hreal
+-@[blueprint
+-  "log-zeta-limit"
+-  (title := "limiting behavior of log zeta")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "sublemma")
+-  (discussion := 1586)]
+ private theorem log_zeta_limit :
+     Filter.Tendsto
+       (fun s : ℝ => Real.log (riemannZeta (s : ℂ)).re + Real.log (s - 1))
+@@ -1629,14 +1393,6 @@
+     _ ≤ (s - 1) * B + ε / 2 := hbound
+     _ < ε := hfin
+ end
+-@[blueprint
+-  "Euler-Mascheroni-eq"
+-  (title := "Compatibility with Mathlib Euler-Mascheroni constant")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "theorem")
+-  (discussion := 1320)]
+ theorem deriv_gamma_add_γ_eq_zero : deriv Gamma 1 + γ = 0 := by
+   have key : ∀ s : ℝ, 1 < s →
+       (Real.log (riemannZeta (s:ℂ)).re + Real.log (s - 1))
+@@ -1658,14 +1414,6 @@
+   linarith [Real.eulerMascheroniConstant_eq_neg_deriv, deriv_gamma_add_γ_eq_zero]
+ theorem sum_mangoldt_div_log_eq (x : ℝ) : ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) = log (log x) + eulerMascheroniConstant + E₂Λ x := by
+     grind [γ.eq_eulerMascheroni]
+-@[blueprint
+-  "Mertens-second-theorem-mangoldt-weak"
+-  (title := "Mertens' second theorem (weak von Mangoldt form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (discussion := 1321)]
+ theorem sum_mangoldt_div_log_eq_log_log : ∃ C, ∀ x, 2 ≤ x →
+     |∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x)| ≤ C := by
+     use (log 4 + 6)/log 2 + |eulerMascheroniConstant|
+@@ -1675,32 +1423,15 @@
+       _ = |E₂Λ x + eulerMascheroniConstant| := by ring_nf
+       _ ≤ (log 4 + 6)/log x + |eulerMascheroniConstant| := by grw [abs_add_le, E₂Λ.abs_le hx]
+       _ ≤ _ := by gcongr
+-@[blueprint
+-  "Mertens-second-theorem-mangoldt-weak"]
+ theorem sum_mangoldt_div_log_eq_log_log' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x)) =O[atTop] (fun _ ↦ (1:ℝ)) := by
+     simp only [isBigO_iff, norm_eq_abs, one_mem, CStarRing.norm_of_mem_unitary, mul_one,
+       eventually_atTop]
+     obtain ⟨ C, _ ⟩ := sum_mangoldt_div_log_eq_log_log
+     use C, 2
+-@[blueprint
+-  "Mertens-second-theorem-mangoldt-weak"]
+ theorem sum_mangoldt_div_log_eq_log_log'' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d)) ~[atTop] (fun x ↦ log (log x)) := by
+     apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log_log)
+     convert! sum_mangoldt_div_log_eq_log_log' using 1
+-@[blueprint
+-  "Meissel-Mertens-constant"
+-  (title := "The Meissel-Mertens constant")
+-  (statement :=  )]
+ noncomputable def M : ℝ := (∫ t in Set.Ioi 2, E₁p t / (t * log t^2)) + 1 - log (log 2)
+-@[blueprint
+-  "Mertens-second-constant-prime-le"
+-  (title := "Upper bound for $M$")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1323)]
+ theorem M.le : M ≤ (log 4 + 4) / log 2 + 1 - log (log 2) := calc
+     _ ≤ (∫ t in Set.Ioi 2, (log 4 + 4) / (t * log t^2)) + 1 - log (log 2) := by
+       unfold M; gcongr with x hx
+@@ -1710,15 +1441,6 @@
+       · simp at hx; positivity
+       simp at hx; exact E₁p.le (by linarith)
+     _ = _ := by rw [integ_div_mul_log_sq _ (by norm_num)]
+-@[blueprint
+-  "Mertens-second-constant-prime-ge"
+-  (title := "Lower bound for $M$")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1324)]
+ theorem M.ge : M ≥ (-2 - E₁) / log 2 + 1 - log (log 2) := calc
+     _ ≥ (∫ t in Set.Ioi 2, (-2 - E₁) / (t * log t^2)) + 1 - log (log 2) := by
+       unfold M; gcongr with x hx
+@@ -1728,23 +1450,9 @@
+       · simp at hx; positivity
+       simp at hx; exact E₁p.ge (by linarith)
+     _ = _ := by rw [integ_div_mul_log_sq _ (by norm_num)]
+-@[blueprint
+-  "Mertens-second-error-mangoldt"
+-  (title := "The remainder term in Mertens second theorem (von Mangoldt form)")
+-  (statement :=
+-)]
+ noncomputable abbrev E₂p (x : ℝ) : ℝ := ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1:ℝ) / p - log (log x) - M
+ theorem sum_prime_div_eq (x : ℝ) : ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1:ℝ) / p = log (log x) + M + E₂p x := by
+     ring
+-@[blueprint
+-  "Mertens-second-error-prime-eq"
+-  (title := "Integral form for second error (prime form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1325)]
+ theorem E₂p.eq {x : ℝ} (hx : 2 ≤ x) :
+     E₂p x = E₁p x / log x - ∫ t in Set.Ioi x, E₁p t / (t * log t^2) := by
+   unfold E₂p
+@@ -1774,15 +1482,6 @@
+   · exact intervalIntegrable_one_div_mul_log hx
+   · rw [intervalIntegrable_iff, Set.uIoc_of_le hx]
+     exact integrable_E₁p_div_mul_log_sq (x := 2) (by rfl)|>.mono (by grind) (by rfl)
+-@[blueprint
+-  "Mertens-second-error-prime-abs-le"
+-  (title := "Bound for second error (prime form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "corollary")
+-  (discussion := 1326)]
+ theorem E₂p.abs_le {x : ℝ} (hx : 2 ≤ x) :
+     |E₂p x| ≤ (log 4 + 6 + E₁) / log x := by
+     have : 0 < log x := by apply log_pos; linarith
+@@ -1812,8 +1511,6 @@
+         _ = _ := integ_div_mul_log_sq (log 4 + 4) hx
+     grw [this]
+     grind
+-@[blueprint
+-  "Mertens-second-error-prime-abs-le"]
+ theorem E₂p.bound : E₂p =O[atTop] (fun x ↦ 1 / log x) := by
+     simp only [one_div, isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop]
+     use log 4 + 6 + E₁, 2
+@@ -1821,17 +1518,7 @@
+     convert E₂p.abs_le hx using 1
+     have : 0 < log x := by apply log_pos; linarith
+     grind [abs_of_pos this]
+-@[blueprint
+-  "Mertens-second-error-prime-abs-le"]
+ theorem E₂p.bound' : E₂p =o[atTop] (fun _ ↦ (1:ℝ)) := E₂p.bound.trans_isLittleO inv_log_eq_o_one
+-@[blueprint
+-  "Mertens-second-theorem-prime-weak"
+-  (title := "Mertens' second theorem (weak prime form)")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (discussion := 1327)]
+ theorem sum_prime_div_eq_log_log : ∃ C, ∀ x, 2 ≤ x →
+     |∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p - log (log x)| ≤ C := by
+     use |M| + (log 4 + 6 + E₁) / log 2
+@@ -1844,15 +1531,11 @@
+         gcongr
+         have : 0 < log 4 := by apply log_pos; norm_num
+         linarith [E₁.nonneg]
+-@[blueprint
+-  "Mertens-second-theorem-prime-weak"]
+ theorem sum_prime_div_eq_log_log' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p - log (log x)) =O[atTop] (fun _ ↦ (1:ℝ)) := by
+     simp only [isBigO_iff, norm_eq_abs, one_mem, CStarRing.norm_of_mem_unitary, mul_one,
+       eventually_atTop]
+     obtain ⟨ C, hC ⟩ := sum_prime_div_eq_log_log
+     use C, 2
+-@[blueprint
+-  "Mertens-second-theorem-prime-weak"]
+ theorem sum_prime_div_eq_log_log'' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p) ~[atTop] (fun x ↦ log (log x)) := by
+     apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log_log)
+     convert! sum_prime_div_eq_log_log' using 1
+@@ -1938,30 +1621,10 @@
+       ext
+       ring_nf
+   · ring
+-@[blueprint
+-  "Meissel-Mertens-eq"
+-  (title := "Formula for Meissel-Mertens constant")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (discussion := 1328)]
+ theorem M.eq : M = γ + ∑' p : ℕ, if p.Prime then log (1 - 1 / p) + 1 / p else 0 := by
+   rw [← tsum_M_eq_f_eq_tsum, M_eq_f.HasSum.tsum_eq]
+   ring
+-@[blueprint
+-  "Mertens-third-error"
+-  (title := "The remainder term in Mertens third theorem ")
+-  (statement :=
+-)]
+ noncomputable def E₃ (x : ℝ) : ℝ := ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, log (1 - (1:ℝ) / p) + log (log x) + eulerMascheroniConstant
+-@[blueprint
+-  "Mertens-third-theorem-error"
+-  (title := "Mertens' third theorem error term")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (discussion := 1329)]
+ theorem prod_one_minus_div_prime_eq {x : ℝ} (hx : 1 < x) :
+     ∏ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1 - (1 : ℝ) / p) =
+       exp (-eulerMascheroniConstant) * exp (E₃ x) / log x := by
+@@ -2048,14 +1711,6 @@
+   grw [this]
+   gcongr
+   exact Nat.lt_floor_add_one _|>.le
+-@[blueprint
+-  "Mertens-third-theorem-error-le"
+-  (title := "Mertens' third theorem error bound")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (discussion := 1330)]
+ theorem E₃.abs_le : ∃ C, ∀ x, 2 ≤ x → |E₃ x| ≤ C / log x := by
+   unfold E₃
+   refine ⟨4 + (log 4 + 6 + E₁), fun x hx ↦ ?_⟩
+@@ -2078,8 +1733,6 @@
+       · exact log_le_self (by linarith)
+     grw [this]
+     rw [← add_div]
+-@[blueprint
+-  "Mertens-third-theorem-error-le"]
+ theorem E₃.bound : E₃ =O[atTop] (fun x ↦ 1 / log x) := by
+     simp only [isBigO_iff, norm_eq_abs, eventually_atTop]
+     obtain ⟨ C, hC ⟩ := E₃.abs_le
+@@ -2088,23 +1741,17 @@
+     have : 0 < log x := by apply log_pos; linarith
+     have : 0 < 1 / log x := by positivity
+     grind [abs_of_pos this]
+-@[blueprint
+-  "Mertens-third-theorem-error-le"]
+ theorem E₃.bound' : E₃ =o[atTop] (fun _ ↦ (1:ℝ)) := E₃.bound.trans_isLittleO inv_log_eq_o_one
+-@[blueprint
+-  "Mertens-third-theorem-error-le"]
+ theorem E₃.bound'' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p)) ~[atTop] (fun x ↦ exp (-eulerMascheroniConstant) / log x) := by
+    rw [isEquivalent_iff_tendsto_one]
+    · convert Tendsto.congr' ?_ (Tendsto.rexp ((isLittleO_one_iff ℝ).mp E₃.bound')) using 2 with x
+      · simp
+-     simp only [EventuallyEq.iff_eventually, Pi.div_apply, eventually_atTop]; use 2; intro x hx
++     simp only [Erdos970.Filter.EventuallyEq.iff_eventually, Pi.div_apply, eventually_atTop]; use 2; intro x hx
+      rw [prod_one_minus_div_prime_eq (by linarith)]
+      have : 0 < log x := by apply log_pos; linarith
+      field_simp
+    simp only [ne_eq, div_eq_zero_iff, exp_ne_zero, log_eq_zero, eventually_atTop]; use 2
+    grind
+-@[blueprint
+-  "Mertens-third-theorem-error-le"]
+ theorem E₃.bound''' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p) - exp (-eulerMascheroniConstant) / log x) =O[atTop] (fun x ↦ 1 / (log x)^2) := by
+   obtain ⟨c, hc⟩ := E₃.abs_le
+   rw [isBigO_iff]
+
+--- PrimeNumberTheoremAnd/Rectangle.lean
++++ Erdos970/Rectangle.lean
+@@ -1,4 +1,3 @@
+-import Architect
+ import Mathlib.Analysis.Complex.Convex
+ import Mathlib.Analysis.InnerProductSpace.Basic
+ import Mathlib.Analysis.Normed.Order.Lattice
+@@ -6,18 +5,12 @@
+ open Complex Set Topology
+ open scoped Interval
+ variable {z w : ℂ} {c : ℝ}
+-blueprint_comment
+ namespace Rectangle
+ lemma symm : Rectangle z w = Rectangle w z := by
+   simp [Rectangle, uIcc_comm]
+ lemma symm_re : Rectangle (w.re + z.im * I) (z.re + w.im * I) = Rectangle z w := by
+   simp [Rectangle, uIcc_comm]
+ end Rectangle
+-blueprint_comment
+-@[blueprint
+-  (title := "RectangleBorder")
+-  (statement :=
+-)]
+ def RectangleBorder (z w : ℂ) : Set ℂ :=
+   [[z.re, w.re]] ×ℂ {z.im} ∪ {z.re} ×ℂ [[z.im, w.im]] ∪
+     [[z.re, w.re]] ×ℂ {w.im} ∪ {w.re} ×ℂ [[z.im, w.im]]
+@@ -78,7 +71,6 @@
+   · exact (le_inf hz'im_ge hw'im_ge).trans hxim_ge
+   · exact (le_sup_iff.mp hxim_le).casesOn (fun h ↦ h.trans hz'im_le)
+       (fun h ↦ h.trans hw'im_le)
+-set_option linter.style.multiGoal false in
+ lemma RectSubRect {x₀ x₁ x₂ x₃ y₀ y₁ y₂ y₃ : ℝ} (x₀_le_x₁ : x₀ ≤ x₁)
+     (x₁_le_x₂ : x₁ ≤ x₂) (x₂_le_x₃ : x₂ ≤ x₃) (y₀_le_y₁ : y₀ ≤ y₁)
+     (y₁_le_y₂ : y₁ ≤ y₂) (y₂_le_y₃ : y₂ ≤ y₃) :
+@@ -209,7 +201,7 @@
+   wlog hc_pos : 0 < c generalizing c with h
+   · rw [← square_neg]
+     exact h (neg_ne_zero.mpr hc) <| neg_pos.mpr <| hc.lt_of_le <| not_lt.mp hc_pos
+-  exact (nhds_hasBasis_square p).mem_of_mem hc_pos
++  exact (Complex.nhds_hasBasis_square p).mem_of_mem hc_pos
+ lemma square_subset_square {p : ℂ} {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc : c₁ ≤ c₂) :
+     Square p c₁ ⊆ Square p c₂ := by
+   apply RectSubRect' <;> simpa using by linarith
+
+--- PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean
++++ Erdos970/ResidueCalcOnRectangles.lean
+@@ -1,4 +1,3 @@
+-import Architect
+ import Mathlib.Analysis.Complex.CauchyIntegral
+ import Mathlib.Analysis.Complex.Convex
+ import Mathlib.Analysis.Complex.RemovableSingularity
+@@ -6,8 +5,8 @@
+ import Mathlib.Analysis.Meromorphic.NormalForm
+ import PrimeNumberTheoremAnd.Rectangle
+ import PrimeNumberTheoremAnd.Tactic.AdditiveCombination
+-open Complex BigOperators Nat Classical Real Topology Filter
+-open Set MeasureTheory intervalIntegral Asymptotics
++open _root_.Complex BigOperators Nat Classical Real Topology Filter
++open _root_.Set MeasureTheory intervalIntegral Asymptotics
+ open scoped Interval
+ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f g : ℂ → E} {z w p c A : ℂ}
+   {x x₁ x₂ y y₁ y₂ σ : ℝ}
+@@ -24,39 +23,21 @@
+ lemma VIntegral_symm :
+     VIntegral f x y₁ y₂ = -VIntegral f x y₂ y₁ := by
+   simp_rw [VIntegral, integral_symm y₁ y₂, smul_neg, neg_neg]
+-@[blueprint
+-  (title := "RectangleIntegral")
+-  (statement :=
+-)]
+ noncomputable def RectangleIntegral (f : ℂ → E) (z w : ℂ) : E :=
+     HIntegral f z.re w.re z.im - HIntegral f z.re w.re w.im +
+     VIntegral f w.re z.im w.im - VIntegral f z.re z.im w.im
+ noncomputable abbrev RectangleIntegral' (f : ℂ → E) (z w : ℂ) : E :=
+     (1 / (2 * π * I)) • RectangleIntegral f z w
+-@[blueprint
+-  (title := "UpperUIntegral")
+-  (statement :=
+-)]
+ noncomputable def UpperUIntegral (f : ℂ → E) (σ σ' T : ℝ) : E :=
+     HIntegral f σ σ' T +
+     I • (∫ y : ℝ in Ici T, f (σ' + y * I)) -
+     I • (∫ y : ℝ in Ici T, f (σ + y * I))
+-@[blueprint
+-  (title := "LowerUIntegral")
+-  (statement :=
+-)]
+ noncomputable def LowerUIntegral (f : ℂ → E) (σ σ' T : ℝ) : E :=
+     HIntegral f σ σ' (-T) -
+     I • (∫ y : ℝ in Iic (-T), f (σ' + y * I)) +
+     I • (∫ y : ℝ in Iic (-T), f (σ + y * I))
+-blueprint_comment
+-@[blueprint
+-  (title := "VerticalIntegral")
+-  (statement :=
+-)]
+ noncomputable def VerticalIntegral (f : ℂ → E) (σ : ℝ) : E :=
+     I • ∫ t : ℝ, f (σ + t * I)
+-blueprint_comment
+ noncomputable abbrev VerticalIntegral' (f : ℂ → E) (σ : ℝ) : E :=
+     (1 / (2 * π * I)) • VerticalIntegral f σ
+ lemma verticalIntegral_split_three (a b : ℝ)
+@@ -68,13 +49,6 @@
+   congr
+   rw [← integral_Iic_sub_Iic hf.restrict hf.restrict, add_sub_cancel,
+     integral_Iic_eq_integral_Iio, integral_Iio_add_Ici hf.restrict hf.restrict]
+-@[blueprint
+-  (title := "DiffVertRect-eq-UpperLowerUs")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (proofUses := ["UpperUIntegral", "LowerUIntegral"])
+-  (latexEnv := "lemma")]
+ lemma DiffVertRect_eq_UpperLowerUs {σ σ' T : ℝ}
+     (f_int_σ : Integrable (fun (t : ℝ) ↦ f (σ + t * I)))
+     (f_int_σ' : Integrable (fun (t : ℝ) ↦ f (σ' + t * I))) :
+@@ -88,12 +62,6 @@
+   abel
+ abbrev HolomorphicOn (f : ℂ → E) (s : Set ℂ) : Prop :=
+     DifferentiableOn ℂ f s
+-@[blueprint
+-  (title := "existsDifferentiableOn-of-bddAbove")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem existsDifferentiableOn_of_bddAbove [CompleteSpace E]
+     {s : Set ℂ} {c : ℂ} (hc : s ∈ nhds c)
+     (hd : HolomorphicOn f (s \ {c}))
+@@ -104,11 +72,6 @@
+     differentiableOn_update_limUnder_of_bddAbove hc hd hb,
+     fun z hz ↦ if h : z = c then (hz.2 h).elim
+       else by simp [h]⟩
+-@[blueprint
+-  (title := "HolomorphicOn.vanishesOnRectangle")
+-  (statement :=
+-)
+-  (proof :=  )]
+ theorem HolomorphicOn.vanishesOnRectangle [CompleteSpace E]
+     {U : Set ℂ} (f_holo : HolomorphicOn f U)
+     (hU : Rectangle z w ⊆ U) :
+@@ -173,9 +136,10 @@
+ theorem HolomorphicOn.rectangleBorderIntegrable'
+     (hf : HolomorphicOn f (Rectangle z w \ {p})) (hp : Rectangle z w ∈ nhds p) :
+     RectangleBorderIntegrable f z w :=
+-  hf.continuousOn.rectangleBorderNoPIntegrable (not_mem_rectangleBorder_of_rectangle_mem_nhds hp)
++  ContinuousOn.rectangleBorderNoPIntegrable hf.continuousOn
++    (not_mem_rectangleBorder_of_rectangle_mem_nhds hp)
+ theorem HolomorphicOn.rectangleBorderIntegrable (hf : HolomorphicOn f (Rectangle z w)) :
+-    RectangleBorderIntegrable f z w := hf.continuousOn.rectangleBorderIntegrable
++    RectangleBorderIntegrable f z w := ContinuousOn.rectangleBorderIntegrable hf.continuousOn
+ lemma RectangleIntegralHSplit {a x₀ x₁ y₀ y₁ : ℝ}
+     (f_int_x₀_a_bot : IntervalIntegrable (fun x => f (↑x + ↑y₀ * I)) volume x₀ a)
+     (f_int_a_x₁_bot : IntervalIntegrable (fun x => f (↑x + ↑y₀ * I)) volume a x₁)
+@@ -251,7 +215,6 @@
+     (IntervalIntegrable.mono (by simpa using hf.2.2.2) (uIcc_subset_uIcc hb right_mem_uIcc) le_rfl)
+     (IntervalIntegrable.mono (by simpa using hf.2.2.1) (uIcc_subset_uIcc left_mem_uIcc hb) le_rfl)
+     (IntervalIntegrable.mono (by simpa using hf.2.2.1) (uIcc_subset_uIcc hb right_mem_uIcc) le_rfl)
+-set_option linter.style.multiGoal false in
+ lemma RectanglePullToNhdOfPole' [CompleteSpace E] {z₀ z₁ z₂ z₃ p : ℂ}
+     (h_orientation : z₀.re ≤ z₃.re ∧ z₀.im ≤ z₃.im ∧
+       z₁.re ≤ z₂.re ∧ z₁.im ≤ z₂.im)
+@@ -313,14 +276,6 @@
+   have h₈ := fHolo.vanishesOnRectangle hright''
+   simp only [re_add_im] at *
+   additive_combination h₁ + h₂ + h₃ + h₄ + h₅ + h₆ + h₇ + h₈
+-blueprint_comment
+-@[blueprint
+-  (title := "RectanglePullToNhdOfPole")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma RectanglePullToNhdOfPole [CompleteSpace E] {z w p : ℂ}
+     (zRe_lt_wRe : z.re ≤ w.re) (zIm_lt_wIm : z.im ≤ w.im)
+     (hp : Rectangle z w ∈ 𝓝 p) (fHolo : HolomorphicOn f (Rectangle z w \ {p})) :
+@@ -401,14 +356,13 @@
+   exact integral_congr fun x _ => by
+     field_simp
+     ring
+-set_option backward.isDefEq.respectTransparency false in
+ lemma integral_const_div_self_add_im (hy : y ≠ 0) :
+     ∫ x : ℝ in x₁..x₂, A / (x + y * I) =
+     A * (Real.log (x₂ ^ 2 + y ^ 2) / 2 - Real.log (x₁ ^ 2 + y ^ 2) / 2) -
+     A * I * (arctan (x₂ / y) - arctan (x₁ / y)) := by
+   have e1 {x : ℝ} : A / (x + y * I) = A * x / (x ^ 2 + y ^ 2) - A * I * y / (x ^ 2 + y ^ 2) := by
+     ring_nf
+-    simp_rw [inv_re_add_im]
++    simp_rw [Complex.inv_re_add_im]
+     ring
+   have e2 : IntervalIntegrable (fun x ↦ A * x / (x ^ 2 + y ^ 2)) volume x₁ x₂ := by
+     apply Continuous.intervalIntegrable
+@@ -473,24 +427,10 @@
+     field_simp
+   rwa [ResidueTheoremAtOrigin']
+   all_goals simp [*]
+-@[blueprint
+-  (title := "ResidueTheoremAtOrigin")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ResidueTheoremAtOrigin :
+     RectangleIntegral' (fun s ↦ 1 / s) (-1 - I) (1 + I) = 1 := by
+   rw [RectangleIntegral', ResidueTheoremAtOrigin']
+   all_goals simp [field]
+-@[blueprint
+-  (title := "ResidueTheoremOnRectangleWithSimplePole")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ResidueTheoremOnRectangleWithSimplePole {f g : ℂ → ℂ} {z w p A : ℂ}
+     (zRe_le_wRe : z.re ≤ w.re) (zIm_le_wIm : z.im ≤ w.im)
+     (pInRectInterior : Rectangle z w ∈ 𝓝 p) (gHolo : HolomorphicOn g (Rectangle z w))
+
+--- PrimeNumberTheoremAnd/SmoothExistence.lean
++++ Erdos970/SmoothExistence.lean
+@@ -1,9 +1,7 @@
+-import Architect
+ import Batteries.Tactic.Lemma
+ import Mathlib.Geometry.Manifold.PartitionOfUnity
+ import Mathlib.Tactic.Bound
+ import PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support
+-set_option lang.lemmaCmd true
+ open MeasureTheory Set Real
+ open scoped ContDiff
+ lemma smooth_urysohn_support_Ioo {a b c d : ℝ} (h1 : a < b) (h3 : c < d) :
+@@ -39,12 +37,6 @@
+       simpa [-not_and, mem_Ioo, not_and_or, not_lt] using hx
+   · ext x
+     simp only [Function.mem_support, ne_eq, mem_Ioo, ← hΨ0, not_or, not_le]
+-blueprint_comment
+-@[blueprint
+-  (title := "SmoothExistence")
+-  (statement :=
+-)
+-  (proof :=  )]
+ lemma SmoothExistence :
+     ∃ (ν : ℝ → ℝ), (ContDiff ℝ ∞ ν) ∧ (∀ x, 0 ≤ ν x) ∧
+     ν.support ⊆ Icc (1 / 2) 2 ∧ ∫ x in Ici 0, ν x / x = 1 := by
+
+# PrimeNumberTheoremAnd/Sobolev.lean -> Erdos970/Sobolev.lean: normalized code identical.
+
+--- PrimeNumberTheoremAnd/Tactic/AdditiveCombination.lean
++++ Erdos970/Tactic/AdditiveCombination.lean
+@@ -1,6 +1,7 @@
+ import Mathlib.Tactic.Abel
+ import Mathlib.Tactic.LinearCombinationPrime
+ namespace Mathlib.Tactic.LinearCombinationPrime
++open _root_.Mathlib.Tactic.LinearCombinationPrime
+ open Lean
+ open Elab Meta Term
+ variable {α β : Type*}
+
+--- PrimeNumberTheoremAnd/ZetaBounds.lean
++++ Erdos970/ZetaBounds.lean
+@@ -1,4 +1,3 @@
+-import Architect
+ import Batteries.Tactic.Lemma
+ import Mathlib.MeasureTheory.Function.Floor
+ import Mathlib.MeasureTheory.Order.Group.Lattice
+@@ -9,8 +8,7 @@
+ import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic
+ import PrimeNumberTheoremAnd.ResidueCalcOnRectangles
+ import PrimeNumberTheoremAnd.EulerMaclaurin
+-set_option lang.lemmaCmd true
+-open Complex Topology Filter Interval Set Asymptotics
++open _root_.Complex Topology Filter Interval _root_.Set Asymptotics
+ lemma div_cpow_eq_cpow_neg (a x s : ℂ) : a / x ^ s = a * x ^ (-s) := by
+   rw [div_eq_mul_inv, cpow_neg]
+ lemma one_div_cpow_eq_cpow_neg (x s : ℂ) : 1 / x ^ s = x ^ (-s) := by
+@@ -25,13 +23,6 @@
+   convert div_rpow_neg_eq_rpow_div (s := -s) hx hy using 1; simp only [neg_neg]
+ local notation (name := riemannzeta) "ζ" => riemannZeta
+ local notation (name := derivriemannzeta) "ζ'" => deriv riemannZeta
+-blueprint_comment
+-@[blueprint
+-  (title := "ResidueOfTendsTo")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem ResidueOfTendsTo {f : ℂ → ℂ} {p : ℂ} {U : Set ℂ}
+     (hU : U ∈ 𝓝 p)
+     (hf : HolomorphicOn f (U \ {p}))
+@@ -140,12 +131,6 @@
+ theorem differentiableAt_deriv_riemannZeta {s : ℂ} (s_ne_one : s ≠ 1) :
+     DifferentiableAt ℂ ζ' s := by
+   exact (analyticAt_riemannZeta s_ne_one).deriv.differentiableAt
+-@[blueprint
+-  (title := "riemannZetaResidue")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem riemannZetaResidue :
+     ∃ U ∈ 𝓝 1, BddAbove (norm ∘ (ζ - (fun s ↦ (s - 1)⁻¹)) '' (U \ {1})) := by
+   have zeta_holc : HolomorphicOn ζ (univ \ {1}) := by
+@@ -190,12 +175,6 @@
+     fun_prop (disch := grind)
+   rw [deriv_sub hf (h1.const_mul A), deriv_const_mul A h1, deriv_inv_sub hp]
+   ring
+-@[blueprint
+-  (title := "nonZeroOfBddAbove")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem nonZeroOfBddAbove {f : ℂ → ℂ} {p : ℂ} {U : Set ℂ}
+     (U_in_nhds : U ∈ 𝓝 p) {A : ℂ} (A_ne_zero : A ≠ 0)
+     (f_near_p : BddAbove (norm ∘ (f - fun s ↦ A * (s - p)⁻¹) '' (U \ {p}))) :
+@@ -318,12 +297,6 @@
+     exact sdiff_mem_nhdsWithin_compl U_in_nhds {p}
+   have T := Set.EqOn.eventuallyEq_of_mem log_deriv_f_plus_pole_equal_log_deriv_h u_not_p_in_filter
+   exact EventuallyEq.trans_isBigO T h_log_deriv_bounded
+-@[blueprint
+-  (title := "logDerivResidue")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem logDerivResidue {f : ℂ → ℂ} {p : ℂ} {U : Set ℂ}
+     (non_zero : ∀ x ∈ U \ {p}, f x ≠ 0)
+     (holc : HolomorphicOn f (U \ {p}))
+@@ -341,11 +314,6 @@
+         exact non_zero x <| T hyp_x
+       · exact DifferentiableOn.mono holc T
+       · exact (f_near_p.mono (image_mono (Set.sdiff_subset_sdiff a (subset_refl _))))
+-@[blueprint
+-  (title := "BddAbove-to-IsBigO")
+-  (statement :=
+-)
+-  (proof :=  )]
+ lemma BddAbove_to_IsBigO {f : ℂ → ℂ} {p : ℂ}
+     {U : Set ℂ} (hU : U ∈ 𝓝 p) (bdd : BddAbove (norm ∘ f '' (U \ {p}))) :
+     f =O[𝓝[≠] p] (1 : ℂ → ℂ)  := by
+@@ -370,13 +338,6 @@
+     ∃ V ∈ 𝓝 p, BddAbove (norm ∘ (deriv f * f⁻¹ + (fun s ↦ (s - p)⁻¹)) '' (V \ {p})) := by
+   apply IsBigO_to_BddAbove
+   exact logDerivResidue non_zero holc U_in_nhds A_ne_zero f_near_p
+-blueprint_comment
+-@[blueprint
+-  (title := "ResidueMult")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem ResidueMult {f g : ℂ → ℂ} {p : ℂ} {U : Set ℂ}
+     (g_holc : HolomorphicOn g U) (U_in_nhds : U ∈ 𝓝 p) {A : ℂ}
+     (f_near_p : (f - (fun s ↦ A * (s - p)⁻¹)) =O[𝓝[≠] p] (1 : ℂ → ℂ)) :
+@@ -418,13 +379,6 @@
+     · simp only [div_inv_eq_mul]
+       refine Asymptotics.IsBigO.mono ?_ inf_le_left
+       simpa
+-blueprint_comment
+-@[blueprint
+-  (title := "riemannZetaLogDerivResidue")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem riemannZetaLogDerivResidue :
+     ∃ U ∈ 𝓝 1, BddAbove (norm ∘ (-(ζ' / ζ) - (fun s ↦ (s - 1)⁻¹)) '' (U \ {1})) := by
+   obtain ⟨U,U_in_nhds, hU⟩ := riemannZetaResidue
+@@ -467,10 +421,6 @@
+   obtain ⟨U, hU, bdd⟩ := riemannZetaLogDerivResidue
+   convert BddAbove_to_IsBigO hU bdd using 2
+   rw [neg_div]
+-@[blueprint
+-  (title := "riemannZeta0")
+-  (statement :=
+-)]
+ noncomputable def riemannZeta0 (N : ℕ) (s : ℂ) : ℂ :=
+   (∑ n ∈ Finset.range (N + 1), 1 / (n : ℂ) ^ s) +
+   (- N ^ (1 - s)) / (1 - s) + (- N ^ (-s)) / 2
+@@ -489,13 +439,6 @@
+     1 / (x : ℂ) ^ s = (x : ℂ) ^ (-s) := by
+   refine (eq_one_div_of_mul_eq_one_left ?_).symm
+   rw [← cpow_add _ _ <| mod_cast x_ne, neg_add_cancel, cpow_zero]
+-@[blueprint
+-  (title := "sum-eq-int-deriv")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma sum_eq_int_deriv {φ : ℝ → ℂ} {a b : ℝ} (apos : 0 ≤ a) (a_lt_b : a < b)
+     (φDiff : ∀ x ∈ [[a, b]], HasDerivAt φ (deriv φ x) x)
+     (derivφCont : ContinuousOn (deriv φ) [[a, b]]) :
+@@ -524,7 +467,7 @@
+     (∫ (x : ℝ) in a..b, 1 / (x : ℂ) ^ s) =
+     (b ^ (1 - s) - a ^ (1 - s)) / (1 - s) := by
+   convert integral_cpow (a := a) (b := b) (r := -s) ?_ using 1
+-  · refine intervalIntegral.integral_congr fun x hx ↦ one_div_cpow_eq ?_
++  · refine intervalIntegral.integral_congr fun x hx ↦ _root_.Erdos970.Complex.one_div_cpow_eq ?_
+     exact (xpos_of_uIcc ha hx).ne'
+   · norm_cast; ring_nf
+   · right; refine ⟨(by grind), ?_⟩
+@@ -557,13 +500,6 @@
+     fun x hx ↦ ZetaSum_aux1φderiv s_ne_zero <| xpos_of_uIcc ha hx
+   refine continuous_ofReal.continuousOn.cpow_const ?_ |>.const_smul (c := -s) |>.congr this
+   exact fun x hx ↦ ofReal_mem_slitPlane.mpr <| xpos_of_uIcc ha hx
+-set_option backward.isDefEq.respectTransparency false in
+-@[blueprint
+-  (title := "ZetaSum-aux1")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma ZetaSum_aux1 {a b : ℕ} {s : ℂ} (s_ne_one : s ≠ 1) (s_ne_zero : s ≠ 0) (ha : a ∈ Ioo 0 b) :
+     ∑ n ∈ Finset.Ioc a b, 1 / (n : ℂ) ^ s =
+     (b ^ (1 - s) - a ^ (1 - s)) / (1 - s) + 1 / 2 * (1 / b ^ (s)) - 1 / 2 * (1 / a ^ s)
+@@ -650,13 +586,6 @@
+   · exact ZetaSum_aux1_5a apos
+   · exact ZetaSum_aux1_5d apos a_lt_b σpos
+   · exact ZetaSum_aux1_5b apos a_lt_b σpos
+-@[blueprint
+-  (title := "ZetaBnd-aux1a")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaBnd_aux1a {a b : ℝ} (apos : 0 < a) (a_lt_b : a < b) {s : ℂ} (σpos : 0 < s.re) :
+     ∫ x in a..b, ‖(⌊x⌋ + 1 / 2 - x) / (x : ℂ) ^ (s + 1)‖ ≤
+       (a ^ (-s.re) - b ^ (-s.re)) / s.re := by
+@@ -719,12 +648,6 @@
+   · apply integrableOn_Ioi_cpow_iff (by positivity) |>.mpr (by simp [s_re_gt])
+   · refine Measurable.add ?_ measurable_const |>.sub (by fun_prop) |>.aestronglyMeasurable
+     exact Measurable.comp (by exact fun _ _ ↦ trivial) Int.measurable_floor
+-@[blueprint
+-  (title := "ZetaSum-aux2")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma ZetaSum_aux2 {N : ℕ} (N_pos : 0 < N) {s : ℂ} (s_re_gt : 1 < s.re) :
+     ∑' (n : ℕ), 1 / (n + N + 1 : ℂ) ^ s =
+     (- N ^ (1 - s)) / (1 - s) - N ^ (-s) / 2
+@@ -746,20 +669,14 @@
+     · exact ZetaSum_aux3 s_re_gt
+   · apply (Tendsto.sub ?_ ?_).add (Tendsto.const_mul _ ?_)
+     · rw [(by ring : -↑N ^ (1 - s) / (1 - s) = (0 - ↑N ^ (1 - s)) / (1 - s) + 0)]
+-      apply cpow_tendsto s_re_gt |>.sub_const _ |>.div_const _ |>.add
++      apply _root_.Erdos970.Complex.cpow_tendsto s_re_gt |>.sub_const _ |>.div_const _ |>.add
+       simp_rw [mul_comm_div, one_mul, one_div, (by congr; ring : 𝓝 (0 : ℂ) = 𝓝 ((0 : ℂ) / 2))]
+-      apply Tendsto.div_const <| cpow_inv_tendsto (by positivity)
++      apply Tendsto.div_const <| _root_.Erdos970.Complex.cpow_inv_tendsto (by positivity)
+     · simp_rw [mul_comm_div, one_mul, one_div, cpow_neg]; exact tendsto_const_nhds
+     · exact MeasureTheory.intervalIntegral_tendsto_integral_Ioi (a := N)
+         (b := (fun (n : ℕ) ↦ (n : ℝ)))
+         (integrableOn_of_Zeta0_fun N_pos <| by positivity) tendsto_natCast_atTop_atTop
+ open MeasureTheory in
+-@[blueprint
+-  (title := "ZetaBnd-aux1b")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma ZetaBnd_aux1b (N : ℕ) (Npos : 1 ≤ N) {σ t : ℝ} (σpos : 0 < σ) :
+     ‖∫ x in Ioi (N : ℝ), (⌊x⌋ + 1 / 2 - x) / (x : ℂ) ^ ((σ + t * I) + 1)‖
+     ≤ N ^ (-σ) / σ := by
+@@ -784,12 +701,6 @@
+       div_le_div_iff_of_pos_right σpos |>.mpr (by simp [Real.rpow_nonneg (by linarith)])
+     apply le_trans ?_ this
+     convert! ZetaBnd_aux1a (a := N) (b := t) (by positivity) (by linarith) ?_ <;> simp [σpos]
+-@[blueprint
+-  (title := "ZetaBnd-aux1")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma ZetaBnd_aux1 (N : ℕ) (Npos : 1 ≤ N) {σ t : ℝ} (hσ : σ ∈ Ioc 0 2) (ht : 2 ≤ |t|) :
+     ‖(σ + t * I) * ∫ x in Ioi (N : ℝ), (⌊x⌋ + 1 / 2 - x) / (x : ℂ) ^ ((σ + t * I) + 1)‖
+     ≤ 2 * |t| * N ^ (-σ) / σ := by
+@@ -800,13 +711,6 @@
+   simp only [Complex.norm_of_nonneg hσ.1.le, Complex.norm_mul, norm_real, Real.norm_eq_abs, norm_I,
+     mul_one]
+   linarith [hσ.2]
+-blueprint_comment
+-@[blueprint
+-  (title := "ZetaBnd-aux1p")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma ZetaBnd_aux1p (N : ℕ) (Npos : 1 ≤ N) {σ : ℝ} (hσ : σ ∈ Ioc 0 2) :
+     (fun (t : ℝ) ↦
+       ‖(σ + t * I) * ∫ x in Ioi (N : ℝ), (⌊x⌋ + 1 / 2 - x) / (x : ℂ) ^ ((σ + t * I) + 1)‖)
+@@ -1031,12 +935,6 @@
+   · convert! HasDerivAt_neg_cpow_over2 Npos s using 1; simp only [natCast_log, neg_mul, neg_neg]
+   · simp_rw [div_cpow_eq_cpow_neg, neg_add, ← sub_eq_add_neg]
+     convert! hasDerivAt_id s |>.mul <| hasDerivAt_Zeta0Integral Npos reS_pos using 1
+-@[blueprint
+-  (title := "HolomorphicOn-riemannZeta0")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ lemma HolomorphicOn_riemannZeta0 {N : ℕ} (N_pos : 0 < N) :
+     HolomorphicOn (ζ₀ N) {s : ℂ | s ≠ 1 ∧ 0 < s.re} :=
+   fun _ ⟨hs₁, hs₂⟩ ↦ (HasDerivAtZeta0 N_pos hs₂ hs₁).differentiableAt.differentiableWithinAt
+@@ -1045,12 +943,6 @@
+   intro z hz
+   simp only [mem_ofPred_eq] at hz
+   exact (differentiableAt_riemannZeta hz).differentiableWithinAt
+-@[blueprint
+-  (title := "isPathConnected-aux")
+-  (statement :=  )
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma isPathConnected_aux : IsPathConnected {z : ℂ | z ≠ 1 ∧ 0 < z.re} := by
+   use (2 : ℂ)
+   constructor
+@@ -1105,12 +997,6 @@
+         have : 0 ≤ 1 - x := by linarith
+         have := hw.2
+         positivity
+-@[blueprint
+-  (title := "Zeta0EqZeta")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma Zeta0EqZeta {N : ℕ} (N_pos : 0 < N) {s : ℂ} (reS_pos : 0 < s.re) (s_ne_one : s ≠ 1) :
+     ζ₀ N s = riemannZeta s := by
+   let f := riemannZeta
+@@ -1168,13 +1054,6 @@
+     [MulPosMono α] (h₁ : a ≤ b) (h₂ : c ≤ d) (h₃ : e ≤ f) (c0 : 0 ≤ c) (b0 : 0 ≤ b)
+     (e0 : 0 ≤ e) : a * c * e ≤ b * d * f := by
+   apply mul_le_mul (mul_le_mul h₁ h₂ c0 b0) h₃ e0 <| mul_nonneg b0 <| le_trans c0 h₂
+-@[blueprint
+-  (title := "ZetaBnd-aux2")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaBnd_aux2 {n : ℕ} {t A σ : ℝ} (Apos : 0 < A) (σpos : 0 < σ) (n_le_t : n ≤ |t|)
+     (σ_ge : (1 : ℝ) - A / Real.log |t| ≤ σ) :
+     ‖(n : ℂ) ^ (-(σ + t * I))‖ ≤ (n : ℝ)⁻¹ * Real.exp A := by
+@@ -1353,13 +1232,6 @@
+     exact mul_le_mul_iff_right₀ (by positivity) |>.mpr <| UpperBnd_aux2 t_gt hσ.1
+   · simp only [add_le_add_iff_left]
+     apply mul_le_mul_iff_right₀ (by norm_num [Real.exp_pos]) |>.mpr <| logt_gt.le
+-@[blueprint
+-  (title := "ZetaUpperBnd")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaUpperBnd :
+     ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)
+     (_ : σ ∈ Icc (1 - A / Real.log |t|) 2), ‖ζ (σ + t * I)‖ ≤ C * Real.log |t| := by
+@@ -1598,13 +1470,6 @@
+     (DerivUpperBnd_aux7_nonneg ha) (DerivUpperBnd_aux7_tendsto σpos) using 1
+   ring
+ open MeasureTheory in
+-@[blueprint
+-  (title := "DerivUpperBnd-aux7")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ theorem DerivUpperBnd_aux7 {A σ t : ℝ} (t_gt : 3 < |t|) (hσ : σ ∈ Icc (1 - A / |t|.log) 2) :
+     let N := ⌊|t|⌋₊;
+     let s := ↑σ + ↑t * I;
+@@ -1741,13 +1606,6 @@
+       · nth_rewrite 1 [← mul_one |t|.log, (by ring : |t|.log ^ 2 = |t|.log * |t|.log)]
+         gcongr
+       nlinarith
+-@[blueprint
+-  (title := "ZetaDerivUpperBnd")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaDerivUpperBnd :
+     ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)
+     (_ : σ ∈ Icc (1 - A / Real.log |t|) 2),
+@@ -1811,26 +1669,12 @@
+     exact ((Asymptotics.isBigO_mul_iff_isBigO_div eventually_mem_nhdsWithin).mp <|
+       Tendsto.isBigO_one ℂ H).trans <| Asymptotics.isBigO_refl ..
+   exact (isBigO_comp_ofReal_nhds_ne this).mono <| nhdsGT_le_nhdsNE 0
+-@[blueprint
+-  (title := "ZetaNear1BndFilter")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaNear1BndFilter :
+     (fun σ : ℝ ↦ ζ σ) =O[𝓝[>](1 : ℝ)] (fun σ ↦ (1 : ℂ) / (σ - 1)) := by
+   have := Tendsto_nhdsWithin_punctured_add (a := -1) (x := 1)
+   simp only [add_neg_cancel, ← sub_eq_add_neg] at this
+   have := riemannZeta_isBigO_near_one_horizontal.comp_tendsto this
+   convert this using 1 <;> {ext; simp}
+-@[blueprint
+-  (title := "ZetaNear1BndExact")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaNear1BndExact :
+     ∃ (c : ℝ) (_ : 0 < c), ∀ (σ : ℝ) (_ : σ ∈ Ioc 1 2), ‖ζ σ‖ ≤ c / (σ - 1) := by
+   have := ZetaNear1BndFilter
+@@ -1922,13 +1766,6 @@
+   (this : ‖ζ σ‖ ^ ((3 : ℝ) / 4) * ‖ζ (σ + 2 * t * I)‖ ^ ((1 : ℝ) / 4) * ‖ζ (σ + t * I)‖ ≥ 1) :
+   0 < ‖ζ σ‖ ^ ((3 : ℝ) / 4) * ‖ζ (σ + 2 * t * I)‖ ^ ((1 : ℝ) / 4) :=
+   pos_of_mul_pos_left (this.trans_lt' zero_lt_one) (norm_nonneg _)
+-@[blueprint
+-  (title := "ZetaLowerBound3")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaLowerBound3 :
+     ∃ c > 0, ∀ {σ : ℝ} (_ : σ ∈ Ioc 1 2) (t : ℝ) (_ : 3 < |t|),
+     c * (σ - 1) ^ ((3 : ℝ) / 4) / (Real.log |t|) ^ ((1 : ℝ) / 4) ≤ ‖ζ (σ + t * I)‖ := by
+@@ -1988,13 +1825,6 @@
+   rw [Real.rpow_two, sq]
+   gcongr
+   exact ht.trans' (by norm_num) |>.le
+-@[blueprint
+-  (title := "ZetaInvBound1")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaInvBound1 {σ t : ℝ} (σ_gt : 1 < σ) :
+     1 / ‖ζ (σ + t * I)‖ ≤ ‖ζ σ‖ ^ ((3 : ℝ) / 4) * ‖ζ (σ + 2 * t * I)‖ ^ ((1 : ℝ) / 4) := by
+   apply (div_le_iff₀ ?_).mpr
+@@ -2026,13 +1856,6 @@
+ lemma lt_abs_mem_cocompact {a : ℝ} (ha : 0 ≤ a) : {t | a < |t|} ∈ cocompact ℝ := by
+   convert Ioi_union_Iio_mem_cocompact ha using 1; ext t
+   simp only [mem_ofPred_eq, mem_union, mem_Ioi, mem_Iio, lt_abs, lt_neg]
+-@[blueprint
+-  (title := "ZetaInvBound2")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaInvBound2 :
+     ∃ C > 0, ∀ {σ : ℝ} (_ : σ ∈ Ioc 1 2) (t : ℝ) (_ : 3 < |t|),
+     1 / ‖ζ (σ + t * I)‖ ≤ C * (σ - 1) ^ (-(3 : ℝ) / 4) * (Real.log |t|) ^ ((1 : ℝ) / 4) := by
+@@ -2115,21 +1938,13 @@
+     rw [this, abs_mul, abs_eq_self.mpr (by apply Real.rpow_nonneg; linarith), abs_eq_self.mpr (by positivity),
+       abs_eq_self.mpr (by positivity), abs_eq_self.mpr (by apply Real.rpow_nonneg (Real.log_nonneg (by linarith)))]
+     ring_nf
+-set_option backward.isDefEq.respectTransparency false in
+ lemma deriv_fun_re {t : ℝ} {f : ℂ → ℂ} (diff : ∀ (σ : ℝ), DifferentiableAt ℂ f (↑σ + ↑t * I)) :
+     (deriv fun {σ₂ : ℝ} ↦ f (σ₂ + t * I)) = fun (σ : ℝ) ↦ deriv f (σ + t * I) := by
+   ext σ
+   have := deriv_comp (h := fun (σ : ℝ) ↦ σ + t * I) (h₂ := f) σ (diff σ) ?_
+-  · simp only [deriv_add_const', _root_.deriv_ofReal, mul_one] at this
++  · simp only [deriv_add_const', _root_.Erdos970.deriv_ofReal, mul_one] at this
+     exact this
+-  · apply DifferentiableAt.add_const _ <| differentiableAt_ofReal σ
+-set_option backward.isDefEq.respectTransparency false in
+-@[blueprint
+-  (title := "Zeta-eq-int-derivZeta")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
++  · apply DifferentiableAt.add_const _ <| _root_.Erdos970.Complex.differentiableAt_ofReal σ
+ lemma Zeta_eq_int_derivZeta {σ₁ σ₂ t : ℝ} (t_ne_zero : t ≠ 0) :
+     (∫ σ in σ₁..σ₂, ζ' (σ + t * I)) = ζ (σ₂ + t * I) - ζ (σ₁ + t * I) := by
+   have diff : ∀ (σ : ℝ), DifferentiableAt ℂ ζ (σ + t * I) := by
+@@ -2141,7 +1956,7 @@
+   · intro s _
+     apply DifferentiableAt.comp
+     · exact (diff s).restrictScalars ℝ
+-    · exact DifferentiableAt.add_const (c := t * I) <| differentiableAt_ofReal _
++    · exact DifferentiableAt.add_const (c := t * I) <| _root_.Erdos970.Complex.differentiableAt_ofReal _
+   · apply ContinuousOn.comp (g := ζ') ?_ ?_ (mapsTo_image _ _)
+     · apply HasDerivAt.continuousOn (f' := deriv <| ζ')
+       intro x hx
+@@ -2154,13 +1969,6 @@
+         exact fun _ _ _ ↦ t_ne_zero
+       exact differentiableAt_deriv_riemannZeta hx
+     · exact continuous_ofReal.continuousOn.add continuousOn_const
+-@[blueprint
+-  (title := "Zeta-diff-Bnd")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma Zeta_diff_Bnd :
+     ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (C : ℝ) (_ : 0 < C), ∀ (σ₁ σ₂ : ℝ) (t : ℝ) (_ : 3 < |t|)
+     (_ : 1 - A / Real.log |t| ≤ σ₁) (_ : σ₂ ≤ 2) (_ : σ₁ < σ₂),
+@@ -2174,10 +1982,10 @@
+   · congr; rw [_root_.abs_of_nonneg (by linarith)]
+   · intro σ hσ; rw [uIoc_of_le σ₁_lt_σ₂.le, mem_Ioc] at hσ
+     exact hC σ t t_gt ⟨le_trans σ₁_ge hσ.1.le, le_trans hσ.2 σ₂_le⟩
+-lemma ZetaInvBnd_aux' {t : ℝ} (logt_gt_one : 1 < Real.log |t|) : Real.log |t| < Real.log |t| ^ (9 : ℝ) := by
++lemma ZetaInvBnd_aux' {t : ℝ} (logt_gt_one : 1 < Real.log |t|) : Real.log |t| < Real.log |t| ^ 9 := by
+   nth_rewrite 1 [← Real.rpow_one <| Real.log |t|]
+   exact mod_cast Real.rpow_lt_rpow_left_iff (y := 1) (z := 9) logt_gt_one |>.mpr (by norm_num)
+-lemma ZetaInvBnd_aux {t : ℝ} (logt_gt_one : 1 < Real.log |t|) : Real.log |t| ≤ Real.log |t| ^ (9 : ℝ) :=
++lemma ZetaInvBnd_aux {t : ℝ} (logt_gt_one : 1 < Real.log |t|) : Real.log |t| ≤ Real.log |t| ^ 9 :=
+     ZetaInvBnd_aux' logt_gt_one |>.le
+ lemma ZetaInvBnd_aux2 {A C₁ C₂ : ℝ} (Apos : 0 < A) (C₁pos : 0 < C₁) (C₂pos : 0 < C₂)
+     (hA : A ≤ 1 / 2 * (C₁ / (C₂ * 2)) ^ (4 : ℝ)) :
+@@ -2196,16 +2004,9 @@
+   rw [div_mul_comm, mul_one, Real.rpow_ofNat]
+   apply half_lt_self
+   positivity
+-@[blueprint
+-  (title := "ZetaInvBnd")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaInvBnd :
+     ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)
+-    (_ : σ ∈ Ico (1 - A / (Real.log |t|) ^ (9 : ℝ)) (1 + A / (Real.log |t|) ^ (9 : ℝ))),
++    (_ : σ ∈ Ico (1 - A / (Real.log |t|) ^ 9) (1 + A / (Real.log |t|) ^ 9)),
+     1 / ‖ζ (σ + t * I)‖ ≤ C * (Real.log |t|) ^ (7 : ℝ) := by
+   obtain ⟨C', C'pos, hC₁⟩ := ZetaInvBound2
+   obtain ⟨A', hA', C₂, C₂pos, hC₂⟩ := Zeta_diff_Bnd
+@@ -2222,14 +2023,14 @@
+   have logt_gt_one := logt_gt_one t_gt.le
+   have σ_ge : 1 - A / Real.log |t| ≤ σ := by
+     apply le_trans ?_ hσ.1
+-    suffices A / Real.log |t| ^ (9 : ℝ) ≤ A / Real.log |t| by linarith
++    suffices A / Real.log |t| ^ 9 ≤ A / Real.log |t| by linarith
+     exact div_le_div₀ Apos.le (by rfl) (by positivity) <| ZetaInvBnd_aux logt_gt_one
+   obtain ⟨_, _, neOne⟩ := UpperBnd_aux ⟨Apos, Ale⟩ t_gt σ_ge
+-  set σ' := 1 + A / Real.log |t| ^ (9 : ℝ)
++  set σ' := 1 + A / Real.log |t| ^ 9
+   have σ'_gt : 1 < σ' := by simp only [σ', lt_add_iff_pos_right]; positivity
+   have σ'_le : σ' ≤ 2 := by
+     simp only [σ']
+-    suffices A / Real.log |t| ^ (9 : ℝ) < 1 by linarith
++    suffices A / Real.log |t| ^ 9 < 1 by linarith
+     apply div_lt_one (by positivity) |>.mpr
+     exact lt_trans₄ (by linarith) logt_gt_one <| ZetaInvBnd_aux' logt_gt_one
+   set s := σ + t * I
+@@ -2265,9 +2066,9 @@
+   · apply sub_le_sub (by simp only [add_sub_cancel_left, σ']; exact_mod_cast le_rfl) ?_
+     rw [mul_div_assoc, mul_assoc _ 2 _]
+     apply mul_le_mul (by exact_mod_cast le_rfl) ?_ (by linarith [hσ.2]) (by positivity)
+-    suffices h : σ' + (1 - A / Real.log |t| ^ (9 : ℝ)) ≤ (1 + A / Real.log |t| ^ (9 : ℝ)) + σ by
++    suffices h : σ' + (1 - A / Real.log |t| ^ 9) ≤ (1 + A / Real.log |t| ^ 9) + σ by
+       simp only [tsub_le_iff_right]
+-      convert! le_sub_right_of_add_le h using 1; ring_nf
++      convert! le_sub_right_of_add_le h using 1; ring_nf; norm_cast; simp
+     exact add_le_add (by linarith) (by linarith [hσ.1])
+   · simp_rw [tsub_le_iff_right, div_eq_mul_inv _ (Real.log |t| ^ (9 : ℝ))]
+     rw [← Real.rpow_neg (by positivity), Real.mul_rpow (by positivity) (by positivity)]
+@@ -2280,18 +2081,11 @@
+     conv => rw [mul_assoc]; rhs; rhs; rw [mul_comm C, ← mul_assoc, ← Real.rpow_add (by positivity)]
+     have := inv_inv C ▸ mul_inv_cancel₀ (a := C⁻¹) (by positivity) |>.symm.le
+     simpa [C] using this
+-blueprint_comment
+-@[blueprint
+-  (title := "ZetaLowerBnd")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+ lemma ZetaLowerBnd :
+     ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (c : ℝ) (_ : 0 < c),
+     ∀ (σ : ℝ)
+     (t : ℝ) (_ : 3 < |t|)
+-    (_ : σ ∈ Ico (1 - A / (Real.log |t|) ^ (9 : ℝ)) 1),
++    (_ : σ ∈ Ico (1 - A / (Real.log |t|) ^ 9) 1),
+     c / (Real.log |t|) ^ (7 : ℝ) ≤ ‖ζ (σ + t * I)‖ := by
+   obtain ⟨C₁, C₁pos, hC₁⟩ := ZetaLowerBound3
+   obtain ⟨A', hA', C₂, C₂pos, hC₂⟩ := Zeta_diff_Bnd
+@@ -2334,12 +2128,11 @@
+         have : ζ (↑σ + ↑t * I) - ζ (↑σ' + ↑t * I) =
+             - (ζ (↑σ' + ↑t * I) - ζ (↑σ + ↑t * I)) := by ring
+         rw [this, norm_neg]
+-    · have : 1 - A' / Real.log |t| ≤ (1 : ℝ) - A / (Real.log |t|) ^ (9 : ℝ) := by
++    · have : 1 - A' / Real.log |t| ≤ 1 - A / (Real.log |t|) ^ 9 := by
+         gcongr
+         · exact hA'.1.le
+         · bound
+-        · rw [← Real.rpow_one (Real.log |t|), ← Real.rpow_mul (by linarith), one_mul]
+-          exact Real.rpow_le_rpow_of_exponent_le one_leLogT Nat.one_le_ofNat
++        · bound
+       linarith
+     · have : σ' ≤ 1 + A := by
+         simp_all only [gt_iff_lt, mem_Ioc, Real.log_abs, one_div, and_imp, tsub_le_iff_right,
+@@ -2347,7 +2140,10 @@
+           and_self, inf_le_iff, true_or, sub_pos, mem_Ico, and_true, ofReal_add, ofReal_one,
+           ofReal_div, ge_iff_le, le_add_iff_nonneg_right, add_le_add_iff_left, le_inf_iff,
+           σ', A, C]
+-        have : 1 ≤ Real.log t ^ (9 : ℝ) := Real.one_le_rpow one_leLogT (Nat.ofNat_nonneg' 9)
++        have : 1 ≤ Real.log t ^ (9 : ℕ) := by
++          bound
++        have : 1 ≤ Real.log t ^ (9 : ℝ) := by
++          exact_mod_cast this
+         refine ⟨?_, ?_⟩
+         · rw [← min_div_div_right]
+           · rw [min_le_iff]
+@@ -2393,17 +2189,12 @@
+     linear_combination left'+triangular+right'
+   rw [mul_comm C₂] at ineq
+   exact_mod_cast ineq
+-blueprint_comment
+-def ZetaZeroFreeGenProp (n : ℝ) : Prop := ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)),
+-    ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|) (_ : σ ∈ Ico (1 - A / (Real.log |t|) ^ n) 1),
+-    ζ (σ + t * I) ≠ 0
+-@[blueprint
+-  (title := "ZetaZeroFree9")
+-  (statement :=
+-)
+-  (proof :=  )
+-  (latexEnv := "lemma")]
+-lemma ZetaZeroFree9 : ZetaZeroFreeGenProp 9 := by
++lemma ZetaZeroFree :
++    ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)),
++    ∀ (σ : ℝ)
++    (t : ℝ) (_ : 3 < |t|)
++    (_ : σ ∈ Ico (1 - A / (Real.log |t|) ^ 9) 1),
++    ζ (σ + t * I) ≠ 0 := by
+   obtain ⟨A, hA, c, hc, h_lower⟩ := ZetaLowerBnd
+   refine ⟨A, hA, ?_⟩
+   intro σ t ht hσ h_zero
+@@ -2415,52 +2206,40 @@
+     apply Real.log_pos
+     linarith
+   linarith
+-@[blueprint
+-  (title := "LogDerivZetaBnd")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma LogDerivZetaBnd :
+     ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)
+-    (_ : σ ∈ Ico (1 - A / Real.log |t| ^ (9 : ℝ)) (1 + A / Real.log |t| ^ (9 : ℝ))),
+-      ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ ≤ C * Real.log |t| ^ (9 : ℝ) := by
++    (_ : σ ∈ Ico (1 - A / Real.log |t| ^ 9) (1 + A / Real.log |t| ^ 9)), ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ ≤
++      C * Real.log |t| ^ 9 := by
+   obtain ⟨A, hA, C, hC, h⟩ := ZetaInvBnd
+   obtain ⟨A', hA', C', hC', h'⟩ := ZetaDerivUpperBnd
+   use min A A', ⟨lt_min hA.1 hA'.1, min_le_of_right_le hA'.2⟩, C * C', mul_pos hC hC'
+   intro σ t t_gt ⟨σ_ge, σ_lt⟩
+   have logt_gt : (1 : ℝ) < Real.log |t| := logt_gt_one t_gt.le
+-  have σ_ge' : 1 - A / Real.log |t| ^ (9 : ℝ) ≤ σ := by
++  have σ_ge' : 1 - A / Real.log |t| ^ 9 ≤ σ := by
+     apply le_trans (tsub_le_tsub_left ?_ 1) σ_ge
+     apply div_le_div_of_nonneg_right (min_le_left A A')
+-    apply Real.rpow_nonneg
+-    linarith
++    exact pow_nonneg (zero_le_one.trans logt_gt.le) _
+   have σ_ge'' : 1 - A' / Real.log |t| ≤ σ := by
+     apply le_trans (tsub_le_tsub_left ?_ 1) σ_ge
+     apply div_le_div₀ hA'.1.le (min_le_right A A') (lt_trans (by norm_num) logt_gt) ?_
+-    rw [← Real.rpow_one (Real.log |t|), ← Real.rpow_mul (by linarith), one_mul]
+-    exact Real.rpow_le_rpow_of_exponent_le logt_gt.le Nat.one_le_ofNat
++    exact le_self_pow₀ logt_gt.le (by norm_num)
+   replace h := h σ t t_gt ⟨σ_ge', by calc
+-    σ < 1 + min A A' / Real.log |t| ^ (9 : ℝ) := σ_lt
+-    _ ≤ 1 + A / Real.log |t| ^ (9 : ℝ) := by gcongr; simp⟩
++    σ < 1 + min A A' / Real.log |t| ^ 9 := σ_lt
++    _ ≤ 1 + A / Real.log |t| ^ 9 := by gcongr; simp⟩
+   replace h' := h' σ t t_gt ⟨σ_ge'', by
+    calc
+-    σ ≤ 1 + min A A' / Real.log |t| ^ (9 : ℝ) := by linarith [σ_lt]
+-    _ ≤ 1 + (1/2) / Real.log |t| ^ (9 : ℝ) := by gcongr; simp [Set.mem_Ioc] at hA' hA ⊢ ; simp [hA.2]
++    σ ≤ 1 + min A A' / Real.log |t| ^ 9 := by linarith [σ_lt]
++    _ ≤ 1 + (1/2) / Real.log |t| ^ 9 := by gcongr; simp [Set.mem_Ioc] at hA' hA ⊢ ; simp [hA.2]
+     _ ≤ 1 + (1/2) / 1 := by
+           gcongr
+           calc
+             1 ≤ Real.log |t| := by linarith
+-            _ ≤ (Real.log |t|) ^ (9 : ℝ) := Real.self_le_rpow_of_one_le (by linarith) (by linarith)
++            _ ≤ (Real.log |t|)^9 := Real.self_le_rpow_of_one_le (by linarith) (by linarith)
++          norm_cast
+     _ ≤ 2 := by linarith
+     ⟩
+   simp only [norm_div]
+   convert! mul_le_mul h h' (by simp) ?_ using 1 <;> (norm_cast; ring_nf); positivity
+-@[blueprint
+-  (title := "ZetaNoZerosOn1Line")
+-  (statement :=  )
+-  (proof :=  )]
+ lemma ZetaNoZerosOn1Line (t : ℝ) : ζ (1 + t * I) ≠ 0 := by
+   refine riemannZeta_ne_zero_of_one_le_re ?_
+   simp
+@@ -2470,14 +2249,6 @@
+   convert differentiableAt_riemannZeta ?_
+   simp only [Set.mem_sdiff, mem_univ, mem_singleton_iff, true_and] at hx
+   exact hx
+-blueprint_comment
+-@[blueprint
+-  (title := "ZetaNoZerosInBox")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ lemma ZetaNoZerosInBox (T : ℝ) :
+     ∃ (σ : ℝ) (_ : σ < 1), ∀ (t : ℝ) (_ : |t| ≤ T)
+     (σ' : ℝ) (_ : σ' ≥ σ), ζ (σ' + t * I) ≠ 0 := by
+@@ -2578,14 +2349,6 @@
+     exact ne_of_mem_of_not_mem hs s_ne_one
+   · apply differentiableAt_riemannZeta
+     exact ne_of_mem_of_not_mem hs s_ne_one
+-blueprint_comment
+-@[blueprint
+-  (title := "LogDerivZetaHolcSmallT")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+ theorem LogDerivZetaHolcSmallT :
+     ∃ (σ₂ : ℝ) (_ : σ₂ < 1), HolomorphicOn (fun (s : ℂ) ↦ ζ' s / (ζ s))
+       (( [[ σ₂, 2 ]] ×ℂ [[ -3, 3 ]]) \ {1}) := by
+@@ -2621,34 +2384,13 @@
+     apply hζ_ne_zero
+     · apply s_in_U_im_le3 _ hs
+     · apply s_in_U_re_ges2 _ hs
+-lemma LogDerivZetaHolcSmallT' : ∃ (σ₂ : ℝ)
+-  (_ : σ₂ ∈ Ioo 0 1), HolomorphicOn (fun (s : ℂ) ↦ ζ' s / (ζ s))
+-    (( [[ σ₂, 2 ]] ×ℂ [[ -3, 3 ]]) \ {1}) := by
+-  obtain ⟨σ₂', σ₂'_lt_one, holo2'⟩ := LogDerivZetaHolcSmallT
+-  let σ₂ : ℝ := max σ₂' (1 / 2)
+-  have σ₂_pos : 0 < σ₂ := by bound
+-  have σ₂_lt_one : σ₂ < 1 := by bound
+-  refine ⟨σ₂, ⟨σ₂_pos, σ₂_lt_one⟩, holo2'.mono (fun s hs ↦ ?_)⟩
+-  simp only [neg_le_self_iff, Nat.ofNat_nonneg, uIcc_of_le, Set.mem_sdiff, mem_reProdIm, mem_Icc,
+-    mem_singleton_iff] at hs ⊢
+-  refine ⟨?_, hs.2⟩
+-  refine ⟨?_, hs.1.2⟩
+-  rcases hs.1.1 with ⟨left, right⟩
+-  constructor
+-  · apply le_trans _ left
+-    apply min_le_min_right
+-    apply le_max_left
+-  · rw [max_eq_right (by linarith)] at right ⊢
+-    exact right
+-def LogDerivZetaHolcLargeTGenProp (n : ℝ) : Prop := ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)),
+-    ∀ (T : ℝ) (_ : 3 ≤ T),
++theorem LogDerivZetaHolcLargeT :
++    ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)), ∀ (T : ℝ) (_ : 3 ≤ T),
+     HolomorphicOn (fun (s : ℂ) ↦ ζ' s / (ζ s))
+-      (( (Icc ((1 : ℝ) - A / Real.log T ^ n) 2)  ×ℂ (Icc (-T) T) ) \ {1})
+-lemma LogDerivZetaHolcLargeTGen {n : ℝ} (ZetaZeroFree : ZetaZeroFreeGenProp n) (n_pos : 0 < n) :
+-  LogDerivZetaHolcLargeTGenProp n := by
++      (( (Icc ((1 : ℝ) - A / Real.log T ^ 9) 2)  ×ℂ (Icc (-T) T) ) \ {1}) := by
+   obtain ⟨A, A_inter, restOfZetaZeroFree⟩ := ZetaZeroFree
+   obtain ⟨σ₁, σ₁_lt_one, noZerosInBox⟩ := ZetaNoZerosInBox 3
+-  let A₀ := min A ((1 - σ₁) * Real.log 3 ^ n)
++  let A₀ := min A ((1 - σ₁) * Real.log 3 ^ 9)
+   refine ⟨A₀, ?_, ?_⟩
+   · constructor
+     · apply lt_min A_inter.1
+@@ -2666,7 +2408,7 @@
+   · apply restOfZetaZeroFree _ _ gt3
+     refine ⟨?_, lt_one⟩
+     calc
+-      _ ≤ 1 - A₀ / Real.log T ^ n := by
++      _ ≤ 1 - A₀ / Real.log T ^ 9 := by
+         gcongr
+         · exact A_inter.1.le
+         · bound
+@@ -2676,24 +2418,15 @@
+       _ ≤ _:= by exact this.1.1
+   · apply noZerosInBox _ le3
+     calc
+-      _ ≥ 1 - A₀ / Real.log T ^ n := by exact this.1.1
+-      _ ≥ 1 - A₀ / Real.log 3 ^ n := by
++      _ ≥ 1 - A₀ / Real.log T ^ 9 := by exact this.1.1
++      _ ≥ 1 - A₀ / Real.log 3 ^ 9 := by
+         gcongr
+         apply le_min A_inter.1.le
+         bound
+-      _ ≥ 1 - (((1 - σ₁) * Real.log 3 ^ n)) / Real.log 3 ^ n := by
++      _ ≥ 1 - (((1 - σ₁) * Real.log 3 ^ 9)) / Real.log 3 ^ 9:= by
+         gcongr
+         apply min_le_right
+       _ = _ := by field_simp; simp
+-@[blueprint
+-  (title := "LogDerivZetaHolcLargeT9")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+-theorem LogDerivZetaHolcLargeT9 : LogDerivZetaHolcLargeTGenProp 9 := by
+-  apply LogDerivZetaHolcLargeTGen ZetaZeroFree9 Nat.ofNat_pos'
+ theorem summable_complex_then_summable_real_part (f : ℕ → ℂ)
+     (h : Summable f) : Summable (fun n ↦ (f n).re) := by
+   rcases h with ⟨s, hs⟩
+@@ -2899,18 +2632,10 @@
+         rw [add_comm]
+       _ = final_const := by rfl
+       _ ≤ _ := by bound
+-def LogDerivZetaBndUnifGenProp (n₁ n₂ : ℝ) : Prop := ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2))
+-  (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)
+-    (_ : σ ∈ Ici (1 - A / Real.log |t| ^ n₁)), ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ ≤
+-      C * Real.log |t| ^ n₂
+-@[blueprint
+-  (title := "LogDerivZetaBndUnif99")
+-  (statement :=
+-)
+-  (proof :=
+-)
+-  (latexEnv := "lemma")]
+-lemma LogDerivZetaBndUnif99 : LogDerivZetaBndUnifGenProp 9 9 := by
++lemma LogDerivZetaBndUnif :
++    ∃ (A : ℝ) (_ : A ∈ Ioc 0 (1 / 2)) (C : ℝ) (_ : 0 < C), ∀ (σ : ℝ) (t : ℝ) (_ : 3 < |t|)
++    (_ : σ ∈ Ici (1 - A / Real.log |t| ^ 9)), ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ ≤
++      C * Real.log |t| ^ 9 := by
+   let ⟨A, pf_A, C, C_pos, ζbd_in⟩ := LogDerivZetaBnd
+   let ⟨C_triv, ⟨pf_C_triv, ζbd_out⟩⟩ := triv_bound_zeta
+   have T0 : A > 0 := pf_A.1
+@@ -2920,25 +2645,25 @@
+     simp only [inv_inv] at U
+     linarith
+   refine ⟨A, pf_A, ((1 + C + C_triv) * A⁻¹), (by positivity), fun σ t hyp_t hyp_σ ↦ ?_⟩
+-  have logt_gt' : (1 : ℝ) < Real.log |t| ^ (9 : ℝ) := by
++  have logt_gt' : (1 : ℝ) < Real.log |t| ^ 9 := by
+     calc
+       1 < Real.log |t| := logt_gt_one hyp_t.le
+-      _ ≤ (Real.log |t|) ^ (9 : ℝ) := ZetaInvBnd_aux (logt_gt_one hyp_t.le)
+-  have logt_gt'' : (1 : ℝ) < 1 + A / Real.log |t| ^ (9 : ℝ) := by
++      _ ≤ (Real.log |t|) ^ 9 := ZetaInvBnd_aux (logt_gt_one hyp_t.le)
++  have logt_gt'' : (1 : ℝ) < 1 + A / Real.log |t| ^ 9 := by
+     simp only [lt_add_iff_pos_right, div_pos_iff_of_pos_left, T0]
+     positivity
+-  have T1 : ∀⦃σ : ℝ⦄, 1 + A / Real.log |t| ^ (9 : ℝ) ≤ σ → 1 < σ := by
++  have T1 : ∀⦃σ : ℝ⦄, 1 + A / Real.log |t| ^ 9 ≤ σ → 1 < σ := by
+     intros
+     linarith
+-  have T2 : ∀⦃σ : ℝ⦄, 1 + A / Real.log |t| ^ (9 : ℝ) ≤ σ → A / Real.log |t| ^ (9 : ℝ) ≤ σ - 1 := by
++  have T2 : ∀⦃σ : ℝ⦄, 1 + A / Real.log |t| ^ 9 ≤ σ → A / Real.log |t| ^ 9 ≤ σ - 1 := by
+     intro σ' hyp_σ'
+     calc
+-      A / Real.log |t| ^ (9 : ℝ) = (1 + A / Real.log |t| ^ (9 : ℝ)) - 1 := by ring_nf
++      A / Real.log |t| ^ 9 = (1 + A / Real.log |t| ^ 9) - 1 := by ring_nf
+       _ ≤ σ' - 1 := by gcongr
+-  by_cases h : σ ∈ Ico (1 - A / Real.log |t| ^ (9 : ℝ)) (1 + A / Real.log |t| ^ (9 : ℝ))
++  by_cases h : σ ∈ Ico (1 - A / Real.log |t| ^ 9) (1 + A / Real.log |t| ^ 9)
+   · calc
+       ‖ζ' (↑σ + ↑t * I) / ζ (↑σ + ↑t * I)‖ ≤ C * Real.log |t| ^ 9 := ζbd_in σ t hyp_t h
+-      _ ≤ ((1 + C + C_triv) * A⁻¹) * Real.log |t| ^ (9 : ℝ) := by
++      _ ≤ ((1 + C + C_triv) * A⁻¹) * Real.log |t| ^ 9 := by
+           gcongr
+           · calc
+               C ≤ 1 + C := by simp only [le_add_iff_nonneg_left, zero_le_one]
+@@ -2950,16 +2675,16 @@
+       ‖ζ' (σ + t * I) / ζ (σ + t * I)‖ = ‖-ζ' (σ + t * I) / ζ (σ + t * I)‖ := by simp only [Complex.norm_div,
+         norm_neg]
+       _ ≤ (σ - 1)⁻¹ + C_triv := ζbd_out σ t (by exact T1 h)
+-      _ ≤ (A / Real.log |t| ^ (9 : ℝ))⁻¹ + C_triv := by
++      _ ≤ (A / Real.log |t| ^ 9)⁻¹ + C_triv := by
+           gcongr
+           · exact T2 h
+-      _ ≤ (A / Real.log |t| ^ (9 : ℝ))⁻¹ + C_triv * A⁻¹ := by
++      _ ≤ (A / Real.log |t| ^ 9)⁻¹ + C_triv * A⁻¹ := by
+           gcongr
+           exact le_mul_of_one_le_right pf_C_triv ha
+-      _ ≤ (1 + C_triv) * A⁻¹ * Real.log |t| ^ (9 : ℝ) := by
++      _ ≤ (1 + C_triv) * A⁻¹ * Real.log |t| ^ 9 := by
+           simp only [inv_div]
+           ring_nf
+           gcongr
+           · simp only [inv_pos, le_mul_iff_one_le_left, T0]
+             linarith
+-      _ ≤ (1 + C + C_triv) * A⁻¹ * Real.log |t| ^ (9 : ℝ) := by gcongr; simp only [le_add_iff_nonneg_right]; positivity
++      _ ≤ (1 + C + C_triv) * A⁻¹ * Real.log |t| ^ 9 := by gcongr; simp only [le_add_iff_nonneg_right]; positivity
+
+--- PrimeNumberTheoremAnd/ZetaConj.lean
++++ Erdos970/ZetaConj.lean
+@@ -1,26 +1,12 @@
+-import Architect
+ import Mathlib.Analysis.Calculus.Deriv.Star
+ import Mathlib.Analysis.Normed.Module.Connected
+ import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+ open scoped Complex ComplexConjugate
+-blueprint_comment
+-@[blueprint
+-  (title := "deriv-conj-conj")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem deriv_conj_conj' (f : ℂ → ℂ) (p : ℂ) :
+     deriv (fun z ↦ conj (f (conj z))) (conj p) = conj (deriv f p) := by
+   trans deriv (conj ∘ f ∘ conj) (conj p)
+   · rfl
+   simp
+-@[blueprint
+-  (title := "deriv-riemannZeta-conj")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem deriv_riemannZeta_conj (s : ℂ) :
+     deriv riemannZeta (conj s) = conj (deriv riemannZeta s) := by
+   simp [← deriv_conj_conj']
+@@ -29,14 +15,6 @@
+   simp [deriv_riemannZeta_conj, riemannZeta_conj]
+ theorem logDerivZeta_conj' (s : ℂ) :
+     (logDeriv riemannZeta) (conj s) = conj (logDeriv riemannZeta s) := logDerivZeta_conj s
+-blueprint_comment
+-set_option backward.isDefEq.respectTransparency false in
+-@[blueprint
+-  (title := "intervalIntegral-conj")
+-  (statement :=
+-)
+-  (proof :=
+-)]
+ theorem intervalIntegral_conj {f : ℝ → ℂ} {a b : ℝ} :
+     ∫ (x : ℝ) in a..b, conj (f x) = conj (∫ (x : ℝ) in a..b, f x) := by
+   rw [intervalIntegral.intervalIntegral_eq_integral_uIoc, integral_conj, ← RCLike.conj_smul,
+

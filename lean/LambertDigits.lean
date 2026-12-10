@@ -1,0 +1,82 @@
+import LambertDigits.Applications
+import LambertDigits.ApplicationsVocabulary
+import LambertDigits.Basic
+import LambertDigits.BinaryFields
+import LambertDigits.BinaryMainComplete
+import LambertDigits.BinarySimpleNormality
+import LambertDigits.CollisionCriteria
+import LambertDigits.CoprimeIndexBounds
+import LambertDigits.CoprimeIndices
+import LambertDigits.Counting
+import LambertDigits.CountingVocabulary
+import LambertDigits.DivisorEffective
+import LambertDigits.DivisorMoments
+import LambertDigits.FibonacciMoment
+import LambertDigits.FibonacciShiftedDilations
+import LambertDigits.FieldDistanceComplete
+import LambertDigits.FieldExamples
+import LambertDigits.FieldSpectrum
+import LambertDigits.FieldSpectrumComplete
+import LambertDigits.FieldSplitSign
+import LambertDigits.FieldWordPositivity
+import LambertDigits.FullSupportAndGalois
+import LambertDigits.FullSupportVocabulary
+import LambertDigits.ItineraryDigits
+import LambertDigits.LargeDivisorAnalytic
+import LambertDigits.LargeDivisors
+import LambertDigits.LinearFieldExamples
+import LambertDigits.MainTheorems
+import LambertDigits.MomentIntegerConsequences
+import LambertDigits.MomentPerturbations
+import LambertDigits.MultiValue
+import LambertDigits.MultiValueBounds
+import LambertDigits.MultiValuePisot
+import LambertDigits.Normality
+import LambertDigits.NumberFields
+import LambertDigits.ParryMixing
+import LambertDigits.ParryMixingComputable
+import LambertDigits.PartialActivity
+import LambertDigits.PartialIdeal
+import LambertDigits.PartialPureRawData
+import LambertDigits.Pisot
+import LambertDigits.PisotEntropyRate
+import LambertDigits.PisotFieldRate
+import LambertDigits.PisotRate
+import LambertDigits.PisotRateEffective
+import LambertDigits.PisotRateFrame
+import LambertDigits.PisotTorusRate
+import LambertDigits.PisotTorusRawRate
+import LambertDigits.PisotWordRate
+import LambertDigits.Profiles
+import LambertDigits.QuantitativeFrame
+import LambertDigits.QuantitativePisot
+import LambertDigits.QuarticFieldExamples
+import LambertDigits.Rate
+import LambertDigits.RateAbsolute
+import LambertDigits.RateEffective
+import LambertDigits.RateEntropy
+import LambertDigits.RateEnumeration
+import LambertDigits.RateLogLog
+import LambertDigits.RationalNormality
+import LambertDigits.Representations
+import LambertDigits.Resonance
+import LambertDigits.ResonanceVocabulary
+import LambertDigits.RightReturnEquivalence
+import LambertDigits.ShiftedPrimeDilations
+import LambertDigits.ShiftedPrimeSieve
+import LambertDigits.ShiftedPrimeSieveReal
+import LambertDigits.ShiftedPrimes
+import LambertDigits.SourcePairs
+import LambertDigits.VocabularyCore
+import LambertDigits.Paper
+
+/-! # The Erdős–Borwein constant and the digits of Lambert series
+
+Complete English source interface. Every public end module is imported
+here. `LambertDigits.Paper` supplies the authoritative correspondence
+for all 67 entries of Appendix H, with labels and numbers.
+
+The relative Pisot rate and the Parry mixing bounds are accompanied by
+computable programs for conjugate approximations and rational constants
+in `LambertDigits.Pisot.Effective.Extraction`.
+-/

@@ -1,0 +1,521 @@
+\subsection{One finite counting theorem}\label{sec:inc-array}
+
+Entropy on the read sites and small co-degree give collision and void
+lower bounds. A matching upper pair bound forces the predictable
+intensities to their targets and gives Poisson windows. Entropies are
+in nats; multiply entropies in bits by $\log2$.
+
+An initial parameter $s$ fixes an ordered finite set of sites, finite
+alphabets $E_i$, reference laws $q_i$, and maps
+$A_i:E_i\to\mathcal P(\mathcal C)$ to a cell set of cardinality $J$.
+The cardinality $J$ and the deterministic bounds $I,c$ are common to
+all $s$. A common finite number of sites is used at each array
+index; empty lists pad absent sites or cells. The geometry is
+\begin{equation}\label{eq:inc-geometry}
+ |A_i(z)|\le m_i,\qquad \sum_i m_i\le I,\qquad
+ |A_i(z)\cap A_j(z')|\le c\quad(i\ne j),\qquad c\ge1.
+\end{equation}
+Let $P_s$ be the actual joint law, with
+$K_s=\operatorname{KL}(P_s\|\bigotimes_iq_i)<\infty$.
+In its natural filtration put
+\[
+ w_i=\mathcal L(X_i\mid\mathcal F_{i-1}),\quad
+ k_i=\operatorname{KL}(w_i\|q_i),\quad
+ \eta_i(a)=\ind_{a\in A_i(X_i)},\quad
+ p_i(a)=\E(\eta_i(a)\mid\mathcal F_{i-1}),
+\]
+and
+\[
+ q_i(a)=q_i\{z:a\in A_i(z)\},\quad l_a=\sum_iq_i(a),\quad
+ N_a=\sum_i\eta_i(a),\quad \Lambda_a=\sum_ip_i(a),\quad
+ M_a=N_a-\Lambda_a.
+\]
+The same notation $q_i$ thus denotes a site law and its hit-event
+probabilities. The chain rule gives $\sum_i\E k_i=K_s$.
+Write $\overline K=\E_sK_s$ and
+$S_2=\E_sS_{2,s}$, where $S_{2,s}=\sum_{a,i}\E p_i(a)^2$.
+Unsubscripted expectations include $s$ when it varies. All maps and
+conditional laws are measurable in $s$; conditional on $s$ the model
+is a finite probability tree. Sites are chosen before their values
+are revealed, and a later stopping rule does not remove their entropy
+cost.
+
+\begin{lemma}[Transport to a finite read field]
+\label{counting:cell-transport}\label{lem:inc-budget}
+\label{lem:inc-finite-reduction}\label{lem:inc-antipin}
+The following three estimates have separate hypotheses.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Conditional on $s$, let the $Z_i$ be independent with laws
+$p_i^0$, let $W$ be arbitrarily coupled with $Z$, and suppose
+$X_i=f_i(Z_i,W_i)$, with $f_i(\cdot,w)$ injective.
+For $r_i=\mathcal L(W_i)$ and $q_i=(f_i)_*(p_i^0\otimes r_i)$,
+provided the entropies are finite,
+\begin{equation}\label{eq:inc-budget}
+ \operatorname{KL}(\mathcal L(X)\|\textstyle\bigotimes_iq_i)
+ \le2\sum_iH(W_i).
+\end{equation}
+Countable alphabets are allowed in this part.
+\item For countable site alphabets, projection to
+$Y_i=A_i(X_i)$ on the finite image $A_i(E_i)$ preserves the
+counts, geometry and reference hit probabilities. With the projected
+reference laws and their coarser filtration,
+$K_s'\le K_s$ and $S_{2,s}'\le S_{2,s}$, also after averaging in $s$.
+\item If $0<\eta\le e^{-6}$, $q_i(a)\le\eta$ and $m_i\le m_*$, then
+\begin{equation}\label{eq:inc-antipin}
+ S_{2,s}\le I\sqrt\eta+\frac{3m_*K_s}{\log(1/\eta)}.
+\end{equation}
+\end{enumerate}
+The last condition concerns hit events, not individual site atoms;
+the empty target list may have large probability.
+\end{lemma}
+\begin{proof}
+For (i), injectivity gives
+$H(X)\ge H(Z\mid W)\ge\sum_iH(p_i^0)-\sum_iH(W_i)$.
+At the actual values, $q_i(X_i)\ge p_i^0(Z_i)r_i(W_i)$, so the
+cross-entropy is at most $\sum_iH(p_i^0)+\sum_iH(W_i)$; subtraction
+proves the bound and absolute continuity in the stated direction.
+For $X_i=Z_i+V_i$ the reference is the convolution $p_i^0*r_i$;
+for $X_i=(Z_i+V_i,R_i)$ use $W_i=(V_i,R_i)$.
+
+In (ii), projection preserves the product form of the reference and incidences;
+data processing decreases relative entropy. In the projected
+filtration $\mathcal G_{i-1}$,
+$p_i'(a)=\E(p_i(a)\mid\mathcal G_{i-1})$, so conditional Jensen
+bounds $S_2$. Recompute the compensators and stops in this filtration.
+
+For (iii), binary data processing for an event of reference mass
+$v\le\eta$ and actual mass $u\ge\sqrt\eta$ gives
+\[
+ k_i\ge u\log(u/v)+v-u
+ \ge u(\log(u/\eta)-1)\ge\tfrac13u\log(1/\eta).
+\]
+Thus $\max_ap_i(a)\le\sqrt\eta+3k_i/\log(1/\eta)$.
+Since $\sum_ap_i(a)\le m_i$ pathwise, summing
+$\sum_ap_i(a)^2\le m_i\max_ap_i(a)$ proves the claim.
+\end{proof}
+
+\paragraph{The common entropy step.}
+For $\theta>0$, suppose a past-measurable $T_i(z)$ has mean zero and
+$\E e^{\pm\theta T_i(z)}\le e^{\theta^2v_i}$ for fixed $s,i,z$
+and deterministic $v_i$. The entropy variational inequality gives
+\begin{equation}\label{counting:entropy-response}
+ \left|\sum_i\E\langle w_i-q_i,T_i\rangle\right|
+ \le K_s/\theta+\theta\sum_iv_i.
+\end{equation}
+Indeed, conditionally on the past,
+$\pm\langle w_i,T_i\rangle\le
+\theta^{-1}(k_i+\log\langle q_i,e^{\pm\theta T_i}\rangle)$.
+Jensen and Fubini bound the expectation of the logarithm by
+$\theta^2v_i$, while $\E\langle q_i,T_i\rangle=0$.
+This uses the actual past under $P_s$; no independent past is assumed.
+
+For $A>0$ stop a cell strictly before
+$\sigma_a=\min\{i:\sum_{j\le i}p_j(a)>A\}$, with empty minimum
+$\infty$. Put $\mathcal S=\{a:\sigma_a<\infty\}$ and
+$M_a^A=\sum_{i<\sigma_a}(\eta_i(a)-p_i(a))$.
+
+\begin{proposition}[Stopped cells]
+\label{counting:stopped-poisson}\label{prop:inc-dilution}
+\label{prop:inc-stopped}
+For deterministic real targets $\lambda_a$ and $0<\theta\le1/c$,
+\begin{equation}\label{eq:inc-dv-theta}
+ \left|\sum_a\E[(\Lambda_a-\lambda_a)M_a^A]\right|
+ \le K_s/\theta+\theta cAI.
+\end{equation}
+In particular this is at most
+\begin{equation}\label{eq:inc-dv}
+ D_A(K_s):=cK_s+2\sqrt{cAIK_s}.
+\end{equation}
+If $0\le\lambda_a\le L$ and $A>L+1$, then
+\begin{align}
+ &\E\sum_{a\notin\mathcal S}(\Lambda_a-\lambda_a)^2
+ +(A-1-L)^2\E|\mathcal S|\notag\\
+ &\quad\le\sum_a\{\E N_a(N_a-1)-2\lambda_a\E N_a+\lambda_a^2\}
+       +S_{2,s}+2D_A(K_s).\label{eq:inc-master}
+\end{align}
+These bounds hold for every predetermined cell subfamily with the
+same $I$, and average over $s$ with $D_A(\overline K)$.
+\end{proposition}
+\begin{proof}
+Since each stopped martingale has mean zero, replace $\lambda_a$
+by $l_a$. Expanding and cancelling later innovations gives
+\[
+ \sum_a\E[(\Lambda_a-l_a)M_a^A]
+ =\sum_i\E\langle w_i-q_i,T_i\rangle,
+ \quad T_i(z)=\sum_{a\in A_i(z)}\sum_{j<i,\ j<\sigma_a}
+                         (\eta_j(a)-p_j(a)).
+\]
+For fixed $i,z$, its increment at $j$ is $X_j-\mu_j$, where
+$X_j=\sum_{a\in A_i(z)}\ind_{j<\sigma_a}\eta_j(a)$ and
+$\mu_j=\E(X_j\mid\mathcal F_{j-1})$.
+The co-degree gives $0\le X_j\le c$, and the predictable stop gives
+$\sum_{j<i}\mu_j\le A|A_i(z)|\le Am_i$ pathwise.
+For $\theta c\le1$, $e^u-1-u\le u^2$ on $|u|\le1$ and
+$X_j^2\le cX_j$ imply
+$\E(e^{\pm\theta(X_j-\mu_j)}\mid\mathcal F_{j-1})
+\le e^{\theta^2c\mu_j}$.
+Iterating before using the pathwise bound gives
+$\E e^{\pm\theta T_i(z)}\le e^{\theta^2cAm_i}$.
+Equation~\eqref{counting:entropy-response} proves
+\eqref{eq:inc-dv-theta}. Choose
+$\theta=(c+\sqrt{cAI/K_s})^{-1}$ for $K_s>0$, and let
+$\theta\downarrow0$ if $K_s=0$.
+
+For the second assertion put $H_a=\Lambda_a-\lambda_a$.
+Replacing the later indicator in each pair by its conditional mean
+gives the exact factorial identity
+\begin{equation}\label{eq:inc-factorial}
+ \E N_a(N_a-1)-2\lambda_a\E N_a+\lambda_a^2
+ +\E\sum_ip_i(a)^2=\E H_a^2+2\E(H_aM_a).
+\end{equation}
+Split at the predictable stop into $\Lambda',\Lambda''$,
+$N''$ and $M''=N''-\Lambda''$; the suffix vanishes if there is no
+stop. On a stopped cell $A-1<\Lambda'\le A$.
+Predictability gives $\E[(\Lambda'-\lambda_a)M'']=0$, since
+the coefficient at each suffix step is already measurable.
+The suffix factorial identity gives
+\[
+ 0\le\E N''(N''-1)
+ =\E(\Lambda'')^2-\E\sum_{j\ge\sigma_a}p_j(a)^2
+      +2\E(H_aM'')\le\E(\Lambda'')^2+2\E(H_aM'').
+\]
+Since $M_a=M_a^A+M''$, the right side of
+\eqref{eq:inc-factorial} is at least
+$\E(H_a^2-(\Lambda'')^2)+2\E(H_aM_a^A)$.
+The first integrand equals $H_a^2$ off $\mathcal S$ and is at least
+$(A-1-L)^2$ on $\mathcal S$, because there it equals
+$(\Lambda'-\lambda_a)(\Lambda'-\lambda_a+2\Lambda'')$.
+Summing and applying \eqref{eq:inc-dv} proves
+\eqref{eq:inc-master}. Intersect lists with a subfamily to obtain
+its version; concavity of the square root gives the averaged bound.
+\end{proof}
+
+\begin{theorem}[The three counting conclusions]
+\label{counting:cell-theorem}\label{thm:inc-array}\label{prop:inc-void}
+Consider arrays with geometry \eqref{eq:inc-geometry} and
+\begin{equation}\label{eq:inc-small}
+ I=O(J),\qquad c\overline K=o(J),\qquad S_2=o(J).
+\end{equation}
+The last two conditions are separate.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item With $\lambda_J=J^{-1}\sum_a\E N_a$,
+\begin{equation}\label{eq:inc-collision-lower}
+ J^{-1}\sum_a\E N_a(N_a-1)\ge\lambda_J^2-o(1).
+\end{equation}
+More generally, targets $0\le\lambda_a(s)\le L$ for one fixed $L$ satisfying
+\eqref{eq:inc-first} below give
+\begin{equation}\label{eq:inc-variable-collision-lower}
+ \sum_a\E N_a(N_a-1)\ge\E_s\sum_a\lambda_a(s)^2-o(J).
+\end{equation}
+Neither conclusion needs an upper pair bound.
+\item If
+\begin{equation}\label{eq:void-hypotheses}
+ \limsup\lambda_J\le\lambda<\infty,
+\end{equation}
+then
+\begin{equation}\label{eq:inc-void-lower}
+ \liminf J^{-1}\sum_a\P(N_a=0)\ge e^{-\lambda}.
+\end{equation}
+This also needs no upper pair bound.
+\item Suppose $0\le\lambda_a(s)\le L$ for a fixed $L$ and
+\begin{align}
+ \E_s\sum_a\lambda_a\E(N_a\mid s)
+ &=\E_s\sum_a\lambda_a^2+o(J),\label{eq:inc-first}\\
+ \sum_a\E N_a(N_a-1)&\le\E_s\sum_a\lambda_a^2+o(J).
+ \label{eq:inc-pair-upper}
+\end{align}
+Then
+\begin{equation}\label{eq:inc-comp-limit}
+ J^{-1}\sum_a\E\min(1,|\Lambda_a-\lambda_a|)\longrightarrow0.
+\end{equation}
+For every admissible window scheme, its conditional count laws
+approach the product Poisson kernels in the absolute-error sense
+\eqref{eq:inc-absolute-char} below.
+\end{enumerate}
+A predetermined cell subfamily is allowed if these hypotheses are
+checked with its own exact $s$-independent cardinality as normalization.
+\end{theorem}
+
+Here an admissible scheme, conditional on $s$, is a family
+$\mathcal W_s$ of ordered $r$-tuples of distinct cells, with fixed
+$r$, $|\mathcal W_s|\ge\kappa J$, each cell in at most $b$ windows,
+and $|A_i(z)\cap W|\le1$ for every $i,z,W$.
+The constants $\kappa>0,b$ are independent of $s$ and the array.
+Choose $W$ uniformly, independently of the field given $s$.
+For fixed $\theta_1,\ldots,\theta_r$, the conclusion is
+\begin{equation}\label{eq:inc-absolute-char}
+ \E_{s,W}\left|\E\left(e^{i\sum_j\theta_jN_{a_j}}\mid s,W\right)
+ -\exp\left(\sum_j\lambda_{a_j}(s)(e^{i\theta_j}-1)\right)\right|
+ \longrightarrow0.
+\end{equation}
+Fixed targets give independent Poisson limits. Varying targets give
+conditional-kernel comparison, without a limiting mixing distribution
+or control of individual cells.
+
+\begin{lemma}[Endpoint product]\label{lem:inc-endpoint}
+Let $\gamma_i$ be adapted, $|1+\gamma_i|=1$, and
+$\alpha_i=\E(\gamma_i\mid\mathcal F_{i-1})$.
+For $K_0\ge1$, $b\in\mathbb C$, put
+\[
+ \varepsilon=|\sum_i\alpha_i-b|+\sum_i|\alpha_i|^2,
+ \quad\mathcal G=\{\max_i|\alpha_i|\le1/2,\ \sum_i|\alpha_i|\le K_0\}.
+\]
+Then, also conditionally on initial data,
+\begin{equation}\label{eq:inc-endpoint}
+ \left|\E\prod_i(1+\gamma_i)-e^b\right|
+ \le2e^{3K_0+|b|}\E\min(1,\varepsilon)
+ +(1+e^{2K_0+|b|})\P(\mathcal G^c).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Stop before either restriction defining $\mathcal G$ first fails.
+The stopped product $T_* =\prod(1+\gamma_i)/(1+\alpha_i)$ has
+mean one and modulus at most $e^{2K_0}$.
+On $\mathcal G$, principal logarithms give
+$\prod_i(1+\alpha_i)=e^{b+\varepsilon_*}$ with
+$|\varepsilon_*|\le\varepsilon$.
+Use $|e^v-1|\le2|v|$ for $|v|\le1$; if $\varepsilon>1$ use
+$|1+\alpha_i|\le1$. Off $\mathcal G$, bound the difference of the
+full unit-modulus product and $T_*e^b$ by $1+e^{2K_0+|b|}$.
+Taking expectations gives the inequality.
+\end{proof}
+
+\subsubsection*{Collision and Poisson conclusions}
+\phantomsection\label{app:proof-abstract-counting}
+\begin{proof}[Proof of Theorem~\ref{thm:inc-array}(i),(iii)]
+Dropping the nonnegative left side of \eqref{eq:inc-master} gives
+\begin{align}
+ \sum_a\E N_a(N_a-1)&\ge
+ 2\E_s\sum_a\lambda_a\E(N_a\mid s)-\E_s\sum_a\lambda_a^2\notag\\
+ &\quad-S_2-2c\overline K-4\sqrt{cAI\overline K}.
+ \label{eq:inc-variable-collision-finite}
+\end{align}
+Its last three terms are $o(J)$ for fixed $A$. With
+\eqref{eq:inc-first} this proves the variable-target bound.
+Since $\lambda_J\le I/J=O(1)$, constant target $\lambda_J$ gives
+the first bound.
+
+For (iii) choose $A=L+2$. The two moment assumptions in
+\eqref{eq:inc-master} give
+$\E\sum_{a\notin\mathcal S}(\Lambda_a-\lambda_a)^2=o(J)$ and
+$\E|\mathcal S|=o(J)$. Cauchy--Schwarz proves
+\eqref{eq:inc-comp-limit}.
+Adjoin the independent window choice to the initial data and set
+\[
+ \gamma_i=\sum_j(e^{i\theta_j}-1)\eta_i(a_j),\quad
+ \alpha_i=\sum_j(e^{i\theta_j}-1)p_i(a_j),\quad
+ b_W=\sum_j(e^{i\theta_j}-1)\lambda_{a_j}.
+\]
+The at-most-one-hit condition gives $|1+\gamma_i|=1$.
+Positive window density and bounded overlap transfer
+\eqref{eq:inc-comp-limit} to
+$\sum_i\alpha_i-b_W\to0$ in probability and
+$\sum_i|\alpha_i|\le2rL+o_{\P}(1)$.
+Moreover $|\alpha_i|^2\le4r\sum_jp_i(a_j)^2$, so
+$\sum_i|\alpha_i|^2=o_{\P}(1)$.
+Apply Lemma~\ref{lem:inc-endpoint} with $K_0=2rL+2$;
+$|b_W|\le2rL$ makes its constants uniform.
+It gives \eqref{eq:inc-absolute-char}, and the characteristic-function
+continuity theorem gives the joint laws.
+\end{proof}
+
+
+\subsubsection*{The void conclusion}\label{subsec:inc-void}
+\phantomsection\label{app:proof-void-probability}
+\begin{proof}[Proof of Theorem~\ref{thm:inc-array}(ii)]
+Put $b=\lambda_J$. Fix $B_{\mathrm v}>4$. For each cell $a$, start $L^a_0=1$.
+Before step $i$, freeze the process permanently if it has already been
+frozen, or if $L^a_{i-1}\ge B_{\mathrm v}$, or if $p_i(a)>1/2$.
+On an active step set
+\[
+ L^a_i=L^a_{i-1}\frac{1-\eta_i(a)}{1-p_i(a)}.
+\]
+After an active hit it remains zero. This defines a nonnegative
+martingale with $0\le L_i^a\le2B_{\mathrm v}$ and conditional mean one given $s$.
+Let $Q_a$ be the probability measure whose density relative to the
+conditional original measure is $L^a_k$.
+Thus $Q_a\ll P_s$, without assuming reverse absolute continuity. The entropy
+budget remains under $P_s$ on its fixed read field.
+
+For the averaged rate response, fix $i,z$ and set
+\[
+ T_i(z)=\sum_{a\in A_i(z)}(L^a_{i-1}-1).
+\]
+For $j<i$, its increment is $\mu_j-X_j$, where
+\[
+ b_{ja}=\mathbf1_{\{j\text{ active for }a\}}
+          \frac{L^a_{j-1}}{1-p_j(a)},\quad
+ X_j=\sum_{a\in A_i(z)}b_{ja}\eta_j(a),\quad
+ \mu_j=\mathbb E(X_j\mid\mathcal F_{j-1}).
+\]
+The weight $b_{ja}$ is defined to be zero on every inactive step,
+including steps with $p_j(a)=1$. It is predictable and at most $2B_{\mathrm v}$.
+The last condition in \eqref{eq:inc-geometry} gives
+$0\le X_j\le2B_{\mathrm v}c$.
+
+For each cell and on every path,
+\begin{equation}\label{eq:void-path-budget}
+ \sum_{j<i}b_{ja}p_j(a)\le2B_{\mathrm v}.
+\end{equation}
+Before the first hit the summands telescope the increases of $L^a$.
+At a killing step, adding the hypothetical increase gives endpoint
+$L^a_{j-1}/(1-p_j(a))\le2B_{\mathrm v}$. All later summands vanish;
+freezing adds none. Thus $\sum_{j<i}\mu_j\le2B_{\mathrm v}m_i$ pathwise.
+
+For $0<\theta\le(2B_{\mathrm v}c)^{-1}$, the centered-increment bound
+$e^u\le1+u+u^2$ for $|u|\le1$ implies
+\[
+ \mathbb E(e^{\pm\theta(\mu_j-X_j)}\mid\mathcal F_{j-1})
+ \le \exp(2B_{\mathrm v}c\theta^2\mu_j).
+\]
+Iterate the exponential supermartingale with this predictable
+compensator, and only then use \eqref{eq:void-path-budget}. It follows
+that, conditional on $s$,
+\[
+ \mathbb E e^{\pm\theta T_i(z)}
+ \le e^{4B_{\mathrm v}^2\theta^2cm_i},\qquad \mathbb E T_i(z)=0.
+\]
+Equation~\eqref{counting:entropy-response}, averaged over $s$, gives
+\begin{equation}\label{eq:void-rate-response}
+ \left|\sum_{a,i}\E[(L^a_{i-1}-1)p_i(a)]\right|
+ \le\frac{\overline K}{\theta}+4B_{\mathrm v}^2\theta cI.
+\end{equation}
+Here expanding the actual list gives the rate response on the left;
+the reference term has mean zero.
+For $\overline K>0$ choose
+\[
+ \theta=\frac1{2B_{\mathrm v}(c+\sqrt{cI/\overline K})}.
+\]
+This is admissible on all initial classes and bounds
+\eqref{eq:void-rate-response}, divided by $J$, by
+\begin{equation}\label{eq:void-defect}
+ \Delta_{\mathrm v}:=\frac{2B_{\mathrm v}c\overline K+4B_{\mathrm v}\sqrt{cI\overline K}}J.
+\end{equation}
+If $\overline K=0$, let $\theta\downarrow0$, giving $\Delta_{\mathrm v}=0$.
+Under \eqref{eq:inc-small}, $\Delta_{\mathrm v}=o_{B_{\mathrm v}}(1)$.
+
+Choose the initial class and a uniform cell with their original
+probabilities, then use $Q_a$ conditionally. Call this joint law $Q$
+and the unmodified law $P$. Initial probabilities are preserved by
+$\mathbb E(L_k^a\mid s)=1$. On positive $Q$-mass paths no active
+step hits. Set $\zeta_i^a=-\log(1-p_i(a))$ on active steps and zero
+otherwise, avoiding the logarithm at $p_i(a)=1$. Then
+$\log L_k^a=\sum_i\zeta_i^a$ on these paths, and
+\[
+ D_{\rm KL}(Q\Vert P)
+ =\frac1J\sum_{a,i}\mathbb E[L^a_{i-1}\zeta_i^a].
+\]
+The martingale property makes $L^a_{i-1}$ the density for predictable
+tests before site $i$. On active steps,
+$-\log(1-p_i(a))\le p_i(a)+2p_i(a)^2$; on inactive steps the cost
+is zero. Hence
+\begin{align}
+ D_{\rm KL}(Q\Vert P)
+ &\le\frac1J\sum_{a,i}\mathbb E[L^a_{i-1}p_i(a)]
+           +\frac{4B_{\mathrm v}}JS_2 \notag\\
+ &\le b+\Delta_{\mathrm v}+\frac{4B_{\mathrm v}}JS_2=:\kappa_{\mathrm v}.
+ \label{eq:void-entropy-cost}
+\end{align}
+In the first term the frozen steps were added by nonnegativity.
+
+On positive $Q$-mass paths, $\log L_k^a\ge0$. If freezing occurs
+because $L^a\ge B_{\mathrm v}$, this terminal logarithm is at least $\log B_{\mathrm v}$.
+The $Q$-probability of this type of freeze is therefore at most
+$\kappa_{\mathrm v}/\log B_{\mathrm v}$. The $Q$-probability of freezing because an active
+step would have $p_i(a)>1/2$ is at most
+\[
+ \frac1J\sum_{a,i}\mathbb E\left[
+ L^a_{i-1}\mathbf1_{\{p_i(a)>1/2\}}\right]
+ \le\frac{8B_{\mathrm v}}JS_2,
+\]
+using the current density $L^a_{i-1}$ for the predictable event.
+Without either freeze the cell has no hit. Thus, for $D=\{N_a=0\}$,
+\begin{equation}\label{eq:void-qmass}
+ Q(D)\ge1-\frac{\kappa_{\mathrm v}}{\log B_{\mathrm v}}-\frac{8B_{\mathrm v}}JS_2.
+\end{equation}
+
+For $q=Q(D)$ and $p=P(D)$, binary data processing gives
+\[
+ D_{\rm KL}(Q\Vert P)\ge q\log(1/p)-h(q),
+ \qquad h(q)=-q\log q-(1-q)\log(1-q).
+\]
+Take the array limit with $B_{\mathrm v}$ fixed, and then let $B_{\mathrm v}\to\infty$.
+Equations \eqref{eq:void-entropy-cost}--\eqref{eq:void-qmass} give
+$\limsup\kappa_{\mathrm v}\le\lambda$ and $q\to1$ in this order of limits,
+proving the result.
+\end{proof}
+
+For an explicit finite inequality, let
+$\alpha_{\mathrm v}=1-\kappa_{\mathrm v}/\log B_{\mathrm v}-8B_{\mathrm v}S_2/J$.
+Whenever $\alpha_{\mathrm v}\ge1/2$, the same proof yields
+\[
+ \frac1J\sum_a\mathbb P(N_a=0)
+ \ge\exp\!\left(-\frac{\kappa_{\mathrm v}+h(\alpha_{\mathrm v})}{\alpha_{\mathrm v}}\right).
+\]
+This bounds the finite array, without a rate for its asymptotic hypotheses.
+
+
+\begin{remark}[What the small-atom condition excludes]
+\label{rem:inc-affine}
+Let $q$ tend to infinity through primes, with sites $t\in\mathbb F_q$,
+rows $d\in\mathbb F_q$ and cells $(d,x)$.  Take independent uniform
+$A,B\in\mathbb F_q$, put $X_t=At+B$, and let the target in row $d$
+be $x=X_t-dt$.  Relative to independent uniform site values,
+\[
+ I=J=q^2,\quad c=1,\quad K=(q-2)\log q=o(I),\quad l_a=1.
+\]
+For $d\ne A$ every cell has one hit.  In row $A$ one cell has $q$
+hits and the other cells are empty.  Thus
+$\sum_aN_a(N_a-1)=q(q-1)\le J$, while a uniform cell converges in
+probability to one hit.  After two sites the remaining values are
+determined, and $S_2=2+q(q-2)\sim J$.  This example satisfies the
+entropy, co-degree, reference intensity and upper pair conditions but
+fails the explicit small-atom condition.  It prevents dropping that
+condition from the abstract statement.
+\end{remark}
+
+\begin{remark}[Why a positive proportion of windows is required]
+\label{rem:inc-thin-windows}
+Keep the preceding geometry, but let $(X_t)_{t\in\mathbb F_q}$ be a
+uniform random permutation of $\mathbb F_q$.  Relative to independent
+uniform site values,
+\[
+ K=\log(q^q/q!)\le q=o(J),\qquad S_2=q\sum_{j=1}^q\frac1j=o(J).
+\]
+Each ordered pair of distinct sites hits a common cell in exactly one
+row, so the total ordered-pair count is $q(q-1)\le J$.  Every cell has
+mean one.  Nevertheless, all cells in the row $d=0$ have exactly one
+hit.  This row contains only $q=o(J)$ cells.  The averaged Poisson
+conclusion therefore cannot be strengthened to an arbitrary thin family
+of windows, even when all the stated array hypotheses hold.
+\end{remark}
+
+
+\subsubsection{From dyadic laws to natural frequencies}
+\begin{corollary}[From scale means to natural frequencies]
+\label{cor:inc-logfrequency}
+Let $a(m)$ be bounded and put
+$\mathcal M(u)=u^{-1}\sum_{u<m\le2u}a(m)$.
+If $\mathcal M(u)\to b$ as $u\to\infty$ through all real
+values, then
+\[
+ \frac1X\sum_{m\le X}a(m)\longrightarrow b.
+\]
+The same assertion applies after multiplication by a fixed
+residue-class indicator and its fixed normalization.
+\end{corollary}
+\begin{proof}
+For each fixed positive integer $J$,
+\[
+ \frac1X\sum_{m\le X}a(m)
+ =\sum_{j=1}^J2^{-j}\mathcal M(X/2^j)+R_J(X),
+ \qquad |R_J(X)|\le\|a\|_\infty2^{-J}.
+\]
+The dyadic partition makes this exact. Let $X\to\infty$ at fixed $J$,
+then $J\to\infty$.
+A fixed phase normalization is another bounded sequence;
+its conditional denominator differs from $X/q$ by $O(1)$.
+\end{proof}
+
+
+

@@ -1,0 +1,308 @@
+\subsection{A rate for integer normality}\label{app:normality-rate}
+For the one-value class $\mathcal M_a^*$ the preceding construction gives
+an effective entropy bound at each scale. Balancing the remainder cost
+against the spacing between selected heights gives the exponent below.
+A short-word estimate then controls every longer word by its prefix.
+Throughout this subsection $a$ and the integer $B\ge2$ are multiplicatively
+independent, $g\in\mathcal M_a^*$, and
+$\alpha=\sum_{n\ge1}g(n)B^{-n}$. Write
+\[
+ \lambda=A(Y),\quad \nu=\log\lambda,\quad \ell=\lfloor\lambda^2\rfloor,
+ \qquad \pi_{Y,r}(w)=\P_{m\in P_Y}(\Xi_r(m)=w),
+\]
+and $N_w(N)=\#\{0\le m<N:\Xi_r(m)=w\}$. Put
+\begin{equation}\label{eq:normality-exponent}
+ \delta_F=1-\frac{1+\log\log2}{\log2},\qquad
+ p=\frac{\delta_F}{1+\delta_F},\qquad
+ \gamma=\frac p3=0.02641672\ldots .
+\end{equation}
+
+\begin{theorem}[Rate of normality]\label{thm:rate}
+Let $g\in\mathcal M_a^*$, let the integer $B\ge2$ be multiplicatively
+independent of $a$, and put $\alpha=\sum_{n\ge1}g(n)B^{-n}$.
+There are constants $C,Y_0$, depending on $g,B$, such that for every
+$Y\ge Y_0$,
+\begin{align}
+ \sup_{r\ge1}\max_{0\le w<B^r}|\pi_{Y,r}(w)-B^{-r}|
+ &\le C\nu^{-\gamma}(\log\nu)^{1/3},\label{eq:rate-dyadic}\\
+ \delta_r(Y)&\le C\nu^{-p/2}(\log\nu)^{1/2}
+ \qquad(1\le r\le\ell/2).\label{eq:rate-deficit}
+\end{align}
+For every integer $N\ge Y_0^2$, with $v=\log(A(N)-1)$,
+\begin{equation}\label{eq:rate-initial}
+ \sup_{r\ge1}\max_{0\le w<B^r}
+ \left|\frac{N_w(N)}N-B^{-r}\right|
+ \le C v^{-\gamma}(\log v)^{1/3}+5N^{-1/2}.
+\end{equation}
+The constants and a sufficient lower threshold for $A(Y)$ are
+computable from the local growth data, $a,B$, and the constants in
+\eqref{X:type}. A scale threshold $Y_0$ is effective relative to a
+supplied bound for where $A$ reaches that mass, or to an enumeration
+of the active primes. The same bounds hold for the digits of
+$|\alpha|$.
+\end{theorem}
+
+\begin{corollary}\label{cor:rate-loglog}
+Under the hypotheses of Theorem~\ref{thm:rate}, if $g\in\mathcal M_a$, or if \eqref{class:active-mertens} holds, then
+\[
+ \sup_{r\ge1}\max_{0\le w<B^r}
+ \left|\frac{N_w(N)}N-B^{-r}\right|
+ \ll_{g,B}(\log\log\log N)^{-\gamma}
+              (\log\log\log\log N)^{1/3}.
+\]
+For an effective threshold in the second case, the input must include
+a lower bound for $A(x)$ with specified constants and starting point.
+\end{corollary}
+
+We first make the divisor estimate effective. This argument also avoids
+any dependence on an unspecified constant in Ford's stronger estimate.
+
+\begin{lemma}[An explicit divisor bound]\label{lem:divisor-effective}
+For every real $D\ge3$,
+$\rho_{\rm div}(D)\le10.2(\log D)^{-\delta_F}$.
+\end{lemma}
+
+\begin{proof}
+Put $l=\log D$, $z=1/\log2$, $y=z/2$, and $k=z\log l$.
+Let $\Omega_D(n)=\sum_{p\le D}v_p(n)$ and
+$\Pi(D)=\prod_{p\le D}(1-1/p)^{-1}$.
+For $u=y,z$, the identity $u^{\Omega_D}=1*h_u$, with
+$h_u(p^j)=(u-1)u^{j-1}$ for $p\le D$ and zero otherwise, gives
+\[
+ \lim_{X\to\infty}\frac1X\sum_{n\le X}u^{\Omega_D(n)}
+ =G_u(D):=\prod_{p\le D}\frac{1-1/p}{1-u/p}.
+\]
+Indeed $\sum_n|h_u(n)|/n<\infty$ since $u<2$, so dominated
+convergence applies to the divisor sum. Splitting at $\Omega_D(n)>k$
+and writing $n=dm$ for a divisor $D/2<d\le D$, Rankin's inequality gives
+\begin{equation}\label{eq:divisor-rankin}
+ \rho_{\rm div}(D)\le z^{-k}G_z(D)
+ +y^{-k}G_y(D)\sum_{D/2<d\le D}\frac{y^{\Omega(d)}}d.
+\end{equation}
+
+Here are elementary bounds for the products. The binomial coefficients
+$\binom{2m}{m}$ and $\binom{2m+1}{m}$ give, by induction,
+$\Psi(x)\le x\log4$. Factorial valuations, with $n=\lfloor D\rfloor$,
+then give
+\[
+ \sum_{p\le D}\frac{\log p}{p-1}
+ \le\frac{\log(n!)+\Psi(n)}n+\frac{2\Psi(n)}n
+ \le l+3\log4.
+\]
+Compare the Euler products at $1$ and $1+1/l$, using
+$1-e^{-t}\le t$ and $\zeta(1+1/l)\le1+l$.
+It follows that $\Pi(D)\le e(1+l)\exp(3\log4/l)<3l$ for $l\ge100$.
+Convexity gives $G_y\le\Pi^{y-1}$. Also
+\[
+ G_z\le\Pi^{z-1}\frac{1.77\,2^{1-z}}{2-z},
+\]
+since the logarithm of the correction product over odd primes is at most
+\[
+ \frac{1.45^2}{2(1-1.45/3)}
+ \left(\frac19+\int_1^\infty\frac{dt}{(2t+1)^2}\right)<\log1.77.
+\]
+For $f(n)=y^{\Omega(n)}$, the identity
+$\log n=\sum_{p^j\mid n}\log p$ and $\log t\le t/e$ yield
+\[
+ \sum_{n\le D}f(n)\log D
+ \le(\log4+e^{-1})D\sum_{n\le D}\frac{f(n)}n
+ \le(\log4+e^{-1})D\Pi(D)^y.
+\]
+Since $2y=z$ and $2^k=l$, \eqref{eq:divisor-rankin} is therefore at most
+\[
+ z^{-k}\Pi(D)^{z-1}
+ \left(\frac{1.77\,2^{1-z}}{2-z}+2(\log4+e^{-1})\right).
+\]
+For $l\ge100$ its coefficient of $l^{-\delta_F}$ is less than
+$1.64(1.77\cdot0.74/0.55+3.51)<9.67$.
+For $\log3\le l<100$, use $\rho_{\rm div}(D)\le1$ and
+$l^{\delta_F}\le100^{0.1}<2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+\emph{The entropy budget.}
+Put $b=(1+\delta_F)^{-1}$, so $p=1-b=b\delta_F$, and in the preceding
+one-value construction replace only the two auxiliary choices by
+\[
+ D=\lfloor\exp(\nu^b)\rfloor,\qquad
+ L_0=\lceil K\nu^b\log\nu\rceil,
+ \qquad K\ge\max(1,16\alpha_0/c).
+\]
+Here $\alpha_0=\log_aB$ and $c$ is the lower constant in
+\eqref{X:local}. Keep the other definitions, including $k$, from the
+construction. Then
+\[
+ \mu=\lambda+O(\nu),\quad H_{\rm cell}\asymp e^{\nu/2},\quad
+ \varrho\asymp\nu^{-b},\quad k+L_0\asymp\nu,
+ \quad D=e^{o(\nu)}.
+\]
+All sampling conditions still hold: in particular
+$|\mathcal T|\le\lambda^3$, $L^*\le N^{1/8}$ and $L_0=o(k)$.
+The omitted prime mass is at most
+$4\nu+(1-b)\log\nu+O(1)$, so the variance bound in
+Lemma~\ref{lem:rest} remains valid. Thus a base site fails the membership
+test with probability at most
+\[
+ q_{\rm out}=2/D+(10\nu+C_V)/L_0^2
+ \ll\nu^{1-2b}(\log\nu)^{-2}.
+\]
+In the one-value case the Poisson transposition ratio is still at most
+$e^7$: the extra coordinates of a card are absent. The logarithmic
+loss per selected height is consequently $O(L_0+\log(1/\varrho))$.
+The proof of Lemma~\ref{lem:coverage}, retaining its six losses, gives
+a relative loss bounded by a fixed constant times
+\begin{equation}\label{eq:rate-cover-cost}
+ \frac\mu\ell+\frac{k+L_0}{H_{\rm cell}}
+ +\frac1{\varrho H_{\rm cell}}+q_{\rm out}
+ +e^{-c\varrho L_0/(4\alpha_0)}
+ +q_{\rm out}\varrho(k+L_0).
+\end{equation}
+The first three terms account for end cells, end blocks and the
+small-reserve exceptions. The fourth removes cells with too many
+failed members; the last term counts bottoms emptied by those members.
+These are bounds on the marginal laws of the model and of the
+remainder; no independence between them is used.
+
+For large $\nu$, $\varrho\ge(2\nu^b)^{-1}$, so the exponential in
+\eqref{eq:rate-cover-cost} is at most $\nu^{-2}$.
+The other nongeometric losses have orders
+\[
+ \frac{L_0+\log(1/\varrho)}{k+L_0}\ll\nu^{b-1}\log\nu,
+ \qquad q_{\rm out}\varrho(k+L_0)
+       \ll\nu^{2-3b}(\log\nu)^{-2}.
+\]
+Both $1-2b$ and $2-3b$ are less than $-p$.
+Lemma~\ref{lem:Frest} and Lemma~\ref{lem:divisor-effective} give the
+normalized remainder cost
+\[
+ \frac{\E_sH_{N,s}(W)}{M\ell}
+ \ll\rho_{\rm div}(D)\log\nu+\frac1{\log D}
+ \ll\nu^{-b\delta_F}\log\nu+\nu^{-b}.
+\]
+The model, reconstruction and position costs in the proof of
+Proposition~\ref{prop:frame} are, respectively,
+$4\lambda^{-4}h$, $3/\ell+h/\nu$, and
+$4(L^*+D)h/N+1/\ell$, where $h=\log_2B$.
+Retaining also the one bit in the joint entropy comparison proves
+\begin{equation}\label{eq:rate-budget}
+ \frac1M\sum_{d\in\cD}
+ \left(h-\frac{H_\ell(N/d)}\ell\right)\le E,
+ \qquad \frac2\ell\le E\ll_{g,B}\nu^{-p}\log\nu .
+\end{equation}
+More precisely, let $\varepsilon_g,\varepsilon_c,\varepsilon_W$ be
+the upper bounds for the logarithmic loss, coverage loss and normalized
+remainder entropy, and put $\eta_N=4(L^*+D)/N$. One may take
+$E=h(\varepsilon_g+\varepsilon_c+4\lambda^{-4}+\eta_N)
++\varepsilon_W+h/\nu+5/\ell$.
+Every summand on the left of \eqref{eq:rate-budget} is nonnegative.
+
+\emph{From entropy to words.}
+If $0<\theta\le1/6$ and $Y\ge2/\theta$, the last
+$[D/(1+\theta),D]$ dilations contain more than $\theta M/3$ integers.
+By \eqref{eq:rate-budget}, one has $Y'=N/d\in[Y,(1+\theta)Y]$ and
+$\ell h-H_\ell(Y')\le3\ell E/\theta$.
+The uniform position laws on $P_Y,P_{Y'}$ differ by at most
+$3\theta$ in total variation.
+For $r\le\ell/2$, let $q=\lfloor\ell/r\rfloor$ and let $\bar\pi$
+be the mixture of the $q$ complete consecutive $r$-block laws inside
+$\Xi_\ell(m)$ at scale $Y'$. Charge the remaining $\ell-qr$ letters
+at their exact alphabet entropy. Subadditivity and convexity give
+\begin{equation}\label{eq:rate-block-divergence}
+ qD_2(\bar\pi\Vert U_r)
+ \le\ell h-H_\ell(Y')\le3\ell E/\theta,
+ \qquad \|\bar\pi-\pi_{Y,r}\|_{\rm TV}
+       \le3\theta+2\ell/Y,
+\end{equation}
+where $U_r$ is the uniform law. This also gives
+$\|\pi_{Y,r}-U_r\|_{\rm TV}\le6(rE)^{1/3}+2\ell/Y$
+by Pinsker and $\theta=(rE)^{1/3}$; if $\theta>1/6$ the bound is trivial.
+
+For a bound independent of $r$, put $u=E^{-1/3}\ge6$,
+$\theta=1/u$, and $s=\lceil\log_Bu\rceil\le u$.
+By $E\ge2/\ell$, $s\le\ell/2$.
+For $r\le s$, project the first inequality of
+\eqref{eq:rate-block-divergence} onto a single word $w$. With
+$v_w=\bar\pi(w)$ and $t=B^{-r}$, its binary divergence in nats satisfies
+\[
+ \mathcal K(v_w,t)\le6(\log2)r/u^2,
+ \qquad
+ |v_w-t|\le2\mathcal K(v_w,t)+\sqrt{2t\mathcal K(v_w,t)}.
+\]
+The second inequality follows by integrating the second derivative
+$1/[x(1-x)]\ge1/\max(v_w,t)$ between $t$ and $v_w$.
+Since $r\le u$ and $rB^{-r}\le1/2$, adding the position cost gives
+\[
+ |\pi_{Y,r}(w)-B^{-r}|
+ \le\frac{12\log2+\sqrt{6\log2}+3}{u}+\frac{2\ell}Y.
+\]
+For $r>s$, a word has no larger probability than its prefix of length
+$s$, whose reference mass is at most $1/u$. Hence
+\begin{equation}\label{eq:rate-uniform-words}
+ \sup_{r\ge1}\max_w|\pi_{Y,r}(w)-B^{-r}|
+ \le15E^{1/3}+2\ell/Y.
+\end{equation}
+This proves \eqref{eq:rate-dyadic}.
+For \eqref{eq:rate-deficit}, use $\theta=(E/h)^{1/2}$ in the same
+scale selection, apply (E2) to the long word, and split it into
+$r$-blocks, again charging the exact remainder length. This gives
+\[
+ \delta_r(Y)\le12(E/h)^{1/2}+\frac2{\ell h}
+       +\frac{h_2(2\ell/Y)}{rh}+\frac{2\ell}Y,
+\]
+whose last three terms are absorbed in \eqref{eq:rate-deficit}.
+
+\emph{Initial intervals and effectiveness.}
+Use the disjoint intervals $P_{N/2^{j+1}}$ down to scale $\sqrt N$.
+The omitted start positions and endpoints cost at most $5N^{-1/2}$.
+By \eqref{prime:mertens}, $A(\sqrt N)\ge A(N)-1$ for large $N$.
+The function $v^{-\gamma}(\log v)^{1/3}$ is decreasing when
+$\log v\ge1/(3\gamma)$; choose the mass threshold with one unit
+of reserve. Summing \eqref{eq:rate-dyadic} proves
+\eqref{eq:rate-initial}. Normality already implies irrationality, so
+reflection of a negative $\alpha$ simply complements every finite
+circle word; the asserted digit bound follows.
+
+For completeness, all constants in the entropy budget can be made
+effective. Use \cite[Theorems~6.9, 6.10 and~6.12]{Du10} for the prime
+count, reciprocal sums and products. In particular
+$\lambda\le\log\log Y+3$ and
+$\lambda-5\nu-4\le\mu\le\lambda$ at large scales.
+The proof of Lemma~\ref{lem:active-mean} permits
+\[
+ C_{\rm mean}=C_0^{\eta_0}
+  \exp\left(9+\tfrac12\sum_{p\in S_0}p^{-1}\right)
+\]
+in $\sum_{n\le x}|g(n)|^{\eta_0}\le C_{\rm mean}xe^{A(x)/2}$.
+Counting the first two moments of the omitted primes permits
+$C_V=25$ once the errors
+$N^{2/3}/J_{N,s}+(1+2\sigma)N^{1/3}/J_{N,s}$ are at most one.
+Robbins' bounds permit $c=2\cdot10^{-5}$ in the one-value
+specialization of \eqref{X:local} for $\mu\ge10^4$, including
+the factor $1/2$ for the number of integers in a half-open interval. The mantissa count has an effective threshold by
+\eqref{X:type}; the sieve and geometric tails have explicit errors.
+The tower also requires
+$L'a^{k+1-H_{\rm cell}}\le1$ and
+$(C_T/|C_*|)a^{-2\mu}\le a^{L_0-k}$; both hold effectively.
+Every remaining comparison is between powers and exponentials of
+$\nu$ or $\lambda=e^\nu$, using
+$\log Y\ge e^{\lambda-3}$. They therefore admit a computable common
+lower threshold valid at all later masses: for example,
+$(\log t)^j\le j!\epsilon^{-j}t^\epsilon$ and
+$e^{-ct^a}\le m!c^{-m}t^{-am}$ reduce the required comparisons to
+power bounds valid beyond a computable threshold. Finally, enumerate
+active primes until their reciprocal sum reaches this threshold, or
+use the supplied crossing bound for $A$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rate-loglog}]
+In the full-prime case $A(N)=\log\log N+O(1)$; under
+\eqref{class:active-mertens},
+$A(N)=\kappa_0\log\log N+O(1)$. Substitute in
+\eqref{eq:rate-initial}. The effective version needs the stated
+lower bound to make this substitution quantitative.
+\end{proof}
+
+For an arbitrary active set the rate is in $\log A(Y)$; its mass may
+grow arbitrarily slowly. We claim no such rate for several active
+values or for the binary resonant law. Appendix~\ref{app:pisot-rate}
+gives the counterpart in nonintegral Pisot bases.

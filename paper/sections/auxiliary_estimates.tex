@@ -1,0 +1,767 @@
+\section{Auxiliary estimates}\label{app:imports}
+
+This appendix supplies the counting, entropy and geometric estimates
+used in the proofs. Standard prime estimates, the divisor-interval bound
+and the facts about Pisot expansions are cited in the form needed; the
+relative-error sieve and the entropy passage to the torus are proved here.
+
+
+\subsection*{Proof of Lemma~\ref{lem:tower}}
+\phantomsection\label{app:tower-proof}
+\begin{proof}
+Put $I_i^{(m)}=[a_i-K_m-\tau_m,b_i-K_m]$ and
+$A_m=\{Y_m\in\bigcup_iI_i^{(m)}\}$. By (T1), the desired event is
+contained in every $A_m$. The intervals $I_i^{(m)}$ have length at
+most $\iota+\tau_m$ and mutual distance at least $3\gp/4$; hence
+at most one meets $[y_m^-,y_m^+]$, whose length is at most $\gp/2$.
+The events $E_{m,i}$ of such intersection are measurable in
+$\cG_m$ and pairwise disjoint. Applying (T2) to each interval gives
+\[
+ \P(A_m\mid\cG_m)
+ \le\sum_i\ind_{E_{m,i}}
+       \P(Y_m\in I_i^{(m)}\mid\cG_m)\le\vartheta_m.
+\]
+By (T3), $A_{m'}$ is $\cG_m$-measurable for $m'<m$.
+Thus iterated conditioning gives
+$\P(\bigcap_{i\le m}A_i)\le\vartheta_m
+\P(\bigcap_{i<m}A_i)$ and proves the product bound.
+The sigma-algebras need not be nested.
+\end{proof}
+\subsection{Prime sums}
+
+We use Chebyshev's estimates and Mertens' theorems in the following
+forms; see \cite[Proposition~3.13, (3.17), (3.25), and
+Theorems~3.14--3.15, pp.~94--97]{Pollack}:
+\begin{gather*}
+ \Psi(x):=\sum_{p^a\le x}\log p<3x\quad(x\text{ sufficiently large}),
+ \\[2pt]
+ \pi(x)\ll\frac{x}{\log x},\qquad
+ \sum_{p\le x}\frac{\log p}{p}=\log x+O(1),
+\end{gather*}
+\begin{equation}\label{prime:mertens}
+ \sum_{p\le x}\frac1p
+   =\log\log x+C_{\rm M}+O(1/\log x),\qquad
+ \prod_{p\le x}(1-1/p)\asymp\frac1{\log x}
+ \quad(x\ge2).
+\end{equation}
+In particular, the modulus in Appendix~\ref{app:normality-frame} satisfies
+$\log L^*=\Psi(D)+\sum_{p\le D}\log p<6D$ for all sufficiently large $D$.
+For the reciprocal quadratic sums of Section~\ref{ssec:quadratic-proof}
+we also need
+\begin{equation}\label{prime:modfour}
+ \sum_{\substack{p\le x\\p\equiv1\ (4)}}\frac1p
+ =\frac12\log\log x+O(1),\qquad
+ \sum_{\substack{p\le x\\p\equiv3\ (4)}}\frac1p
+ =\frac12\log\log x+O(1).
+\end{equation}
+For completeness, the short argument passing from an Euler product to
+these sums is included in the proof of Corollary~\ref{cor:galois}:
+apply \eqref{galois:mertens} to $K=\mathbb Q(i)$, whose odd completely
+split primes are those congruent to $1$ modulo $4$
+\cite[Chapter~I, Corollary~10.4, p.~63]{Neuk}; subtracting from
+\eqref{prime:mertens} gives the other residue class.
+
+\subsection{Entropy and normality}
+
+For a discrete law $p$ put $H(p)=\sum_i-p_i\log_2p_i$, with
+$0\log_20=0$. We use the entropy chain rule, Gibbs' inequality,
+conditioning, subadditivity and concavity in their usual finite-alphabet
+forms \cite[Theorems~2.5.1, 2.6.3--2.6.6 and~2.7.3, pp.~22, 28--32]{CT06}.
+The cross-entropy inequality also holds for countable alphabets:
+merge all but the first $K$ atoms. The resulting entropies increase to
+$H(p)$, while the merged cross-entropy is at most
+$\sum_i-p_i\log_2q_i$. This proves the inequality without assuming
+$H(p)<\infty$ in advance. The chain rule follows by summing
+nonnegative terms; all later entropy subtractions are finite.
+Entropy is continuous on each fixed finite alphabet.
+Two discrete laws admit a coupling with disagreement probability
+$\|p-q\|_{\rm TV}$: first match the mass $\min(p_i,q_i)$ at each atom,
+then couple the disjoint remainders.
+
+\begin{lemma}\label{lem:entropytools}
+\textup{(E1)} If $V$ is an integer variable, $c\in\Z$ and
+$\E|V-c|\le m$, then $H(V)\le\log_2(1+m)+3$. \textup{(E2)} Two laws at total
+variation distance at most $\epsilon\le1/2$ on an alphabet of size $A$ have
+entropies differing by at most $h_2(\epsilon)+\epsilon\log_2A$.
+\end{lemma}
+
+\begin{proof}
+(E1) If $m=0$, then $V=c$ almost surely. Otherwise compare the law
+of $X=|V-c|$ to the geometric law
+$q_j=(1+m)^{-1}(m/(1+m))^j$, $j\ge0$. The preceding countable
+Gibbs inequality gives
+\[
+ H(X)\le\log_2(1+m)+\E X\log_2(1+1/m)
+ \le\log_2(1+m)+\log_2 e.
+\]
+One more bit specifies the sign of $V-c$, proving (E1).
+(E2) Couple $X\sim\nu$ and $X'\sim\nu'$ with $\P(X\ne X')\le\epsilon$. Then
+$X$ is a function of $X'$, the indicator of $\{X\ne X'\}$ and, on this
+event, the value of $X$; so
+$H(X)\le H(X')+h_2(\epsilon)+\epsilon\log_2A$, and symmetrically.
+\end{proof}
+
+\begin{lemma}[Normality and deficits]\label{lem:deficit}
+In the notation of \S\ref{sec:frame}, $\alpha$ is normal in base $B$ if and
+only if $\delta_r(Y)\to0$ as $Y\to\infty$ for every fixed $r\ge1$.
+\end{lemma}
+
+\begin{proof}
+Fix $r$ and let $\nu_Y$ be the law of $\Xi_r(m)$ for $m$ uniform on
+$P_Y$. On the finite probability simplex the entropy is continuous and,
+by Gibbs' inequality, has its unique maximum $r\log_2B$ at the uniform
+law. Compactness therefore shows that $H_r(Y)\to r\log_2B$ if and only
+if $\nu_Y$ converges to that law: otherwise a subsequence bounded away
+from it would have a different entropy-maximizing limit.
+Thus $\delta_r(Y)\to0$ if and only if every word of length $r$ has
+frequency $B^{-r}+o(1)$ among the positions in $(Y,2Y]$.
+This is equivalent to the same statement for positions in $(0,X]$:
+in one direction split $(0,X]$ into the blocks
+$(X2^{-k-1},X2^{-k}]$, $k<K$, and a rest of proportion $2^{-K}$,
+let $X\to\infty$ and then $K\to\infty$; in the other direction subtract
+the counts for $(0,2Y]$ and $(0,Y]$.
+\end{proof}
+
+\begin{lemma}[Elementary normality transfers]\label{lem:normal-transfers}
+Let $B\ge2$ be an integer and $x\in\mathbb R$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For $r\in\mathbb Q\setminus\{0\}$ and $s\in\mathbb Q$,
+$x$ is normal in base $B$ if and only if $rx+s$ is normal in base $B$.
+\item For every integer $h\ge1$, $x$ is normal in base $B$ if and only if
+it is normal in base $B^h$.
+\end{enumerate}
+
+Moreover, for $\Phi$ as in Section~\ref{sec:pisot} and $z\in\mathbb T^q$,
+if $(T_\Phi^nz)_{n\ge0}$ is Haar-generic, then so is
+$(T_\Phi^{hn+r}z)_{n\ge0}$ for all integers $h\ge1$ and $0\le r<h$.
+\end{lemma}
+
+\begin{proof}
+For (a), Maxfield's theorem \cite[Theorem~6, pp.~194--195]{Max53}
+with $k=1$, applied to a rational scalar and its reciprocal, preserves
+normality under nonzero rational multiplication. Choose integers
+$D\ge1$, $A\ne0$, $C$ with $D(rx+s)=Ax+C$ and use integer translation.
+
+For the progression assertion, write $T=T_\Phi$ and
+$\chi_j(t)=e^{2\pi i j\cdot t}$, $j\in\Z^q\setminus\{0\}$.
+By Weyl's criterion \cite[Satz~3, p.~319]{Weyl16} it suffices to show
+that every such character has vanishing average on each time class.
+Fix $h,r$ and put $A_M=M^{-1}\sum_{0\le i<M}\chi_j\circ T^{hi}$.
+Its frequencies $(\Phi^T)^{hi}j$ are distinct, since $\Phi$ is
+nonsingular and has no root-of-unity eigenvalue. Thus
+$\int|A_M|^2\,d\mathfrak m=1/M$.
+For $N_r=\#\{0\le n<N:n\equiv r\pmod h\}$, the class averages of
+$\chi_j$ and $A_M$ differ by at most $(M-1)/N_r$, by comparing
+the endpoints of each shifted sum. Cauchy--Schwarz, nonnegativity,
+$N/N_r\to h$ and full Haar genericity imply
+\[
+ \limsup_{N\to\infty}\left|
+ \frac1{N_r}\sum_{\substack{0\le n<N\\n\equiv r\pmod h}}
+ \chi_j(T^nz)\right|^2
+ \le h\int|A_M|^2\,d\mathfrak m=\frac hM.
+\]
+Let $M\to\infty$. For $\Phi=(B)$, the usual power-orbit criterion
+for base-$B$ normality now gives the forward direction of (b).
+Conversely, Haar genericity of $B^{hn}x$ implies that of
+$B^{hn+r}x$ for every $r<h$, since integer multiplication sends
+nonzero characters to nonzero characters. Combining the classes
+proves (b).
+\end{proof}
+
+
+\begin{lemma}[The law of the positions]\label{lem:positions}
+For the law $\mu_N$ of \S\ref{app:normality-frame} and $d\in\cD$, the law of
+$m_d=\lceil n/d\rceil$ under $\mu_N$ is within total variation
+$4(L^*+D)/N$ of the uniform law on $P_{N/d}$.
+\end{lemma}
+
+\begin{proof}
+Let $N'$ be the number of integers in $(N,2N]$. As
+$|I_{N,s}|=N'/L^*+\vartheta$ with $|\vartheta|\le1$, the law $\mu_N$ gives
+every $n\in I_{N,s}$ the mass $1/(L^*|I_{N,s}|)$, and its distance from the
+uniform law on $\Z\cap(N,2N]$ is
+$\frac12\sum_s\bigl|\frac1{L^*}-\frac{|I_{N,s}|}{N'}\bigr|\le L^*/N'$. For
+$n$ uniform on $\Z\cap(N,2N]$ every value of $\lceil n/d\rceil$ has exactly
+$d$ preimages, except at most two values at the ends, and
+$|P_{N/d}|=N/d+\vartheta$; a direct count bounds the distance of the law of
+$\lceil n/d\rceil$ from the uniform law on $P_{N/d}$ by $4d/N$.
+\end{proof}
+
+\subsection{Integers with a divisor in a dyadic interval}
+
+Let $\rho_{\rm div}(D)$ be the natural density of the positive integers
+divisible by an integer in $(D/2,D]$; this density exists by periodicity.
+The decay of this density goes back to Erd\H{o}s \cite{E35}.
+We use the following weak consequence of Ford's estimate.
+
+\begin{lemma}\label{lem:erdos}
+There is an absolute constant $C_E$ such that
+$\rho_{\rm div}(D)\le C_E(\log D)^{-1/16}$ for $D\ge3$.
+\end{lemma}
+
+Indeed, \cite[Corollary~2, p.~372]{F08}, with interval ratio $2$, gives
+\[
+ \rho_{\rm div}(D)\ll
+ \frac{1}{(\log D)^{\delta_F}(\log\log D)^{3/2}},
+ \qquad
+ \delta_F=1-\frac{1+\log\log2}{\log2}>\frac1{16}
+\]
+for large $D$. Enlarging the constant covers the remaining values.
+
+\subsection{One sieve lemma}\label{ssec:sieve}
+The frame needs the joint law of the numbers of prime factors at many
+offsets up to a small error in total variation
+(Lemma~\ref{lem:model}); Section~\ref{sec:resonance} needs the
+probabilities of rare events at a few offsets up to a small \emph{relative}
+error. Both follow from the next lemma. It is a Brun--Hooley form of the fundamental lemma of sieve theory
+\cite{Ho94,FH00}: truncate in bands of primes, then combine the
+upper bounds by a product inequality. We prove the precise form below
+because both the relative error and its dependence on the number of
+offsets are used later. The product inequality itself is the standard
+one of \cite[Lemma~1]{FH00}.
+
+\begin{lemma}[A sieve with relative error]\label{lem:sieve}
+There is an absolute constant $w_1$ with the following property. Let
+$m\ge1$ and $k_0\ge2m$ be integers, $k_0$ even, such that
+$\varepsilon_{m,k_0}:=4e^{2m}(em/k_0)^{k_0}\le1$. Let $N\ge w_1$,
+$2\le z\le N^{1/(8k_0+16)}$, let $\mathcal Q$ be a set of primes in
+$(\max(2m,w_1),z]$, $Q\ge1$ an integer coprime to all $p\in\mathcal Q$,
+$I$ a set of $X\ge1$ consecutive terms of an arithmetic progression with
+difference $Q$, and $h_1,\dots,h_m$ integers that are pairwise incongruent
+modulo every $p\in\mathcal Q$. Then, with
+$V=\prod_{p\in\mathcal Q}(1-m/p)$,
+\[
+ \Bigl|\#\bigl\{n\in I:\ p\nmid\textstyle\prod_{i}(n+h_i)\
+ \forall p\in\mathcal Q\bigr\}-XV\Bigr|\le
+ \tfrac12\varepsilon_{m,k_0}XV+N^{1/4}(\log N)^{m+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+We compare a bandwise Bonferroni truncation with independent residue
+classes. The truncation level increases towards smaller primes, keeping
+every modulus below $N^{1/4}$.
+
+Let $z_i=z^{2^{-i}}$ and $\mathcal Q_i=\mathcal Q\cap(z_{i+1},z_i]$,
+$i\ge0$; at most $\log N$ of these bands are nonempty. By Mertens' theorem
+there is $w_1$ such that $\sum_{x<p\le x^2}1/p\le1$ whenever $x^2>w_1$, so
+$\sigma_i:=\sum_{p\in\mathcal Q_i}m/p\le m$ for every band. Put
+$k_i=k_0+2i$, and for $n\in I$ let $A_i(n)$ be the number of
+$p\in\mathcal Q_i$ dividing $\prod_l(n+h_l)$. For an even number $k$ and an
+integer $A\ge0$,
+\[
+ U_k(A):=\sum_{h=0}^{k}(-1)^h\binom Ah=\ind_{A=0}+\binom{A-1}{k}\ind_{A\ge1},
+ \qquad 0\le U_k(A)-\ind_{A=0}\le\binom Ak .
+\]
+The set to be counted is $\{n:A_i(n)=0\ \forall i\}$. With $U_i=U_{k_i}(A_i)$,
+and since $0\le x_i\le y_i$ implies
+$0\le\prod y_i-\prod x_i\le\sum_i(y_i-x_i)\prod_{i'\ne i}y_{i'}$,
+\begin{equation}\label{sieve:hooley}
+ \prod_iU_i-\sum_i\binom{A_i}{k_i}\prod_{i'\ne i}U_{i'}\ \le\
+ \prod_i\ind_{A_i=0}\ \le\ \prod_iU_i .
+\end{equation}
+Each of the functions $F=\prod_iU_i$ and
+$F_i=\binom{A_i}{k_i}\prod_{i'\ne i}U_{i'}$ is a sum
+$\sum_e\pm\ind\{e\mid\prod_l(n+h_l)\}$ over distinct squarefree numbers
+$e=\prod_ie_i$, where $e_i$ is a product of at most $k_i$ primes of
+$\mathcal Q_i$; hence
+$e\le z^{\sum_i(k_0+2i)2^{-i}}\le z^{2k_0+4}\le N^{1/4}$. The numbers
+$n$ with $e\mid\prod_l(n+h_l)$ fill $m^{\omega(e)}$ residue classes modulo
+$e$, and $I$ meets each class in $X/e+\vartheta$ points, $|\vartheta|\le1$,
+because $(e,Q)=1$. Let $\E_\circ$ refer to independent uniform residues
+$V_p$ modulo $p$ in place of $n$, so that
+$\E_\circ\ind\{e\mid\prod_l(V+h_l)\}=m^{\omega(e)}/e$.
+Assigning each complete prime-power factor of $n$ to one of $m$ positions
+gives $m^{\omega(n)}\le d_m(n)$, where $d_m(n)$ counts ordered
+factorizations into $m$ positive integers. Counting the last factor gives
+\begin{equation}\label{sieve:divisorcount}
+ \sum_{n\le x}m^{\omega(n)}\le\sum_{n\le x}d_m(n)
+ \le x\Bigl(\sum_{a\le x}\frac1a\Bigr)^{m-1}
+ \le x(1+\log x)^{m-1}\qquad(x\ge1).
+\end{equation}
+Thus for each of these functions
+\[
+ \Bigl|\sum_{n\in I}F(n)-X\,\E_\circ F\Bigr|\le
+ \sum_{e\le N^{1/4}}m^{\omega(e)}
+ \le N^{1/4}(1+\tfrac14\log N)^{m-1}.
+\]
+Under $\E_\circ$ the bands are independent, $A_i$ is a sum of independent
+indicators of probabilities $m/p\le1/2$, and therefore
+\begin{gather*}
+ \E_\circ\binom{A_i}{k_i}\le\frac{\sigma_i^{k_i}}{k_i!},\qquad
+ V_i:=\P_\circ(A_i=0)=\prod_{p\in\mathcal Q_i}\Bigl(1-\frac mp\Bigr)
+ \ge e^{-2\sigma_i}\ge e^{-2m},\\
+ V_i\le\E_\circ U_i\le V_i(1+\varepsilon_i),\qquad
+ \varepsilon_i=e^{2m}m^{k_i}/k_i! .
+\end{gather*} As
+$k_i!\ge k_0!\,k_0^{2i}$, $m\le k_0/2$ and $k_0!\ge(k_0/e)^{k_0}$,
+$\sum_i\varepsilon_i\le\frac43e^{2m}(em/k_0)^{k_0}
+=\frac13\varepsilon_{m,k_0}\le\frac13$. Taking $\E_\circ$ in
+\eqref{sieve:hooley}, with $V=\prod_iV_i$,
+\begin{gather*}
+ \E_\circ F\le Ve^{\varepsilon_{m,k_0}/3}\le V(1+\tfrac12\varepsilon_{m,k_0}),
+ \\
+ \sum_i\E_\circ F_i\le\sum_iV_i\varepsilon_i\prod_{i'\ne i}V_{i'}(1+\varepsilon_{i'})
+ \le\tfrac13\varepsilon_{m,k_0}e^{1/3}V\le\tfrac12\varepsilon_{m,k_0}V,
+\end{gather*}
+and $\E_\circ F\ge\P_\circ(A_i=0\ \forall i)=V$. Summing \eqref{sieve:hooley}
+over $n\in I$ and comparing each of the at most $1+\log N$ functions with
+its mean under $\E_\circ$ gives the claim. For the additive term,
+$(1+\log N)(1+\tfrac14\log N)^{m-1}\le(\log N)^{m+1}$ when
+$\log N\ge2$, as we may assume by enlarging $w_1$.
+\end{proof}
+
+\subsection*{The fixed independent model}
+
+\begin{proof}[Proof of Lemma~\ref{lem:model}]
+We first compare the arithmetic law with independent residue classes,
+separating small and large core products. We then replace the residue
+indicators by independent coloured Poisson counts.
+The empty offset set is immediate. Put $R=|\mathcal T|\ge1$ and
+$k_0=8\lceil\xi^3\rceil$. For large $\xi$,
+$8k_0+16\le\xi^4$ and $k_0\ge8R$. All primes in $\mathcal P'$ exceed
+$2R$, the offset diameter and the fixed threshold of
+Lemma~\ref{lem:sieve}. Also $\xi^{12}<N^{1/\xi^4}$ for large $N$, since
+$\xi\le2\log\log N$.
+
+Write $\P$ for the law of $n$ and $\P_\circ$ for independent uniform
+residues $V_p$ modulo the primes in $\mathcal P'$. Define
+$d_t=\prod_{p\in\mathcal P',\,p\mid n+t}p$ and $d_t^\circ$ using $V_p$
+in place of $n$. Each prime can occur at only one offset. Thus every
+value of either family is an atom $\mathbf d=(d_t)_t$ of pairwise
+coprime squarefree numbers with prime factors in $\mathcal P'$.
+Put $D_c=\prod_td_t$.
+
+\emph{Small atoms.} If $D_c\le N^{1/2}$, the congruences
+$n\equiv s\pmod Q$, $n\equiv-t\pmod{d_t}$ form one progression of
+difference $QD_c\le N^{5/8}$. It has
+$X=N/(QD_c)+O(1)\ge1$ terms in $(N,2N]$.
+The atom additionally requires every prime of
+$\mathcal Q=\{p\in\mathcal P':p\nmid D_c\}$ to avoid all offsets.
+Apply Lemma~\ref{lem:sieve} with $m=R$, $z=N^{1/\xi^4}$
+and modulus $QD_c$.
+As $e^2<8$,
+\[
+ \varepsilon_{R,k_0}
+ =4e^{2R}(eR/k_0)^{k_0}
+ \le4e^{2\xi^3-k_0}\le e^{-\xi^3}.
+\]
+With $V=\prod_{p\in\mathcal Q}(1-R/p)$, the atom has reference mass
+$\P_\circ(\mathbf d)=V/D_c$. Let $J_{\mathrm{prog}}=N/Q+O(1)$ be the number of
+points in the original progression $n\equiv s\pmod Q$ in $(N,2N]$.
+The counting errors have absolute value at most $1$, so
+$|X/J_{\mathrm{prog}}-1/D_c|\le4Q/N$. Dividing the sieve estimate by $J_{\mathrm{prog}}$ gives
+\[
+ |\P(\mathbf d)-\P_\circ(\mathbf d)|
+ \le\tfrac12e^{-\xi^3}\P_\circ(\mathbf d)
+       +3QN^{-3/4}(\log N)^{R+1}.
+\]
+Here the additive term absorbs $6Q/N$, since
+$N^{1/4}(\log N)^{R+1}\ge6$ for large $N$.
+By \eqref{sieve:divisorcount} the number of small atoms is at most
+$\sum_{D_c\le N^{1/2}}R^{\omega(D_c)}
+ \le N^{1/2}(2\log N)^R$. Hence
+\begin{equation}\label{wcrt:small}
+ \sum_{\mathbf d:\,D_c\le N^{1/2}}
+ |\P(\mathbf d)-\P_\circ(\mathbf d)|
+ \le\tfrac12e^{-\xi^3}+3QN^{-1/4}(2\log N)^{2R+1}.
+\end{equation}
+
+\emph{Large atoms.} Under $\P_\circ$, the product $D_c^\circ$ has each
+prime present independently with probability $R/p$. Set
+$\eta=2\xi^4/\log N$. Convexity gives
+$p^\eta-1\le(e^2-1)\xi^4\log p/\log N$ for $p\le N^{1/\xi^4}$.
+The prime-sum calculation at the start of this appendix gives
+$\sum_{p\le x}(\log p)/p\le2\log x$ for large $x$. Therefore
+\[
+ \E_\circ(D_c^\circ)^\eta
+ \le\exp\left(R\sum_{p\in\mathcal P'}\frac{p^\eta-1}{p}\right)
+ \le e^{14R},\qquad
+ \P_\circ(D_c^\circ>N^{1/2})
+ \le e^{-\xi^4+14R}\le e^{-\xi^3}
+\]
+for large $\xi$. No arithmetic large-atom moment is needed: since both
+laws have total mass $1$, their total variation distance is at most
+the sum in \eqref{wcrt:small} plus the reference mass of large atoms.
+Using $Q\le N^{1/8}$ and $R\le\xi^3$, this is at most
+\begin{equation}\label{poly:countTV}
+ 2e^{-\xi^3}+3N^{-1/8}(2\log N)^{2\xi^3+1}.
+\end{equation}
+
+\emph{Coloured Poisson counts.} For a prime $p$, the residue indicator
+vector has mass $1-R/p$ at zero and $1/p$ at each unit vector.
+Comparing these masses with $R$ independent Poisson variables of mean
+$1/p$ gives total variation
+$(R/p)(1-e^{-R/p})\le R^2/p^2$. Embed this vector in the coordinates
+of the single class containing $p$, couple independently over the
+primes, and add. Distinct pairs $(t,b)$ sum disjoint Poisson variables,
+so the resulting sums are independent with means $\mu_b$. The extra error is
+at most $2\xi^6/(\xi^{12}-1)$; no factor for the number of colours occurs.
+The atoms determine all coloured counts. Their total error is thus
+\[
+ 2e^{-\xi^3}+3N^{-1/8}(2\log N)^{2\xi^3+1}
+       +\frac{2\xi^6}{\xi^{12}-1}\le4\xi^{-4}.
+\]
+The middle term has logarithm
+$-\tfrac18\log N+O((\log\log N)^4)$ and is
+$o((\log\log N)^{-4})$, uniformly for $\xi\le2\log\log N$.
+The other terms are $o(\xi^{-4})$. Empty prime classes give constant
+zero coordinates. A maximal coupling of the count vectors extends to
+$n$ by choosing uniformly in the corresponding finite count fibre.
+\end{proof}
+
+\subsection{Poisson estimates}
+
+\begin{lemma}[Poisson estimates]\label{lem:poissonmass}
+Let $Z\sim\mathrm{Pois}(\mu)$, $\mu\ge1$. Then
+$\sup_z\P(Z=z)\le3/\sqrt\mu$. There is $c>0$
+such that, for large $\mu$ and all integers $|z-\mu|\le4\sqrt\mu$,
+\[
+ c/\sqrt\mu\le\P(Z=z)\le3/\sqrt\mu.
+\]
+Moreover $(Z-\mu)/\sqrt\mu$ converges in law to the standard normal
+law as $\mu\to\infty$, jointly for every fixed number of independent
+copies. For $0<a\le\mu$,
+\[
+ \P(|Z-\mu|\ge a)\le2\exp(-a^2/(4\mu)).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $p_\mu(z)=e^{-\mu}\mu^z/z!$ and $m=\lfloor\mu\rfloor$.
+The ratio $p_\mu(z+1)/p_\mu(z)=\mu/(z+1)$ is decreasing, so the
+maximum is at $m$. Robbins' Stirling bounds
+\cite[p.~26, (1)--(2)]{Rob55} and $\log x\le x-1$ give
+\[
+ p_\mu(m)\le
+ \frac{\exp(-\mu+m+m\log(\mu/m))}{\sqrt{2\pi m}}
+ \le\frac1{\sqrt{\pi\mu}}<\frac3{\sqrt\mu},
+\]
+and, uniformly for $|z-\mu|\le T\sqrt\mu$ with fixed $T$,
+\[
+ p_\mu(z)=\frac1{\sqrt{2\pi\mu}}
+ \exp\left(-\frac{(z-\mu)^2}{2\mu}+O_T(\mu^{-1/2})\right).
+\]
+The latter gives the local lower bound. Also
+$\E e^{t(Z-\mu)}=\exp(\mu(e^t-1-t))\le e^{\mu t^2}$ for
+$|t|\le1/2$; Markov at $t=\pm a/(2\mu)$ proves the stated tails.
+Riemann sums in the local formula, followed by $T\to\infty$ using
+these tails, give the normal limit. Independence gives the fixed
+finite-dimensional limit.
+\end{proof}
+
+\subsection{Geometric tails and periodic approximation}
+
+\begin{lemma}[Geometric tails]\label{transfer:geometric-tails}
+Let $u:\mathbb N\to\mathbb R$ have polynomial growth, extend it by zero
+at nonpositive integers, and fix $0<\eta\le1$, $b>1$ and $0<\rho<1$.
+Let $m=m_N$ be a random integer with $1\le m\le C_0N$ and
+$\E|u(m+j)|^\eta\le A_N$ for every $|j|\le N$.
+If $r,H\ge0$, $r=o(N)$ and $r+H\le N$, then
+\begin{align*}
+ \E\left(\sum_{j>r+H}|u(m+j)|b^{r-j}\right)^\eta
+   &\ll A_Nb^{-\eta H}+o(1),\\
+ \E\left(\sum_{j>H}|u(m-j)|\rho^j\right)^\eta
+   &\ll A_N\rho^{\eta H}+o(1).
+\end{align*}
+The constants and errors are uniform in the law of $m$ under these
+hypotheses; they may depend on the displayed fixed data and on $u$.
+\end{lemma}
+
+\begin{proof}
+Apply $(\sum x_j)^\eta\le\sum x_j^\eta$ and sum the geometric weights
+for $j\le N$. If $|u(n)|\le C(1+n)^C$, the remaining forward terms are
+bounded by $C'b^{\eta r}\sum_{j>N}(1+j)^{C\eta}b^{-\eta j}=o(1)$.
+The backward terms with $j>N$ vanish for $j\ge m$ and are bounded by
+$C'N^{C\eta}\sum_{j>N}\rho^{\eta j}=o(1)$. These bounds prove both
+assertions without independence assumptions.
+\end{proof}
+
+\subsection{Torus orbits with one expanding eigenvalue}
+Use the notation of \S\ref{app:pisot-verification}.
+
+\begin{lemma}[Bilateral identity]\label{lem:bilateral}
+For every integer sequence $u$ of polynomial growth and every $m\ge0$,
+\[
+ \Phi^mx_u\equiv\sum_{j\ge1}u(m+j)\beta^{-j}e_u
+ -\sum_{j=0}^{m-1}u(m-j)\Phi^jP_sv\pmod{\Z^q}.
+\]
+\end{lemma}
+
+\begin{proof}
+Split the defining series at $n=m$. For $n\le m$ use
+$\Phi^{m-n}e_u=\Phi^{m-n}v-\Phi^{m-n}P_sv$ and discard the integer vector
+$u(n)\Phi^{m-n}v$.
+\end{proof}
+
+\begin{lemma}[Periodic approximation]\label{transfer:periodic-approximation}
+Use the torus setting of Section~\ref{sec:pisot}. Let $u$ be an integer
+sequence of polynomial growth. Suppose that integer-valued periodic
+sequences $u_R$ satisfy, for a fixed $0<\eta\le1$,
+\[
+ \frac1X\sum_{n\le X}|u(n)-u_R(n)|^\eta\le t_R
+ \quad(X\ge1),\qquad t_R\longrightarrow0.
+\]
+Then the orbit of $x_u$ is approximable in Ces\`aro mean torus distance
+by periodic sequences. It is not Haar-generic, and adding $x_u$ to
+any torus point preserves Haar genericity of its orbit in both directions.
+\end{lemma}
+
+\begin{proof}
+Extend $u-u_R$ by zero to nonpositive integers. Its mean $\eta$-moment
+after a shift by $j$ is at most $(1+|j|/X)t_R$. The metric
+$d(z,0)=\sum_i\|z_i\|_{\mathbb R/\mathbb Z}$ is bounded by
+$C_{q,\eta}\|z\|_1^\eta$. Subadditivity and the two exponential kernels
+in Lemma~\ref{lem:bilateral} therefore bound the mean distance between
+the orbits of $x_u$ and $x_{u_R}$ by $C_{\Phi,v,\eta}t_R$.
+Extend $u_R$ periodically to all integers in the bilateral formula.
+Completing the backward sum gives a periodic sequence $z_R(m)$, and
+the added tail is $O_R(\rho_\Phi^m)$. Thus
+\[
+ \limsup_{X\to\infty}\frac1X\sum_{m\le X}
+ d(T_\Phi^mx_u,z_R(m))\ll_{\Phi,v,\eta}t_R.
+\]
+Every Haar-generic orbit is Haar-generic on each time residue class
+by Lemma~\ref{lem:normal-transfers}. Adding a fixed periodic sequence
+therefore preserves its continuous averages; approximation and
+Lipschitz test functions prove the same for addition of $x_u$.
+Subtract the same approximants for the converse. Finally, a Haar-generic
+orbit has mean distance $q/4$ from every fixed periodic sequence,
+since $\int d(z,z_0)\,dz=q/4$ on each time residue class.
+This contradicts the preceding bound as $R\to\infty$.
+\end{proof}
+
+\begin{lemma}[Shifted cubes]\label{lem:cubes}
+In dimension $q$, the itinerary partition satisfies the cardinality
+bound \textup{(M2)} and the integrated perturbation bound \textup{(M3)}
+of \S\ref{app:pisot-verification}.
+\end{lemma}
+
+\begin{proof}
+In fixed real coordinates adapted to the contracting and expanding
+subspaces, cover a fundamental domain by $O_\varepsilon(\beta^r)$ boxes
+of width $\varepsilon$ in each contracting direction and
+$\varepsilon\beta^{1-r}$ in the expanding direction. Choose $\varepsilon$
+small enough that every image of a box at times $0\le k<r$ has coordinate
+diameters $<1/(4J)$, using $\sup_k\|\Phi^kP_s\|<\infty$. Each image meets
+at most one grid hyperplane per coordinate. Thus on each box the itinerary
+is constant on every relatively open face of an arrangement of at most
+$qr$ hyperplanes. An arrangement of $n$ hyperplanes in fixed dimension
+$q$ has $O_q((1+n)^q)$ faces of all dimensions: inserting one hyperplane
+adds at most twice the number of faces of the induced arrangement on it,
+which gives the bound by induction. This also counts the boundary words
+for half-open cubes and proves \textup{(M2)}.
+
+For points $x,x+\delta$ the proportion of translations putting them in
+different cubes is at most $\sum_{i=1}^q\min(1,J|\delta_i|)\le J\|\delta\|_1$.
+Thus the mismatch probability $p_{d,k}(\theta)$ at each letter has
+$\int_\Theta p_{d,k}\,d\theta\le Je$. Given one itinerary array, the
+mismatch indicators and the new letters determine the other. Its
+conditional entropy in either direction is at most
+$\sum_{d,k}[h_2(p_{d,k})+p_{d,k}\log_2(J^q)]$. Integrate and use concavity
+of $h_2$ and its monotonicity up to $Je\le1/2$ to obtain \textup{(M3)}.
+\end{proof}
+
+\subsection{Truncation and the itinerary frame}
+
+\begin{lemma}[A common truncation]\label{lem:truncation}
+Fix $0<\eta_0\le1$. Let $u$ be an integer sequence of polynomial growth,
+extended by zero at nonpositive arguments. Use the sample of
+Appendix~\ref{app:normality-frame}, with $D\to\infty$, $\ell=o(Y)$, and a
+nonnegative integer $H=o(\ell)$. Suppose that
+\[
+ \mathbb E_{\mu_N}|u(m_d+j)|^{\eta_0}\le A_Y
+ \qquad(d\in\mathcal D,\ |j|\le N).
+\]
+In the bilateral identity keep only $-H\le j\le\ell+H$, and put
+\[
+ \widetilde X_d=
+ \Bigl(\sum_{j=1}^{\ell+H}u(m_d+j)\beta^{-j}\Bigr)e_u
+ -\sum_{j=0}^{H}u(m_d-j)\Phi^jP_sv,
+ \qquad
+ \Phi^{m_d}x_u\equiv\widetilde X_d+\Delta_d\pmod{\mathbb Z^q}.
+\]
+Then
+\begin{equation}\label{X:trunc}
+ \max_{d,\,0\le k<\ell}
+ \mathbb E_{\mu_N}\|\Phi^k\Delta_d\|_1^{\eta_0}
+ \ll_{\Phi,v,\eta_0}
+ A_Y\bigl(\beta^{-\eta_0 H}+\rho_\Phi^{\eta_0 H}\bigr)+o(1).
+\end{equation}
+If the right side tends to zero, the itinerary maps of the truncated
+points satisfy the recovery hypothesis \eqref{frame:recovery}.
+Consequently, the remaining hypotheses of Proposition~\ref{prop:frame}
+on all large scales imply uniform distribution of the orbit of $x_u$.
+\end{lemma}
+
+\begin{proof}
+After any $k<\ell$ iterates, the omitted expanding kernel is bounded
+by $C\beta^{\ell-j}$ and the contracting kernel by
+$C\rho_\Phi^j$. Lemma~\ref{transfer:geometric-tails}, with
+$r=\ell$, $b=\beta$ and $\rho=\rho_\Phi$, therefore gives
+\eqref{X:trunc}; the zero extension covers every backward term.
+
+The shifted-cube calculation of Lemma~\ref{lem:cubes} also applies to
+a fractional moment, because
+\[
+ \min\{1,J\|\delta\|_1\}\le J^{\eta_0}\|\delta\|_1^{\eta_0}.
+\]
+If $e_Y$ denotes the maximum in \eqref{X:trunc}, the integrated
+mismatch probability of each letter is at most
+$\varepsilon_Y=J^{\eta_0}e_Y$. Mismatch indicators and replacement
+letters recover either name array from the other, so concavity of
+binary entropy gives, in both directions,
+\[
+ \int_\Theta H(A_\theta\mid B_\theta)\,d\theta
+ \le M\ell\{h_2(\varepsilon_Y)+q\varepsilon_Y\log_2J\}=o(M\ell)
+\]
+when $e_Y\to0$. This is \eqref{frame:recovery}; combine the alphabet
+bound (M2), Proposition~\ref{prop:frame} and Lemma~\ref{lem:mme}(i).
+\end{proof}
+
+\subsection{The Parry measure}
+
+Let $X_\beta$ be the closure of the greedy digit sequences of points of
+$[0,1)$, with its left shift $\sigma$. For an invariant probability
+$\nu$ on this finite-alphabet shift, write
+$h(\nu)=\lim_{n\to\infty}n^{-1}H_\nu(d_1,\ldots,d_n)$.
+Digit frequencies in base $\beta$ are measured against the Parry
+measure, which we recall.
+
+\begin{lemma}[The Parry measure]\label{lem:parrymarkov}
+Let $\beta>1$ be a Pisot number and
+$T_\beta(x)=\beta x-\lfloor\beta x\rfloor$ on $[0,1]$. The probability
+measure on $[0,1)$ with density
+\[
+ \frac{\displaystyle\sum_{n\ge0}\beta^{-n}
+             \mathbf1_{[0,T_\beta^n(1))}(x)}
+      {\displaystyle\sum_{n\ge0}\beta^{-n}T_\beta^n(1)},
+ \qquad T_\beta^0(1)=1,
+\]
+is invariant and ergodic under $T_\beta$. Its image under the greedy
+digit map is a shift-invariant ergodic probability $\mu_\beta$ on
+$X_\beta$.
+\end{lemma}
+
+The density is Parry's \cite[Theorem~2, p.~404]{Par60}; it lies
+between $1-\beta^{-1}$ and $(1-\beta^{-1})^{-1}$, so the measure is
+equivalent to Lebesgue measure. For nonintegral $\beta$, R\'enyi
+proves that $T_\beta$ is ergodic with respect to an invariant measure
+equivalent to Lebesgue measure \cite[\S4, Theorem~2, p.~489, and
+p.~491]{Ren57}; hence so is the measure of the lemma. For integral
+$\beta$ the density is $1$, and ergodicity of $x\mapsto\beta x\bmod1$
+for Lebesgue measure is classical. The digit map intertwines
+$T_\beta$ with $\sigma$, which gives the second assertion. Thus $\mu_\beta$
+is the R\'enyi--Parry measure of \cite[D\'efinition~IV, p.~284]{BM86},
+for which Th\'eor\`eme~VIII there is stated. It is also the unique
+invariant probability on $X_\beta$ of maximal entropy $\log_2\beta$
+\cite[pp.~274, 280, 300]{BM86}, \cite[p.~398]{BM96}; this is not used
+below, where entropy is computed on the torus.
+
+For $t>0$, choose an integer $M\ge0$ with $\beta^{-M}t<1$ and move the
+radix point in the greedy expansion of $\beta^{-M}t$. This defines the
+full greedy expansion of $t$; increasing $M$ only inserts leading
+zeros. For $t<0$ use the digits of $|t|$. These are the conventions of
+\cite[pp.~398--399]{BM96}.
+
+\subsection{Full entropy and greedy normality}
+
+\begin{lemma}[Full entropy and greedy normality]\label{lem:mme}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item In the partition setting of Appendix~\ref{app:pisot-verification},
+let $x\in\mathbb T^q$. If, for every $r\ge1$,
+\[
+ \liminf_{Y\to\infty}\int_\Theta
+ H\bigl(\mathcal P_\theta^{(r)}(\Phi^mx):
+                  m\text{ uniform on }P_Y\bigr)\,d\theta\ge rh,
+\]
+then $(\Phi^mx)_{m\ge0}$ is uniformly distributed on $\mathbb T^q$.
+\item Let $\beta>1$ be a Pisot number of degree $q$ and $t\in\mathbb R$.
+The full greedy base-$\beta$ expansion of $t$ is generic for the measure
+$\mu_\beta$ of Lemma~\ref{lem:parrymarkov} if and only if
+\[
+ \bigl(\{\beta^mt\},\{\beta^{m+1}t\},\ldots,
+                       \{\beta^{m+q-1}t\}\bigr)_{m\ge0}
+\]
+is uniformly distributed on $[0,1)^q$. For negative $t$ the digit
+expansion is that of $|t|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mme}]
+For (i), we pass to weak limits of the orbit averages and identify them
+by their entropy. We use the standard fact that a nonsingular hyperbolic
+integer matrix induces a torus endomorphism whose unique measure of
+maximal entropy is Haar measure, with entropy
+$\sum_{|\lambda|>1}\log_2|\lambda|$; see
+\cite[Proposition~4, pp.~966--967, and the toral specialization
+on p.~974]{Mih12}. Here the only expanding eigenvalue is $\beta$, so
+that entropy is $h=\log_2\beta$. No unimodularity is required.
+The whole torus is a hyperbolic basic set: the map is nonsingular,
+and mixing with respect to Haar measure, hence transitivity, follows
+from the character criterion, since $\| (\Phi^T)^n k\|\to\infty$ for every nonzero
+$k\in\mathbb Z^q$. Indeed, a nonzero integer vector cannot lie in
+the contracting subspace. The dimension-free Proposition~4 also
+covers degree one; for $x\mapsto Bx\bmod1$, Haar entropy is
+$\log_2B$ by the $B$-adic digit partition.
+
+Put $\nu_Y=|P_Y|^{-1}\sum_{m\in P_Y}\delta_{\Phi^mx}$
+and let $\nu_{Y_j}$ converge weakly to $\nu$. The two endpoint terms
+in a consecutive orbit average show that $\nu$ is $T_\Phi$-invariant.
+For each point of the torus, the set of shifts $\theta$ for which
+it lies on a cube boundary has Lebesgue measure zero. Fubini,
+invariance and a countable union over the iterates therefore imply
+that, for almost every $\theta$, all partitions
+$\mathcal P_\theta^{(r)}$, $r\ge1$, have $\nu$-null boundaries.
+For those shifts and every fixed $r$, weak convergence gives
+\[
+ H_{\nu_{Y_j}}(\mathcal P_\theta^{(r)})
+       \longrightarrow H_\nu(\mathcal P_\theta^{(r)}).
+\]
+These entropies lie between $0$ and $rq\log_2J$. Dominated convergence
+and the hypothesis of (i) give
+\[
+ \int_\Theta H_\nu(\mathcal P_\theta^{(r)})\,d\theta\ge rh
+ \qquad(r\ge1).
+\]
+For invariant $\nu$, subadditivity gives
+$h_\nu(T_\Phi,\mathcal P_\theta)
+ =\lim_{r\to\infty}r^{-1}H_\nu(\mathcal P_\theta^{(r)})$.
+Divide the last display by $r$ and use dominated convergence again:
+\[
+ h\le\int_\Theta h_\nu(T_\Phi,\mathcal P_\theta)\,d\theta
+       \le h_\nu(T_\Phi)\le h.
+\]
+Thus $\nu$ has maximal entropy and equals Haar measure. Every weak
+subsequential limit is Haar. The dyadic decomposition used in
+Lemma~\ref{lem:deficit} therefore gives Haar averages on all initial
+intervals, proving (i).
+
+Part (ii) is precisely Bertrand--Mathis's equivalence
+\cite[Th\'eor\`eme~VIII, p.~284; proof pp.~311--314]{BM86}, with the
+full-expansion and sign conventions of \cite[pp.~398--399]{BM96};
+the restatement \cite[Th\'eor\`eme~6(1), p.~404]{BM96} covers the
+same convention. Neither statement assumes that $\beta$ is a unit.
+For $t<0$, reflection of the torus preserves Haar distribution, while
+the digits are those of $|t|$. At $t=0$ both assertions are false: the
+torus orbit and digit sequence are constant, and $\mu_\beta$ is not a
+point mass. For degree one, $\beta$ is an integer and the
+equivalence is the usual base-$\beta$ normality criterion, also
+included in the discussion on p.~399 of \cite{BM96}.
+\end{proof}
+
+
+\subsection*{Proof of Corollary~\ref{cor:pisot-lambert-complete}}
+\phantomsection\label{app:proof-pisot-lambert}
+\begin{proof}
+Absolute geometric summation gives
+$E(\beta)=\sum_{n\ge1}\tau(n)\beta^{-n}$.
+The local factors $G_p(v)=v+1\le2^v$ put $\tau$ in
+$\mathcal M_2\subset\mathcal M_2^*$, with full support and all primes active.
+For nonintegral Pisot $\beta$, use Corollary~\ref{cor:pisot-lambert}.
+For an integer $B\ge3$, Theorem~\ref{thm:I} gives normality when
+$B$ is not a power of two, and Theorem~\ref{thm:zero} gives
+nonnormality for $B=2^j$, $j\ge2$, since $1<\log B$.
+The case $B=2$ is Corollary~\ref{cor:bindigits}.
+Only this last case uses the two-point estimate.
+\end{proof}

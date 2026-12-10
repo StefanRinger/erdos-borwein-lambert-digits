@@ -1,0 +1,107 @@
+\section{Coefficients and the entropy method}\label{sec:frame}
+
+The common entropy criterion for
+Theorems~\ref{thm:main-multiplicative}, \ref{thm:main-pisot}
+and~\ref{thm:main-profile} treats digit words and torus itineraries;
+later sections supply the local atom bounds. Throughout, $B\ge2$
+is an integer, $u:\mathbb N\to\mathbb Z$ satisfies $|u(n)|=O(n^C)$,
+unsubscripted logarithms are natural, and entropies are in bits.
+
+\subsection{Words and deficits}
+Put $\alpha=\sum_{n\ge1}u(n)B^{-n}$ and
+$X_m=\sum_{j\ge1}u(m+j)B^{-j}$, so that $B^m\alpha\equiv X_m\pmod1$. The
+circle word of length $\ell$ after position $m$ is
+$\Xi_\ell(m)=\lfloor B^\ell\{X_m\}\rfloor\in\{0,\dots,B^\ell-1\}$.
+This is the digit word for $\alpha\ge0$; for $\alpha<0$, reflection
+$x\mapsto-x$ gives the digits of $|\alpha|$. It preserves Lebesgue
+measure and hence normality; Lemma~\ref{lem:res-digit-reflection}
+transfers atomless word laws. For real $Y\ge1$ put
+$P_Y=\Z\cap(Y,2Y]$, let $H_r(Y)$ be the entropy of $\Xi_r(m)$
+for uniform $m\in P_Y$, and
+\[
+ \delta_r(Y)=1-\frac{H_r(Y)}{r\log_2B}\ \ge0 .
+\]
+By Lemma~\ref{lem:deficit}, $\alpha$ is normal in base $B$ if and only if
+$\delta_r(Y)\to0$ as $Y\to\infty$ for every fixed $r$. We use
+(Lemma~\ref{lem:entropytools}):
+\begin{enumerate}[label=\textup{(E\arabic*)},leftmargin=*]
+\item an integer variable $V$ with $\E|V-c|\le m$ for some integer $c$ has
+$H(V)\le\log_2(1+m)+3$;
+\item two laws at total variation distance at most $\epsilon\le1/2$ on an
+alphabet of size $A$ have entropies differing by at most
+$h_2(\epsilon)+\epsilon\log_2A\le1+\epsilon\log_2A$, where $h_2$ is the
+binary entropy function.
+\end{enumerate}
+
+\subsection{Coefficient classes}
+We use the following coefficient classes.
+\begin{itemize}[leftmargin=*]
+\item $\mathcal M_a$, for an integer $a\ge2$: $g(n)=\prod_pG(v_p(n))$ with
+$G:\Z_{\ge0}\to\Z_{\ge0}$, $G(0)=1$, $G(1)=a$ and
+$G(v)\le K_*^v$ for every $v\ge0$ and some fixed $K_*\ge2$. Examples: $a^{\omega(n)}$ and
+$a^{\Omega(n)}$; $\tau(n)$ ($a=2$); $d_k(n)$ ($a=k$); $\tau(n^2)$ ($a=3$);
+$\mu_{\rm Mob}^2(n)a^{\omega(n)}$.
+\item $\mathcal M^\sharp(a_1,\ldots,a_r)$, for fixed integers
+$a_i\ge2$: fix a finite set of primes $S_0$ and disjoint prime sets
+$\mathcal P_i$ outside $S_0$. Their union $\mathcal P_0$ is the set of
+\emph{active} primes. For $p\notin S_0$ let
+$G_p:\Z_{\ge0}\to\Z_{\ge0}$ satisfy $G_p(0)=1$,
+$G_p(1)=a_i$ on $\mathcal P_i$, and $G_p(1)=1$ off $\mathcal P_0$.
+For $p\in S_0$ let $H_p:\Z_{\ge0}\to\Z$ with $H_p(0)\ne0$.
+Require fixed $K_*\ge\max_i a_i$ and $C_p\ge1$ such that
+\[
+ G_p(v)\le K_*^v\quad(p\notin S_0),\qquad
+ |H_p(v)|\le C_pK_*^v\quad(p\in S_0),\qquad v\ge0.
+\]
+Put
+\[
+ g(n)=\prod_{p\in S_0}H_p(v_p(n))\prod_{p\notin S_0}G_p(v_p(n)),\qquad
+ A_i(x)=\sum_{\substack{p\le x\\p\in\mathcal P_i}}\frac1p,\quad
+ A(x)=2+\sum_i A_i(x),
+\]
+and require $A(x)\to\infty$.
+Write $\mathcal M^\sharp$ when the values are understood, and
+$\mathcal M_a^*=\mathcal M^\sharp(a)$ for one value.
+Put $C_*=\prod_{p\in S_0}H_p(0)\ne0$ and $C_0=\prod_{p\in S_0}C_p$;
+empty products are $1$. These local products need not be normalized
+at $n=1$. The class $\mathcal M_a$ is the special case
+$S_0=\varnothing$, all primes active, and $G_p=G$.
+For the one-value class, Section~\ref{subsec:res-partial} uses the
+stronger hypothesis
+\begin{equation}\label{class:active-mertens}
+ \sum_{\substack{p\le x\\p\in\mathcal P_0}}\frac1p
+ =\kappa_0\log\log x+O(1)\qquad(x\ge3),\qquad \kappa_0>0.
+\end{equation}
+\item $\mathcal A$: $u(n)=\psi(f(n))$ with $f=\omega$ or $f=\Omega$ and
+$\psi:\Z_{\ge0}\to\Z$, $|\psi(x)|\le C_\psi2^{x}$.
+\end{itemize}
+For $\mathcal M^\sharp$ use its fixed $K_*$ and put $C_u=C_0$
+(so $C_u=1$ for $\mathcal M_a$); for $\mathcal A$ put $K_*=2$
+and $C_u=C_\psi$. In either case
+$|u(n)|\le C_uK_*^{\Omega(n)}$. The tail exponent is
+$\eta_0=\log(3/2)/\log K_*$ for $\mathcal M^\sharp$ and $\eta_0=1$ for $\mathcal A$.
+Thus $0<\eta_0\le1$ and
+\begin{equation}\label{tail:eta}
+ |u(n)|^{\eta_0}\le C_u^{\eta_0}\,2^{\Omega(n)},\qquad |u(n)|\le C_un^{C} .
+\end{equation}
+
+
+\subsection{One sample, many words}
+For slowly growing $D$, sample $n\in(DY,2DY]$ and read words after
+$m_d=\lceil n/d\rceil$, $D/2<d\le D$. Their coefficient at $j$
+depends on the prime factors of $n+t_d+dj$, where $0\le t_d<d$ and
+$d\mid n+t_d$. Small-prime residues fix $t_d$ and the small local
+factors; middle-prime counts couple to independent Poisson variables;
+the other factors form a common remainder $W$.
+
+The multiplication-table estimate makes the useful offsets sparse,
+so $H(W)$ is small relative to total word length. Many sites belong
+to only one dilation. There an additive coefficient retains uncertainty
+in a prime count, and a multiplicative coefficient in a size-class
+location. Lemma~\ref{lem:cross} converts a model atom bound $2^{-G}$
+into actual entropy at least $\E G-H(W)$, without assuming $W$
+independent. Proposition~\ref{prop:frame} transfers this almost full
+entropy to every fixed word length at the original scale, also for
+Pisot torus itineraries. Appendix~\ref{app:normality-frame} proves
+the common sampling, tail, remainder and transfer estimates.
+

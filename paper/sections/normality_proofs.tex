@@ -1,0 +1,3608 @@
+\section{Normality and resonant block proofs}\label{app:normality}
+We prove the entropy criterion and its multiplicative, additive,
+periodic and profile applications, the resonant block bound by relative
+sieving, and the thin Lambert and reciprocal quadratic results.
+Common tail and periodic estimates are in Appendix~\ref{app:imports}.
+
+\subsection{Arithmetic sample and entropy frame}\label{app:normality-frame}
+A single integer reads many long words. Separate independent prime
+counts from a remainder, paying its entropy once per read offset.
+
+\subsubsection{Parameters}\label{ssec:parameters}
+Fix $B$ and a number $\eta_0\in(0,1]$, the \emph{tail exponent} of the
+coefficients (see \eqref{tail:eta} and Lemma~\ref{lem:tail}).
+For $\mathcal M^\sharp$ use its sets $\mathcal P_0,S_0$.
+For $\mathcal A$ take one class containing all primes and $S_0=\varnothing$.
+Use $i$ for a prime class and $\mathcal B$ for the fixed set of class indices;
+write $R=|\mathcal B|$.
+All sufficiently large scales are understood to satisfy $D>\max S_0$,
+where $\max\varnothing=1$.
+For $\xi>1$ and $N>1$ write
+\[
+ \mathcal P(\xi,N)=\{p\text{ prime}:\ \xi^{12}<p\le N^{1/\xi^4}\}.
+\]
+At output scale $Y$ take $\lambda=A(Y)$ for $\mathcal M^\sharp$ and
+$\lambda=\log\log Y$ for $\mathcal A$. Put
+\begin{gather*}
+ \nu=\log\lambda,\quad
+ D=\lfloor e^{\sqrt\nu}\rfloor,
+ \quad N=DY,\quad \cD=\Z\cap(D/2,D],\quad M=|\cD|,\\
+ L=\lcm(1,\dots,D),\quad L^*=L\prod_{p\le D}p,\quad
+ \ell=\lfloor\lambda^2\rfloor,\quad
+ H_0=\bigl\lceil4\lambda/(\eta_0\log B)\bigr\rceil,\\
+ L'=\ell+H_0,\qquad
+ \mathcal P_{\rm full}=\mathcal P(\lambda,N),\quad
+ \mathcal P=\mathcal P_0\cap\mathcal P_{\rm full},\qquad
+ \mu=\sum_{p\in\mathcal P}\frac1p.
+\end{gather*}
+The same prime window will be used when backward offsets are added.
+For all large $Y$:
+\begin{equation}\label{par:orders}
+\begin{gathered}
+ \log D=\sqrt\nu+o(1),\quad M\ge D/3,\quad
+ L^*\le e^{6D}\le N^{1/8},\quad H_0\le C\lambda=o(\ell),\\
+ D(L'+1)+1\le\lambda^3,\qquad
+ \frac{D(L'+1)+1}{M\ell}\le4,\\
+ \mu=\lambda+O(\nu).
+\end{gathered}
+\end{equation}
+Indeed $\log L^*=\Psi(D)+\sum_{p\le D}\log p<6D$ by the
+prime estimates in Appendix~\ref{app:imports}, and
+$\log\log N=\log\log Y+o(1)$ since $\lambda\le\log\log Y+O(1)$.
+For large $Y$ the window lies below $Y$. By \eqref{prime:mertens} the primes
+omitted up to $Y$ have reciprocal sum at most $\log(12\nu)+4\nu+O(1)$.
+This gives the stated mean. With all primes active the window has mass
+$\log\log N-4\nu-\log(12\nu)+o(1)$.
+All primes in $\mathcal P$ exceed $D$. Write
+$\mathcal P^{(i)}=\mathcal P_i\cap\mathcal P_{\rm full}$ and
+$\mu_i=\sum_{p\in\mathcal P^{(i)}}1/p$, so $\mu=\sum_i\mu_i$.
+If a collection $\mathcal I$ of classes has
+$\liminf_x\sum_{i\in\mathcal I}A_i(x)/A(x)>0$, its largest window
+mass is at least $c\lambda$ for some fixed $c>0$ and all large $Y$:
+the omitted mass is $O(\nu)$. Relabel that class as $1$ at the
+current scale. In particular
+\begin{equation}\label{eq:pivot-mass}
+ c\lambda\le\mu_1\le\mu=\lambda+O(\nu).
+\end{equation}
+There are only finitely many possible pivots; every fixed constant and
+threshold below may be chosen uniformly over them.
+
+The choices give $H_0=o(\ell)$ and
+$\rho_{\rm div}(D)\log\nu\to0$, making tail and remainder costs
+negligible, while $\log D=o(\nu)$ supplies enough unshared pivots
+with gain of order $\nu$.
+
+For $s\bmod L^*$ let $I_{N,s}=\{n\in\Z:N<n\le2N,\ n\equiv s\ (L^*)\}$, of
+size $J_{N,s}\ge N/(2L^*)$, with uniform law $\P_{N,s}$, expectation $\E_{N,s}$
+and entropy $H_{N,s}$. Let $\mu_N$ be the law of $n$ when $s$ is uniform
+and then $n$ is uniform on $I_{N,s}$; then $\mu_N(\{n\})\le2/N$. For
+$d\in\cD$ take $0\le t_d<d$ with $d\mid s+t_d$, and
+$m_d=(n+t_d)/d=\lceil n/d\rceil$. The \emph{site} of $(d,j)$, $j\ge1$, is
+the offset $t=t_d+dj$; then $n+t=d(m_d+j)$. Each dilation thus reads after $m_d=\lceil n/d\rceil$, whose law
+under $\mu_N$ approximates the uniform law on $P_{N/d}$
+(Lemma~\ref{lem:positions}); Figure~\ref{fig:readings} shows the indexing.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.23cm,y=0.78cm,>=stealth,font=\small]
+ \foreach \d/\y/\m in {5/3/168,6/2/140,7/1/120,8/0/105}{
+   \draw[gray!45] (0,\y)--(40,\y);
+   \node[anchor=east] at (-1,\y) {$d=\d,\ m_d=\m$};
+   \foreach \j in {1,...,5}{
+      \pgfmathtruncatemacro{\t}{\d*\j}
+      \fill (\t,\y) circle (1.6pt);
+      \node[above=2pt] at (\t,\y) {\scriptsize $\t$};
+   }
+ }
+ \draw[very thick,orange!80!black,dashed] (24,0)--(24,2);
+ \draw[very thick,blue!65!black] (25,3) circle (4pt);
+ \node[anchor=north,align=center] at (24,-0.35)
+   {shared offset $24$};
+ \node[anchor=south,align=center] at (25,3.52)
+   {unshared offset $25$};
+\end{tikzpicture}
+\caption{For $n=840$ and $D=8$, the rows read words after
+$\lceil n/d\rceil$. The labels are offsets $t=dj$ of the same integer
+$n$. Offset $24$ occurs in two rows. At offset $25$, the cofactor
+$173$ has no prime factor at most $8$, which ensures that the site is
+unshared. This finite picture illustrates the indexing only.}
+\label{fig:readings}
+\end{figure}
+
+
+For an integer $t$ define the class counts
+\[
+ Z_{t,i}(n)=\sum_{p\in\mathcal P^{(i)}}\ind_{p\mid n+t},\qquad
+ V_{t,i}(n)=\sum_{\substack{p>D,\ p\in\mathcal P_i\\p\notin\mathcal P_{\rm full}}}
+                  \ind_{p\mid n+t},
+\]
+and their totals $Z_t=\sum_i Z_{t,i}$, $V_t=\sum_i V_{t,i}$.
+For $p>D$ put $b_p(v)=G_p(v)$ in $\mathcal M^\sharp$ and
+$b_p(v)=1$ in $\mathcal A$. Let $Q_t$ be the multiset of records
+\[
+ (v_p(n+t),\epsilon_p,b_p(v_p(n+t))),\qquad p>D,\quad p^2\mid n+t,
+\]
+where $\epsilon_p=i$ on $\mathcal P_i$ and $\epsilon_p=0$ at inactive
+primes. Put $a_0=1$.
+All repeated large primes are recorded, but their identities are not.
+Let $E_t^{\rm cap}$ be the set of pairs $(p,v_p(n+t))$ over $p\le D$
+with $p^{v_p(L^*)}\mid s+t$, and set
+$W_t=((V_{t,i})_i,Q_t,E_t^{\rm cap})$. With one class we identify the
+vector with its single coordinate. These data are shared by all rows
+reading $t$; the small-prime factors can still depend on $d$.
+
+\begin{lemma}[Structure]\label{lem:structure}\label{lem:active-structure}
+Fix $d\in\cD$, $j\in\mathbb Z$, and $t=t_d+dj$.
+For $n\in I_{N,s}$ with $m=m_d+j\ge1$ the following hold.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Put $\omega_0(m)=\sum_{p\in\mathcal P_0}\ind_{p\mid m}$.
+The number $\gamma_t=g_{d,t}(s)$ of active primes $p\le D$ dividing $m$
+depends on $(s,d,t)$ only, and $\omega_0(m)=Z_t+V_t+\gamma_t$.
+\item The excess $e_t=\Omega(m)-\omega(m)\ge0$ is a function of
+$(s,d,t,W_t)$. In the additive full-prime case
+$\mathcal P_0=\{\text{all primes}\}$,
+\[
+ \omega(m)=Z_t+V_t+\gamma_t,\qquad
+ \Omega(m)=Z_t+V_t+\gamma_t+e_t.
+\]
+\item For $g\in\mathcal M^\sharp$, write $F_p=H_p$ on $S_0$ and
+$F_p=G_p$ otherwise. Then
+\begin{equation}\label{F:structure}
+ \begin{split}
+ g(m)&=\prod_i a_i^{Z_{t,i}(n)}c_{d,t}(s,W_t),\\
+ c_{d,t}
+ &=\prod_i a_i^{V_{t,i}}\prod_{p\le D}F_p(v_p(m))
+       \prod_{(v,\epsilon,h)\in Q_t}h\,a_\epsilon^{-1}
+       \ \in\ \mathbb Z[1/\prod_i a_i].
+ \end{split}
+\end{equation}
+\item If $m$ is squarefree then $e_t=0$. For $g\in\mathcal M^\sharp$,
+if $m$ has no prime factor at most $D$ and is squarefree, then
+$c_{d,t}=C_*\prod_i a_i^{V_{t,i}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $p>D$, coprimality with $d$ makes its valuations in $m$ and
+$n+t$ equal. The active large-prime count is $Z_t+V_t$.
+Extracting $a_i$ at each class-$i$ prime leaves correction $G_p(v)/a_i$
+when repeated; inactive primes contribute $G_p(v)$ when repeated
+and $1$ otherwise. This gives the large-prime factors in \textup{(c)}.
+
+For $p\le D$, $v_p(m)=v_p(n+t)-v_p(d)$. If
+$p^{v_p(L^*)}\nmid s+t$, the valuation of $n+t$ is fixed by $s$;
+otherwise it is recorded in $E_t^{\rm cap}$. Moreover $p\mid m$
+exactly when $p^{v_p(d)+1}\mid n+t$, and
+$v_p(L^*)\ge v_p(d)+1$. This proves \textup{(a)} and the small-prime
+part of \textup{(c)}. All large-prime excesses $v-1$ are in $Q_t$,
+whether or not the prime is active, so their sum and the known
+small-prime excesses prove \textup{(b)}.
+Finally, under the hypotheses in \textup{(d)}, $Q_t$ is empty and
+every small-prime valuation in $m$ is zero; the product of the
+corresponding local factors is $\prod_{p\in S_0}H_p(0)=C_*$.
+\end{proof}
+
+Write $\gamma_t=g_{d,t}(s)$, retaining its dependence on $d$
+at shared offsets.
+
+For a fixed finite offset set $\mathcal T\subset\Z$, let
+$\cR_s=\{t\in\mathcal T:\ d\mid s+t\text{ for some }d\in\cD\}$ be
+its \emph{read} offsets, and put $W=(W_t)_{t\in\cR_s}$.
+Unless otherwise stated take
+$\mathcal T=\Z\cap[0,D(L'+1)]$. For each fixed $t$ the residue
+$s+t\bmod L$ is uniform, so
+\begin{equation}\label{read:average}
+ \frac1{L^*}\sum_{s\bmod L^*}|\cR_s|=|\mathcal T|\rho_{\rm div}(D),
+\end{equation}
+where $\rho_{\rm div}(D)\le C_E(\log D)^{-1/16}$ is the density of the integers with
+a divisor in $(D/2,D]$ (Lemma~\ref{lem:erdos}).
+
+\begin{lemma}[The omitted primes]\label{lem:rest}\label{lem:var}
+Fix a class $i$. Let $\sigma_i$ be the sum of $1/p$ over its primes
+$D<p\le N^{1/3}$ outside the full window $\mathcal P_{\rm full}$,
+and let $\bar v_i$ be the nearest
+integer to $\sigma_i$.
+For large $Y$, every $s$ and every integer $t$ with $|t|\le\sqrt N$,
+\[
+ \E_{N,s}V_{t,i}\le5\nu+C,\qquad
+ H_{N,s}(V_{t,i})\le\log_2(5\nu+C)+3,
+\]
+\[
+ \Var_{N,s}(V_{t,i})\le10\nu+C,\qquad
+ \E_{N,s}(V_{t,i}-\bar v_i)^2\le10\nu+C,\qquad \bar v_i\le6\nu.
+\]
+The integer $\bar v_i$ is independent of $s,t$.
+\end{lemma}
+
+\begin{proof}
+Suppress $i$ in the proof. Write $V_t=A+A'$, where $A$ counts the omitted primes at most $N^{1/3}$.
+Then $0\le A'\le3$, since $n+t\le3N$. Put $J_{N,s}=|I_{N,s}|\ge N/(2L^*)$.
+Counting multiples of primes and of products of two distinct primes in
+the progression gives, uniformly in $s,t$,
+\[
+ \E A=\sigma+O(N^{1/3}/J_{N,s}),\qquad
+ \E A(A-1)=\sigma^2-\sum_p p^{-2}+O(N^{2/3}/J_{N,s}).
+\]
+The sum in the second identity is over the primes counted by $A$.
+Bounding $\sigma$ by the corresponding sum over all omitted primes,
+we obtain from Mertens' theorem
+\[
+ \sigma\le4\nu+\log(12\nu)-\log\log D+C\le5\nu+C.
+\]
+As $N^{2/3}/J_{N,s}\to0$ and $\sigma N^{1/3}/J_{N,s}\to0$, we obtain
+$\Var(A)\le\sigma+o(1)$ and $\E V_t\le\sigma+3+o(1)$.
+Also $\Var(A')\le9/4$, so
+$\Var(V_t)\le2\Var(A)+2\Var(A')\le10\nu+C$.
+Since $|\E V_t-\bar v|\le4$ for large $Y$, the centered second moment
+has the same bound after enlarging $C$. Also $\bar v\le\sigma+1/2\le6\nu$ for large $Y$.
+Finally apply (E1) to $V_t$.
+\end{proof}
+
+\begin{lemma}[Entropy of the remainder]\label{lem:Frest}
+For large $Y$ and every finite
+$\mathcal T\subset\Z\cap[-\sqrt N,\sqrt N]$,
+\[
+ \frac1{L^*}\sum_s\sum_{t\in\cR_s}H_{N,s}(W_t)\le
+ C_4\log\nu\,|\mathcal T|\rho_{\rm div}(D)+\frac{C|\mathcal T|}{\log D}.
+\]
+In particular the average joint remainder entropy is $o(M\ell)$ if
+$|\mathcal T|=O(M\ell)$ and
+$\rho_{\rm div}(D)\log\nu+1/\log D\to0$.
+\end{lemma}
+
+\begin{proof}
+By definition $W_t=((V_{t,i})_i,Q_t,E_t^{\rm cap})$.
+\emph{First}, $H((V_{t,i})_i)\le R(\log_2(5\nu+C)+3)$ by
+Lemma~\ref{lem:rest}. \emph{Second}, let $S=\sum_{p>D}(v_p(n+t)-1)_+$.
+Counting multiples of $p^{e}$ in the progression,
+$\E S\le\sum_{p>D}\sum_{e\ge2}(p^{-e}+J_{N,s}^{-1}\ind_{p^e\le3N})\le3/D$ and
+$q=\P(S>0)\le3/D$. Given $S\ge1$, the positive excesses $v-1$
+have at most $2^{S-1}$ ordered compositions. There are at most $S$
+records, their exponents sum to at most $2S$, and a record of exponent
+$v$ has at most $(R+1)(K_*^v+1)\le2(R+1)K_*^v$ choices for its class label and
+numerical factor. Thus there are at most $[4(R+1)K_*^2]^S$ possible
+multisets. This also covers the dummy factor in the additive case.
+With $C_K=\log_2(4(R+1)K_*^2)$, we obtain
+\[
+ H(Q_t)\le H(S)+C_K\,\E S
+ \le h_2(q)+q\bigl(\log_2(1+\E S/q)+3\bigr)+C_K\,\E S
+ \le\frac{C\log D}{D},
+\]
+using (E1) conditionally on $S>0$; constants may depend on the fixed
+local-factor bounds. \emph{Third}, for a prime $p\le D$ with
+$p^{v_p(L^*)}\mid s+t$ the excess $v_p(n+t)-v_p(L^*)$ is at least $x$ with
+probability at most $p^{-x}+J_{N,s}^{-1}\ind_{p^x\le3N}$, so its mean is at most
+$1+o(1)$ and by (E1) its entropy is at most $5$ bits. For fixed $t$ and uniform $s$ the expected number of such primes is
+$\sum_{p\le D}p^{-v_p(L^*)}\le\pi(D)/D$, because $p^{v_p(L^*)}>D$. Sum over
+$t\in\mathcal T$, using \eqref{read:average} for the first two parts.
+Subadditivity and the two stated bounds give the last assertion. For
+the default choice they follow from \eqref{par:orders} and
+$\rho_{\rm div}(D)\log\nu\le C_E\nu^{-1/32}\log\nu\to0$.
+\end{proof}
+
+
+\begin{lemma}[A common mean bound]\label{lem:active-mean}
+For $x\ge1$,
+\begin{equation}\label{tail:mean}
+ \sum_{n\le x}2^{\Omega(n)}\ll x\bigl(\log(2x)\bigr)^2.
+\end{equation}
+For $u\in\mathcal M^\sharp$ we also have
+$\sum_{n\le x}|u(n)|^{\eta_0}\ll_u x\exp(A(x)/2)$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be multiplicative with $f(1)=1$ and
+$f(p^v)=2^{v-1}$ for $v\ge1$. Then $2^\Omega=1*f$ and $f\ge0$, so
+$\sum_{n\le x}2^{\Omega(n)}\le x\sum_{d\le x}f(d)/d$.
+For $p\ge3$ the full local factor is
+$1+\sum_{v\ge1}2^{v-1}p^{-v}=1+1/(p-2)$.
+Its logarithm is $1/p+O(p^{-2})$, so the product over $3\le p\le x$
+is $O(\log(2x))$ by \eqref{prime:mertens}.
+At $p=2$ the truncated factor is
+$1+\frac12\lfloor\log_2x\rfloor=O(\log(2x))$.
+Multiplying these factors proves \eqref{tail:mean}.
+For the second bound put $b=3/2$ and let $M$ be multiplicative with
+$M(p^v)=b^v$ except that $M(p)=1$ off $S_0\cup\mathcal P_0$.
+Then $|u|^{\eta_0}\le C_0^{\eta_0}M$. Write $M=1*h$.
+Its local differences $h(p^v)=M(p^v)-M(p^{v-1})$ are nonnegative, so
+$x^{-1}\sum_{n\le x}M(n)\le\prod_{p\le x}(1+\sum_{v\ge1}h(p^v)p^{-v})$.
+On $S_0\cup\mathcal P_0$ the factor is $(p-1)/(p-b)=1+1/(2p-3)$.
+Elsewhere $h(p)=0$ and the factor is $1+O(p^{-2})$, since $b<2$.
+The exceptional product is finite and the active log factors sum to
+$\tfrac12\sum_{p\le x,\,p\in\mathcal P_0}1/p+O(1)$.
+\end{proof}
+
+\begin{lemma}[Tail]\label{lem:tail}
+Let $u$ be of class $\mathcal M^\sharp$ or $\mathcal A$, with tail exponent
+$\eta_0$, and $\tau_d=\sum_{j>L'}|u(m_d+j)|B^{L'-j}$. For large $Y$,
+$\mu_N\bigl(\exists d\in\cD:\tau_d\ge B^{H_0}\bigr)\le1/\nu$. On the
+complement, $\bigl|\sum_{j>L'}u(m_d+j)B^{-j}\bigr|<B^{-\ell}$ for every
+$d$.
+\end{lemma}
+
+\begin{proof}
+Put $F_Y=e^{\lambda/2}$ for $\mathcal M^\sharp$ and
+$F_Y=(\log(4N))^2$ for $\mathcal A$; in both cases $F_Y\ll e^{2\lambda}$.
+By Lemma~\ref{lem:active-mean}, \eqref{tail:eta},
+$A(4N)-A(Y)=o(1)$, and the at most $d$ preimages of $m_d$, we have
+$\E_{\mu_N}|u(m_d+j)|^{\eta_0}\ll_u DF_Y$ for $|j|\le N$
+(with zero extension). Lemma~\ref{transfer:geometric-tails}, with
+$r=L'$, $H=0$, gives $\E\tau_d^{\eta_0}\ll_u DF_Y+o(1)$.
+As $B^{\eta_0H_0}\ge e^{4\lambda}$, Markov's inequality bounds the
+probability for each $d$ by $CDF_Ye^{-4\lambda}\le1/(D\nu)$.
+Sum over $d$ and use $B^{H_0-L'}=B^{-\ell}$.
+\end{proof}
+
+
+\begin{lemma}[The independent model]\label{lem:model}
+Let $N\to\infty$ and $\xi\to\infty$, with $\xi\le2\log\log N$.
+Let $Q\le N^{1/8}$ be a positive integer and let $\mathcal T\subset\Z$
+be finite, with $|\mathcal T|\le\xi^3$ and
+$\operatorname{diam}\mathcal T<\xi^{12}$. Choose a set
+$\mathcal P'\subset\mathcal P(\xi,N)$ of primes coprime to $Q$,
+partitioned into finitely many classes $\mathcal P'_b$, $b\in\mathcal B$.
+For $n$ uniform on $\{N<n\le2N:\ n\equiv s\pmod Q\}$ put
+\[
+ Z_{t,b}(n)=\sum_{p\in\mathcal P'_b}\ind_{p\mid n+t},\qquad
+ \mu_b=\sum_{p\in\mathcal P'_b}\frac1p.
+\]
+For all sufficiently large scales, uniformly in $s$, there is a coupling
+to independent $Z^*_{t,b}\sim\mathrm{Pois}(\mu_b)$ such that
+\[
+ \P\bigl((Z_{t,b}(n))_{t,b}\ne(Z^*_{t,b})_{t,b}\bigr)\le4\xi^{-4}.
+\]
+With one class we write $Z_t$ and $\mu$.
+\end{lemma}
+
+\begin{proof}
+The proof is given in Appendix~\ref{app:imports}.
+\end{proof}
+
+In the frame take $\xi=\lambda$, $Q=L^*$,
+$\mathcal T=\Z\cap[0,D(L'+1)]$ and $\mathcal P'=\mathcal P$,
+partitioned into the classes $\mathcal P^{(i)}$. All hypotheses follow from \eqref{par:orders}; in particular
+the primes exceed $D$ and are coprime to $L^*$. Write
+$\delta_Y=4\lambda^{-4}$ for the resulting coupling error.
+
+Only the counts are coupled; all arguments allow arbitrary dependence
+between $Z^*$ and the remainder $W$.
+
+\subsubsection{Unshared sites along a progression}\label{ssec:unshared}
+Call the site $t$ of $(d,j)$ \emph{unshared} if $d$ is the only element of
+$\cD$ dividing $s+t$; this depends only on $s$. An unshared site enters
+the word of one dilation only.
+
+Fix $d\in\cD$. For $s\in[0,L^*)$ put $x_0=\lceil s/d\rceil$, so
+$s+t_d=dx_0$. The offset of $(d,j)$ is $t=t_d+dj$, with
+$s+t=d(x_0+j)$. Let $\Lambda=L^*/d$.
+As $s$ runs over $[0,L^*)$, $x_0\bmod\Lambda$ is exactly uniform, because
+each residue is taken by $d$ values of $s$. Moreover $v_p(\Lambda)\ge1$ for
+every prime $p\le D$, and $m_d+j\equiv x_0+j\pmod\Lambda$.
+
+Call the site of $(d,j)$ \emph{rough} if $x_0+j$ has no prime
+factor $\le D$, and write $R_j$ for this event; it depends only on $s$. From now on
+\[
+ \varrho=\prod_{p\le D}(1-1/p)\asymp\frac1{\log D}\asymp\nu^{-1/2},
+ \qquad L_0=\lceil\nu^{9/10}\rceil .
+\]
+The \emph{search length} $L_0$ satisfies $\varrho L_0\to\infty$ and
+$L_0=o(\nu)$: a stretch of $L_0$ consecutive sites of a dilation contains
+many rough sites on average over $s$, and is short compared with the default pivot gain
+of order $\nu$. Thus rough sites are denser than one per pivot gain.
+
+\begin{lemma}\label{lem:unshared}
+If the site of $(d,j)$ is rough, then the site $t$ of $(d,j)$ is unshared,
+and for every $n\in I_{N,s}$ the number $m_d+j$ has no prime factor
+$\le D$; in particular $\gamma_t=0$.
+\end{lemma}
+
+\begin{proof}
+Let $x=x_0+j$ and let $d'\in\cD$, $d'\ne d$, $d'\mid dx$. Put
+$g=\gcd(d,d')$, $b=d'/g$. Then $\gcd(b,d/g)=1$ and $b\mid(d/g)x$, so
+$b\mid x$. As $b\le D$ and $x$ has no prime factor $\le D$, $b=1$. Then
+$d'\mid d$, so $d'\le d/2\le D/2$, which is impossible. For the second
+assertion, every prime $p\le D$ divides $\Lambda$ and
+$m_d+j\equiv x\pmod\Lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:chain}
+Let $\mathcal J$ be a set of $K\ge1$ consecutive positive integers and
+$X=\sum_{j\in\mathcal J}\ind_{R_j}$. For $s$ uniform modulo $L^*$,
+\[
+ \E_sX=K\varrho,\qquad \Var_s(X)\le K\varrho.
+\]
+Consequently, uniformly in $d,D$ and the position of $\mathcal J$,
+\[
+ \P_s(X=0)\le\frac1{K\varrho},\qquad
+ \P_s\bigl(X<\tfrac35K\varrho\bigr)\le\frac7{K\varrho}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $P=\prod_{p\le D}p$. The variable $x_0=\lceil s/d\rceil$ is
+uniform modulo $\Lambda=L^*/d$, and $P\mid\Lambda$. Thus
+$\P_s(R_j)=\varrho$. For each $q\mid P$ define the nonnegative number
+\[
+ c_q=\prod_{p\mid q}\frac1p\prod_{p\mid P/q}\left(1-\frac2p\right).
+\]
+For $h\ge1$, CRT and expansion of a finite product give
+\[
+ \P_s(R_j\cap R_{j+h})
+ =\prod_{p\le D}\left(1-\frac2p+\frac{\ind_{p\mid h}}p\right)
+ =\sum_{\substack{q\mid P\\q\mid h}}c_q,\qquad
+ \sum_{q\mid P}\frac{c_q}q
+ =\prod_{p\le D}\left(1-\frac2p+\frac1{p^2}\right)=\varrho^2.
+\]
+The decreasing function $(K-qx)_+$ satisfies
+$\sum_{r\ge1}(K-qr)_+\le\int_0^\infty(K-qx)_+\,dx=K^2/(2q)$.
+Therefore
+\[
+ \E_sX^2
+ =K\varrho+2\sum_{q\mid P}c_q\sum_{r\ge1}(K-qr)_+
+ \le K\varrho+K^2\varrho^2.
+\]
+Subtracting $(\E_sX)^2$ proves the variance bound. Chebyshev gives
+the two probability bounds, since $(1-3/5)^{-2}=25/4<7$.
+\end{proof}
+
+All bounds of this subsection are uniform in the dilation $d$.
+
+For the coefficients of class $\mathcal M^\sharp$ and for $f=\Omega$ we also
+need sites at which $m_d+j$ is squarefree
+(Lemma~\ref{lem:structure}(d)). At a rough site this is the condition
+\begin{enumerate}[leftmargin=*]
+\item[(Q)] no prime $p>D$ satisfies $p^2\mid m_d+j$,
+\end{enumerate}
+which depends on $n$, not only on $s$.
+
+\begin{lemma}\label{lem:Q}
+For large $Y$, each $d\in\cD$, every $s$ and each integer $j$ with
+$|j|\le\sqrt N$: $\P_{N,s}(\neg Q_j)\le2/D$.
+\end{lemma}
+
+\begin{proof}
+Write $n=s+L^*q$, so $m_d+j=x_0+j+\Lambda q$ with $q$ uniform on $J_{N,s}$
+consecutive integers. As $1\le m_d+j\le3N$, only primes $p\le\sqrt{3N}$
+can have $p^2\mid m_d+j$. A prime $p>D$ does not divide $\Lambda$, so
+$p^2\mid m_d+j$ requires $q$ in one class modulo $p^2$, which has
+probability at most $p^{-2}+J_{N,s}^{-1}$. Sum over $D<p\le\sqrt{3N}$ and use
+$\sum_{p>D}p^{-2}\le1/D$ and $D\sqrt{3N}/J_{N,s}\to0$.
+\end{proof}
+
+The next lemma converts an unconditional atom bound for each fixed
+pattern into an entropy lower bound, paying the remainder entropy
+under arbitrary coupling.
+
+\begin{lemma}[Cross-entropy with a remainder]\label{lem:cross}
+Let $Z$ and $W$ be random variables on one probability space, $W$ with
+finitely many values and $Z$ with countably many values and
+$H(Z)<\infty$. For every value $w$ of $W$ let $A_w$ be a map from the
+values of $Z$ to a finite set, $\eta_w$ a map from the values of $Z$ to a
+countable set, and $g(w,e)\ge0$ real numbers such that
+\begin{equation}\label{cross:atom}
+ \P\bigl(A_w(Z)=c,\ \eta_w(Z)=e\bigr)\le
+ \P\bigl(\eta_w(Z)=e\bigr)\,2^{-g(w,e)}\qquad\text{for all }w,c,e .
+\end{equation}
+Then
+\[
+ H\bigl(A_W(Z)\bigr)\ge\E\,g\bigl(W,\eta_W(Z)\bigr)-H(W).
+\]
+\end{lemma}
+
+In \eqref{cross:atom}, $w$ is fixed and probabilities use the law of
+$Z$ alone, without conditioning on $W$.
+
+\begin{proof}
+Put $Q_w(e)=\P(\eta_w(Z)=e)$, a probability distribution in $e$ for each
+$w$. The event $\{A_W(Z)=c,\ W=w,\ \eta_W(Z)=e\}$ is contained in
+$\{A_w(Z)=c,\ \eta_w(Z)=e\}$, so by \eqref{cross:atom} its probability is
+at most $Q_w(e)2^{-g(w,e)}$. Taking $-\log_2$ and expectations,
+\[
+ H\bigl(A_W(Z),W,\eta_W(Z)\bigr)\ge\E\,g\bigl(W,\eta_W(Z)\bigr)
+ +\E\bigl[-\log_2Q_W(\eta_W(Z))\bigr].
+\]
+The left side is finite, because the triple is a function of $(Z,W)$. By
+Gibbs' inequality, applied for each value $w$ of $W$ to the conditional law
+of $\eta_W(Z)$ given $W=w$ and the distribution $Q_w$, the last expectation
+is at least $H(\eta_W(Z)\mid W)$, which is at most $H(Z)<\infty$. Finally
+$H(A_W(Z),W,\eta_W(Z))\le H(A_W(Z))+H(W)+H(\eta_W(Z)\mid W)$. Subtract.
+\end{proof}
+
+
+Let $(\Theta,d\theta)$ be a probability space, possibly a single point.
+For each $\theta$ let $a_\theta(m)$, $m\ge0$, be a deterministic sequence. All families of random
+variables below are measurable in $\theta$. Write
+$A_{\theta,r}(m)=(a_\theta(m),\ldots,a_\theta(m+r-1))$ for its name of
+length $r$. Suppose the names take at most $K_r$ values and
+$r^{-1}\log_2K_r\to h>0$, uniformly in $\theta$. Put
+\[
+ \mathsf H_r(V)=\int_\Theta H(A_{\theta,r}(m):m\text{ uniform on }P_V)
+ \,d\theta .
+\]
+Keep the sample of \S\ref{app:normality-frame}, allowing any $D,\ell$ with
+$D,\ell\to\infty$, $\ell=o(Y)$ and $(L^*+D)/N\to0$.
+
+\begin{proposition}[Itinerary frame]\label{prop:frame}
+Let $\mathcal Y$ be an unbounded set of scales. On each residue class
+suppose that a countable model $Z^*$ of finite entropy is coupled to a
+variable $Z$ in the same countable state space, with
+$\P_{N,s}(Z\ne Z^*)\le\delta_Y\to0$, and that a
+finite-valued remainder $W$ satisfies
+\[
+ \frac1{L^*}\sum_sH_{N,s}(W)=o(M\ell).
+\]
+For each $\theta$ fix a common finite alphabet $E_{\theta,\ell}$
+of size at most $K_\ell$ containing all true and model names below.
+For every $s,w$ let $\widetilde A_{\theta,w}$ be a map from the model
+space to $E_{\theta,\ell}^{\cD}$; the alphabet is independent of $s,w$.
+Let $\widetilde A_\theta=\widetilde A_{\theta,W}(Z)$ under $\mu_N$, and
+suppose that its recovery cost from the true names is
+\begin{equation}\label{frame:recovery}
+ \int_\Theta H_{\mu_N}\bigl(\widetilde A_\theta\mid
+       (A_{\theta,\ell}(m_d))_{d\in\cD}\bigr)\,d\theta=o(M\ell).
+\end{equation}
+Suppose that for each fixed $s,w$ there is a countable-valued map
+$\eta_w$ and nonnegative gains $G_s(w,e)$ such that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item for every $\theta,c,e$,
+\[
+ \P\bigl(\widetilde A_{\theta,w}(Z^*)=c,\ \eta_w(Z^*)=e\bigr)
+ \le\P(\eta_w(Z^*)=e)\,2^{-G_s(w,e)};
+\]
+\item under the actual coupling, with $\eta^*=\eta_W(Z^*)$,
+\[
+ \frac1{L^*}\sum_s\E_{N,s}G_s(W,\eta^*)\ge(1-o(1))M\ell h .
+\]
+\end{enumerate}
+Then $\liminf_{Y\to\infty,\,Y\in\mathcal Y}\mathsf H_r(Y)/r\ge h$
+for every fixed $r\ge1$. All errors and limits above are along
+$Y\in\mathcal Y$.
+\end{proposition}
+
+\begin{proof}
+Transfer the model gain to true long words, select a dilation near
+the original scale, and split into fixed-length blocks.
+
+Fix $s,\theta$. Lemma~\ref{lem:cross}, applied with gain $G_s$, gives
+\begin{equation}\label{frame:class}
+ H_{N,s}(\widetilde A_{\theta,W}(Z^*))
+ \ge\E_{N,s}G_s(W,\eta^*)-H_{N,s}(W).
+\end{equation}
+Replacing $Z^*$ by $Z$ costs at most $1+\delta_YM\log_2K_\ell$ by (E2).
+Average over $s$, then use entropy concavity for the mixture $\mu_N$.
+By (ii), the remainder bound and $\log_2K_\ell=O(\ell)$, this gives
+$H_{\mu_N}(\widetilde A_\theta)\ge(1-o(1))M\ell h$, uniformly in
+$\theta$. The inequality $H(V)\ge H(U)-H(U\mid V)$ and
+\eqref{frame:recovery} transfer this bound to the integrated entropy of
+the true joint names. Subadditivity and Lemma~\ref{lem:positions} now give
+\begin{equation}\label{frame:dilated}
+ \frac1M\sum_{d\in\cD}\mathsf H_\ell(N/d)\ge(1-o(1))\ell h;
+\end{equation}
+the change of the law of each position costs at most
+$1+\eta_N\log_2K_\ell$, where $\eta_N=4(L^*+D)/N\to0$.
+
+It remains to pass to fixed lengths at $Y$. Put
+$b_\ell=\ell^{-1}\log_2K_\ell\to h$. The nonnegative deficits
+$b_\ell-\mathsf H_\ell(N/d)/\ell$ have mean $e_Y=o(1)$ by
+\eqref{frame:dilated}. For fixed $0<\theta_0\le1/6$, at least
+$\theta_0M/3$ dilations lie in $[D/(1+\theta_0),D]$ for large $Y$.
+One of them therefore has deficit at most $3e_Y/\theta_0$ and
+$Y\le N/d\le(1+\theta_0)Y$. The uniform laws on $P_Y$ and $P_{N/d}$
+are within total variation $3\theta_0$, so (E2) yields
+\[
+ \frac{\mathsf H_\ell(Y)}\ell
+ \ge(1-3\theta_0)b_\ell-\frac{3e_Y}{\theta_0}-\frac1\ell.
+\]
+Split the length-$\ell$ name into $\lfloor\ell/r\rfloor$ consecutive
+length-$r$ names and fewer than $r$ letters. Each position shift costs
+at most $2\ell/Y=o(1)$ in total variation, hence
+$h_2(2\ell/Y)+(2\ell/Y)\log_2K_r=o(1)$ in entropy for fixed $r$. Thus (E2) and
+subadditivity give
+$\mathsf H_\ell(Y)\le(\ell/r)\mathsf H_r(Y)+o(\ell)$; the leftover costs
+at most $r\log_2K_1$, since the length-one names take at most $K_1$ values. Taking the lower limit and then
+$\theta_0\downarrow0$ proves the claim.
+\end{proof}
+
+\emph{Integer digits.} Take $\Theta$ to be a point,
+$K_r=B^r$, $h=\log_2B$, and $A_r(m)=\Xi_r(m)$. For coefficients of
+class $\mathcal M^\sharp$ or $\mathcal A$, Lemma~\ref{lem:structure} defines
+\[
+ U_d(\zeta;w)=\sum_{j=1}^{L'}u(m_d+j)B^{-j}
+ \quad\text{with each }Z_{t,i}\text{ replaced by }\zeta_{t,i},
+\]
+and $\operatorname{top}_d(\zeta;w)=\lfloor B^\ell\{U_d(\zeta;w)\}\rfloor$.
+For fixed $c$,
+\begin{equation}\label{top:target}
+ \operatorname{top}_d=c\quad\Longleftrightarrow\quad
+ U_d\in\mathcal T_c:=\Z+[cB^{-\ell},(c+1)B^{-\ell}),
+\end{equation}
+whose intervals have length $B^{-\ell}$ and gap at least $1/2$.
+Use $\widetilde A_w=(\operatorname{top}_d(\,\cdot\,;w))_d$.
+For the default parameters of \S\ref{ssec:parameters},
+Lemmas~\ref{lem:model} and \ref{lem:Frest} give the model and remainder
+hypotheses. Outside the event of Lemma~\ref{lem:tail}, the tail has absolute value below
+$B^{-\ell}$, leaving at most three truncated words per true word.
+Thus \eqref{frame:recovery} costs at most
+$1+2M+\nu^{-1}M\ell\log_2B=o(M\ell)$.
+In the local constructions below, $P_d(e;s,w)$ counts the retained pivots
+in row $d$, and $0<\vartheta<1$ bounds their conditional interval masses.
+It therefore suffices to prove (i) with
+$G_s(w,e)=\sum_dP_d(e;s,w)\log_2(1/\vartheta)$ and to show
+\[
+ \frac1{L^*}\sum_s\E_{N,s}\sum_dP_d(\eta^*;s,W)
+     \log_B(1/\vartheta)\ge(1-o(1))M\ell.
+\]
+The conclusion is $\delta_r(Y)\to0$ along $\mathcal Y$; if all large
+scales are included, Lemma~\ref{lem:deficit} gives normality.
+
+\begin{remark}[Where the multiplication table enters]
+The multiplication-table estimate enters through the remainder
+bounds of Lemma~\ref{lem:Frest}: the arithmetic remainder is paid
+once per read offset,
+and the read offsets have density $\rho_{\rm div}(D)\to0$ among all offsets, because
+most integers have no divisor in $(D/2,D]$. The entropy comes from sites
+that are unshared; the ones we use have density $\varrho\asymp1/\log D$
+among the sites of one dilation, so each pivot has to supply about $\log D$
+digits or more. This forces long words ($\ell\to\infty$) and local lemmas that bound
+the largest atom of a sum, not a single digit.
+\end{remark}
+
+\subsubsection{A local atom bound}\label{sec:tower}
+
+Condition (i) of Proposition~\ref{prop:frame} asks for a bound on the
+probability that a sum of contributions falls into a thin
+periodic set, with a gain for every pivot. Both regimes obtain it from the
+following lemma. It processes the pivots in the order of decreasing size:
+when the $m$-th pivot is examined, everything larger is known, and
+everything smaller is so small that it cannot move the sum from one
+interval of the target set to another.
+
+
+
+\begin{lemma}[Tower]\label{lem:tower}
+Let $I_i=[a_i,b_i]$, $i$ in a countable index set, be closed intervals with
+$b_i-a_i\le\iota$, any two at distance at least $\gp>0$. Let $U$ be a real random variable and, for $1\le m\le P$,
+let $\cG_m$ be a $\sigma$-algebra, $K_m,Y_m,T_m$ real random variables, and
+$\tau_m\in[0,\gp/4]$, $\vartheta_m\ge0$ numbers such that, almost surely,
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=*]
+\item $U=K_m+Y_m+T_m$, where $K_m$ is $\cG_m$-measurable, $0\le T_m\le\tau_m$,
+and $y_m^-\le Y_m\le y_m^+$ for $\cG_m$-measurable random variables
+$y_m^-\le y_m^+\le y_m^-+\gp/2$;
+\item $\P(L\le Y_m\le R\mid\cG_m)\le\vartheta_m$ for all $\cG_m$-measurable
+random variables $L\le R\le L+\iota+\tau_m$;
+\item $K_{m'}$ and $Y_{m'}$ are $\cG_m$-measurable for every $m'<m$.
+\end{enumerate}
+Then $\P\bigl(U\in\bigcup_iI_i\bigr)\le\prod_{m=1}^P\vartheta_m$. In
+particular $\P(U\in\mathcal T)\le\prod_m\vartheta_m$ for every Borel set
+$\mathcal T\subset\bigcup_iI_i$.
+\end{lemma}
+
+A set contained in a union of arbitrary intervals of length at most $\iota$
+at mutual distance at least $\gp$ is contained in the union of their
+closures, which have the same lengths and distances; so the lemma applies
+to the target sets \eqref{top:target}.
+
+
+The proof is given in Appendix~\ref{app:tower-proof}.
+
+\begin{remark}[The two instances]\label{rem:instances}
+\emph{(a) Single sites (additive regime).} Let $\zeta_1,\dots,\zeta_P$ be
+independent, $U=\sigma+\sum_mf_m(\zeta_m)$ with $\sigma$ fixed,
+$0\le f_m\le r_m$, $r_m\le\gp/2$, and $\tau_m=\sum_{i>m}r_i\le\gp/4$. With
+$\cG_m$ generated by $\zeta_1,\dots,\zeta_{m-1}$,
+$K_m=\sigma+\sum_{i<m}f_i(\zeta_i)$, $Y_m=f_m(\zeta_m)\in[0,r_m]$ and
+$T_m=\sum_{i>m}f_i(\zeta_i)$, conditions (T1) and (T3) hold. Since
+$\zeta_m$ is independent of $\cG_m$, (T2) holds with
+$\vartheta_m=\sup_I\P(f_m(\zeta_m)\in I)$, the supremum over fixed closed
+intervals of length at most $\iota+\tau_m$. Here the pivot is one central count, and the gain comes from the number of values that $f_m$
+takes at mutual distance more than $\iota+\tau_m$.
+
+\emph{(b) Exchange (exponential regime).} The construction in
+\S\ref{ssec:construction} uses $Y_m=\rho_{t_m}a^{s_m}$, where the size
+class $a^{s_m}$ is known and the site $t_m$ holding it is not.
+Lemma~\ref{lem:exchange} proves (T2) by weighted exchanges of two sites. Here the pivot is the identity of the site,
+and the gain comes from the number of distinct mantissas $\rho_t$ in the
+cell.
+\end{remark}
+
+The remaining task is to verify (T2) and to supply enough pivots.
+
+
+\subsection{The multiplicative exchange construction}\label{app:exchange-construction}
+
+For $g\in\mathcal M^\sharp$ use
+$g(m_d+j)=\prod_i a_i^{Z_{t,i}}c_{d,t}$ from \eqref{F:structure} and
+$C_*=\prod_{p\in S_0}H_p(0)\ne0$.
+Condition on term sizes, retaining entropy in their locations.
+The construction for real algebraic $\beta>1$ covers integer and
+Pisot bases.
+
+\begin{lemma}[Weighted exchanges]\label{lem:exchange}
+Let $F$ be a finite set of $f\ge1$ sites and $C$ a set of $f$ labelled
+cards. A random bijection $\pi:C\to F$ has probability proportional to
+$\prod_{c\in C}w(\pi(c),c)$, where $w\ge0$ and the total weight is
+positive. Fix a card $c_0$ and $\Lambda\ge1$. If
+\[
+ w(u,c_0)w(v,c)\le\Lambda\,w(v,c_0)w(u,c)
+ \quad(u\ne v,\ c\ne c_0),
+\]
+then for every $S\subset F$,
+\[
+ \P(\pi(c_0)\in S)\le\Lambda |S|/f.
+\]
+The same assertion holds after fixing any other card placements, with
+the remaining sites and cards, whenever that conditioning has positive
+probability.
+\end{lemma}
+
+\begin{proof}
+Swapping the cards at $u$ and $v$ is a bijection between the assignments
+with $\pi(c_0)=u$ and those with $\pi(c_0)=v$. The weight of each first
+assignment is at most $\Lambda$ times that of its partner. Summation
+gives $\P(\pi(c_0)=u)\le\Lambda\P(\pi(c_0)=v)$; the inequality also
+holds for $u=v$. Summing over $v$ gives $\P(\pi(c_0)=u)\le\Lambda/f$,
+and then summing over $u\in S$ proves the bound. Fixing placements
+leaves exactly the same product law on the remaining bijections.
+\end{proof}
+
+Only this transposition argument is needed here; for broader
+anti-concentration results for uniform random permutations,
+see \cite{DNPTV}.
+
+We use the setting of \S\ref{ssec:unshared}: $d\in\cD$ is fixed,
+$x_0=\lceil s/d\rceil$. For the offset $t=t_d+dj$ we have
+$s+t=d(x_0+j)$. Roughness means that $x_0+j$ has no prime factor
+$\le D$, and
+$\varrho=\prod_{p\le D}(1-1/p)$. Let $\alpha_0>0$ be a real number of finite
+type: for some $\kappa\ge2$ and $c_0>0$,
+\begin{equation}\label{X:type}
+ |\alpha_0-p/q|\ge c_0q^{-\kappa}\qquad(p\in\Z,\ q\ge1).
+\end{equation}
+For $\alpha_0=\log\beta/\log a$ with $a\ge2$ an integer and $\beta>1$ an
+algebraic number such that $\beta^q\ne a^p$ for all integers $p,q\ge1$, this
+follows from Baker's theorem on linear forms in two logarithms: there is an
+effective $C=C(a,\beta)$ with
+$|q\log\beta-p\log a|\ge\max(|p|,q,2)^{-C}$ \cite[p.~20]{BW}.
+When $|\alpha_0-p/q|<1$, we have
+$\max(|p|,q,2)\le\max(2,1+\alpha_0)q$; division by $q\log a$
+gives \eqref{X:type} with $\kappa=\max(2,C+1)$ and a sufficiently
+small $c_0=c_0(a,\beta)>0$. The other approximants satisfy it trivially.
+Put
+$\xi_j=\lceil j\alpha_0\rceil-j\alpha_0=\{-j\alpha_0\}$.
+
+\begin{lemma}[Mantissas]\label{lem:cells}
+Let $\mathcal J$ be a set of $\Delta$ consecutive integers and
+$\delta_*=\Delta^{-1/(2\kappa)}$. If $\Delta\ge\Delta_0(\alpha_0)$, then for
+every interval $I$ of length at most $\delta_*$,
+\[
+ \#\{j\in\mathcal J:\ \xi_j\in I\}\le2\Delta\delta_* .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Q=\lfloor\Delta^{(\kappa-1)/\kappa}\rfloor$.
+Two of $0,\{\alpha_0\},\ldots,\{Q\alpha_0\}$ lie in the same one of
+$Q$ equal subintervals of $[0,1)$. Subtracting their indices and reducing
+the resulting fraction gives coprime integers $p,q$, $1\le q\le Q$, with
+$|\alpha_0-p/q|\le1/(qQ)$. By \eqref{X:type},
+\[
+ q\ge(c_0Q)^{1/(\kappa-1)}\gg\Delta^{1/\kappa}.
+\]
+In any block $j_0,\ldots,j_0+q-1$, the points
+$\{-j_0\alpha_0-h\alpha_0\}$, $0\le h<q$, are within circular distance
+$1/Q\le1/q$ of the translated grid
+$\{-j_0\alpha_0-hp/q\}$.
+An interval of length $\delta$ therefore contains at most $q\delta+4$
+of these points: enlarge the interval by $1/Q$ on each side and count
+the $q$ equally spaced grid points. Splitting $\mathcal J$ into full
+blocks of length $q$ and a remainder of fewer than $q$ indices gives
+\[
+ \#\{j\in\mathcal J:\xi_j\in I\}
+ \le\Delta|I|+\frac{4\Delta}{q}+q
+ \le\Delta\delta_*+C\Delta^{1-1/\kappa}
+ \le2\Delta\delta_*
+\]
+for large $\Delta$. All estimates are uniform in the starting index.
+\end{proof}
+
+The count is over all $j$ of the window, not only over the rough sites.
+Restricting it to a cell of $\asymp\varrho\Delta$ sites loses a factor
+$1/\varrho$ in the bound for a pivot, that is, $O(\log\nu)$ in its
+logarithm, which is negligible against the gain of order $\nu$. So no sieve
+has to be combined with the rotation.
+
+
+
+\subsubsection{The construction}\label{ssec:construction}
+Conditioning on whole count vectors cancels nonpivot Poisson factors
+in a transposition. The pivot count controls its cost; separated sizes
+supply entropy, and smaller reserve cards keep sites available.
+
+Choose a pivot satisfying \eqref{eq:pivot-mass}, relabel it as $1$, and
+put $a=a_1$, $\alpha_0=\log_a\beta$, where $\beta>1$ and
+\eqref{X:type} holds. With $\theta_i=\log_a a_i$ and
+$\Theta_*:=\sum_i\theta_i$, consider
+\begin{equation}\label{X:U}
+ U_d(\zeta;w)=\sum_{j=1}^{L'}c_{d,t}(s,w_t)
+                      \prod_i a_i^{\zeta_{t,i}}\beta^{-j},
+ \qquad t=t_d+dj.
+\end{equation}
+Each target $\mathcal T_d$ is contained in intervals of length
+$\iota\le C_T\beta^{-\ell}$ at mutual distance at least $\gp>0$,
+with fixed $C_T,\gp$. Use $L_0=\lceil\nu^{9/10}\rceil$, the
+centers $\bar v_i$ of Lemma~\ref{lem:var}, and
+\[
+ H_{\rm cell}=\lfloor\sqrt{\mu_1}\rfloor,\quad
+ \delta=H_{\rm cell}^{-1/(2\kappa)},\quad
+ k=\lceil\log_a(1/\delta)\rceil+\lceil(2\Theta_*+3)L_0\rceil,
+ \qquad \mathsf M=\sum_i\theta_i(\mu_i+\bar v_i).
+\]
+Then $k\asymp\nu$, $L_0=o(k)$, $k=o(H_{\rm cell})$,
+$L_0H_{\rm cell}=o(\mu_1)$ and $\mathsf M\asymp\lambda=o(\ell)$.
+
+\emph{Cells and cards.}
+For $b\in H_{\rm cell}\Z$ with
+$[b,b+H_{\rm cell})\subset[-\alpha_0\ell+2\mathsf M,-4H_{\rm cell}]$,
+put $\mathcal J_b=\{j:b\le\mathsf M-j\alpha_0<b+H_{\rm cell}\}$.
+These disjoint windows lie in $[1,\ell]$ and contain
+$K_b=H_{\rm cell}/\alpha_0+O(1)$ consecutive integers.
+The base set $C_b^0$ consists of their rough sites.
+By Lemma~\ref{lem:chain}, its size $N_b(s)$ satisfies
+\begin{equation}\label{X:full}
+ \E_sN_b=\varrho K_b,\qquad
+ \P_s(N_b<\varrho K_b/2)\ll(\varrho K_b)^{-1}=o(1).
+\end{equation}
+For fixed $w$, a base site is a \emph{member} if $Q_t=\varnothing$
+and $|V_{t,i}-\bar v_i|\le L_0$ for every $i$. These sites form $C_b$;
+all others are outer. At a member the multiplier is
+$C_*\prod_i a_i^{V_{t,i}}$ by Lemma~\ref{lem:structure}(d).
+For every site of the window, member or not, define a card and its size by
+\[
+ n_t=\lceil j\alpha_0\rceil-\bar v_1,\quad
+ \mathsf c_t=(q_t,z_t)=(\zeta_{t,1}-n_t,(\zeta_{t,i})_{i\ne1}),\qquad
+ \mathsf s(q,z)=q+\sum_{i\ne1}\theta_i(z_i+\bar v_i).
+\]
+The card is independent of $w$. At a member put
+$\varepsilon_{t,i}=V_{t,i}-\bar v_i$ and
+$\rho_t=a^{\xi_j+\sum_i\theta_i\varepsilon_{t,i}}$. Then
+\begin{equation}\label{eq:card-factor}
+ C_*^{-1}c_{d,t}\prod_i a_i^{\zeta_{t,i}}\beta^{-j}
+ =\rho_t a^{\mathsf s(\mathsf c_t)},\qquad
+ a^{-\Theta_*L_0}\le\rho_t<\rho_+:=a^{\Theta_*L_0+1}.
+\end{equation}
+Under the product Poisson law the independent cards have masses
+$\pi_1(q+n_t)\prod_{i\ne1}\pi_i(z_i)$, where
+$\pi_i(v)=\P(\operatorname{Pois}(\mu_i)=v)$.
+Call a card \emph{typical} if
+$|Y(z)|\le L_0H_{\rm cell}$, where
+$Y(z)=\sum_{i\ne1}\theta_i(z_i-\mu_i)$.
+Since $\Var Y\ll\mu_1$, the atypical probability is $O(L_0^{-2})$.
+
+\begin{lemma}[Local card masses]\label{lem:card-local}
+For every site in $\mathcal J_b$ and half-open interval
+$I=[x,x+u)\subset[b-2H_{\rm cell},b+H_{\rm cell})$, $u\ge1$,
+\begin{equation}\label{X:local}
+ \P(\mathsf c_t\text{ typical},\ \mathsf s(\mathsf c_t)\in I)
+ \ge cu/H_{\rm cell},
+\end{equation}
+with fixed $c>0$. If $(q,z)$ is typical and its size lies in this
+range, then at every site $v$ of the cell
+$|q+n_v-\mu_1|\le(L_0+4)H_{\rm cell}\le\mu_1/2$.
+\end{lemma}
+\begin{proof}
+The size is
+$\zeta_{t,1}-\mu_1+\mathsf M-\lceil j\alpha_0\rceil+Y(z_t)$,
+where $\mathsf M-\lceil j\alpha_0\rceil\in(b-1,b+H_{\rm cell})$.
+For a fixed sufficiently large $C$, Chebyshev gives
+$\P(|Y|\le CH_{\rm cell})\ge1/2$. On this event the required pivot
+values lie in $\mu_1+O_C(H_{\rm cell})$. Every translate of $I$
+contains at least $\lfloor u\rfloor\ge u/2$ integers, each of
+Poisson mass $\gg_C\mu_1^{-1/2}$ by the proof of
+Lemma~\ref{lem:poissonmass}. For large $Y$ these cards are typical,
+proving \eqref{X:local}. The last assertion follows by solving the
+size identity for $q+n_v$ and using $|Y(z)|\le L_0H_{\rm cell}$.
+\end{proof}
+
+\emph{Selection.}
+Fix $0<c_*\le c/(8\alpha_0)$, decreasing it if necessary.
+A cell is active if at least $c_*\varrho H_{\rm cell}$ typical member
+cards have size in $[b-2H_{\rm cell},b-H_{\rm cell})$; these form its
+reserve. Split $[b,b+H_{\rm cell})$ into full half-open blocks of
+length $k+L_0$, and call their first $L_0$ units the bottoms.
+In each occupied bottom of an active cell select a typical member
+card of smallest size. Let $\eta$ record the multisets of member cards in all cells, with
+canonical copy numbers for identical cards. Order ties by card value
+and then by copy number; in the assignment proof distribute identical
+copies uniformly over their occurrences after conditioning.
+A cell with no selected card keeps no reserve.
+For each dilation order the selected cards by decreasing size, writing
+$s_m$ for the current size and $P_d(\eta)$ for their number.
+Consecutive sizes differ by more than $k$, including across cells;
+every reserve still hidden at step $m$ lies below $s_m-H_{\rm cell}$.
+
+\emph{The atom bound.}
+Fix $s,w$, a multiset value $\eta$ of positive probability, and every
+outer count. Divide the sum and targets by $C_*$; member contributions
+are now positive, and targets are scaled by $1/|C_*|$ and reflected
+if $C_*<0$.
+The cells use disjoint sites by Lemma~\ref{lem:unshared}. Their
+conditional assignments are independent, with weights proportional to
+$\prod_t\pi_1(q_{\mathsf c(t)}+n_t)$: all other Poisson factors are
+constant on a fixed multiset.
+
+At step $m$ open all cards that are neither selected nor reserve,
+all earlier selected cards, and reserves of completed cells. With
+$\mathcal G_m$ the resulting information, write
+$U_d/C_*=K_m+Y_m+T_m$, where $K_m$ is known and
+$Y_m=\rho_{t_m}a^{s_m}$. The size gaps give
+\[
+ 0\le T_m\le\tau_m:=\rho_+a^{s_m}
+ \left(\frac{a^{-k}}{1-a^{-k}}+L'a^{-H_{\rm cell}}\right)
+ \ll a^{\Theta_*L_0-k}a^{s_m}.
+\]
+Since $s_m\le-4H_{\rm cell}$, both $Y_m$ and $\tau_m$ are smaller
+than the fixed target gap. Also
+$\iota a^{-s_m}/|C_*|\ll a^{-2\mathsf M}$, so
+$(\iota/|C_*|+\tau_m)a^{-s_m}\ll a^{\Theta_*L_0-k}$.
+This verifies (T1) and (T3) of Lemma~\ref{lem:tower}.
+
+For hidden cards $(q,z),(q',z')$ in the current cell,
+$|q-q'|\le(3+2L_0)H_{\rm cell}$ and $|n_u-n_v|\le H_{\rm cell}+2$.
+The last assertion of Lemma~\ref{lem:card-local} keeps all factorial
+arguments above $\mu_1/2$. Thus the transposition ratio is at most
+\[
+ \exp\left(2|q-q'|\,|n_u-n_v|/\mu_1\right)\le e^{5L_0}.
+\]
+Lemma~\ref{lem:exchange} bounds the chance of any set $S$ of free
+sites by $e^{5L_0}|S|/f_m$, where the hidden reserve ensures
+$f_m\ge c_*\varrho H_{\rm cell}$.
+
+An interval of admissible $Y_m$ of length at most
+$\iota/|C_*|+\tau_m$ restricts $\log_a\rho_{t_m}$ to an interval of
+length $O(a^{2\Theta_*L_0-k})=O(\delta a^{-3L_0})$.
+For fixed $(\varepsilon_{t,i})_{i\ne1}$, reduction modulo one leaves
+$\xi_j+\sum_{i\ne1}\theta_i\varepsilon_{t,i}$; the pivot remainder
+is integral. Lemma~\ref{lem:cells}, on the whole window, permits
+$O(H_{\rm cell}\delta)$ sites, uniformly under this translation.
+There are at most $(2L_0+1)^{R-1}$ remainder vectors. Consequently
+(T2) holds with
+\begin{equation}\label{X:atom}
+ \begin{gathered}
+ \P\bigl(U_d(Z^*;w)\in\mathcal T_d\ \forall d\mid\eta(Z^*;w)=\eta\bigr)
+ \le\vartheta^{\sum_dP_d(\eta)},\\
+ \vartheta=C e^{5L_0}(2L_0+1)^{R-1}\delta/\varrho.
+ \end{gathered}
+\end{equation}
+Indeed the tower lemma gives the bound in each row, and conditional
+independence multiplies it over rows; finally remove the outer
+conditioning. The same proof holds for targets depending on fixed
+outer counts, with constants uniform in those counts. Since
+$L_0=o(k)$ and $\log(1/\varrho)=O(\log\nu)$,
+\begin{equation}\label{X:gain}
+ \log_a(1/\vartheta)=(k+L_0)(1-o(1)).
+\end{equation}
+
+\begin{lemma}[Coverage]\label{lem:coverage}
+With $\eta^*=\eta(Z^*;W)$ under any coupling in Lemma~\ref{lem:model},
+\[
+ \frac1{L^*}\sum_s\E_{N,s}\sum_{d\in\cD}P_d(\eta^*)\,(k+L_0)
+ \ge(1-o(1))M\ell\alpha_0.
+\]
+\end{lemma}
+\begin{proof}
+There are $(1-o(1))\alpha_0\ell/H_{\rm cell}$ cells and
+$I=(1-o(1))\alpha_0\ell/(k+L_0)$ bottoms per row.
+Except for the $O((\varrho H_{\rm cell})^{-1})$ proportion in
+\eqref{X:full}, a cell has at least $\varrho K_b/2$ base sites.
+Independence and \eqref{X:local} make a bottom empty of typical base
+cards with probability at most $e^{-c'\varrho L_0}=o(1)$.
+Chebyshev bounds the probability of fewer than
+$2c_*\varrho H_{\rm cell}$ typical base cards in the reserve band by
+$O((\varrho H_{\rm cell})^{-1})$.
+
+A base site fails the membership test with probability at most
+\[
+ p_{\rm out}:=2/D+R(10\nu+C)/L_0^2=O(\nu^{-4/5}),
+\]
+by Lemmas~\ref{lem:Q} and~\ref{lem:var}. If $F_b$ sites are removed,
+$\E_{s,n}F_b\le p_{\rm out}\varrho K_b$, so the probability of
+losing $c_*\varrho H_{\rm cell}$ reserve cards is $O(p_{\rm out})$.
+Otherwise removal empties at most $F_b$ bottoms. Since
+$\sum_bK_b\le\ell$, the expected surviving count is at least
+$I(1-o(1))-p_{\rm out}\varrho\ell$.
+We have added model and remainder exceptions, requiring no
+independence between $W$ and $Z^*$.
+Finally $p_{\rm out}\varrho(k+L_0)=O(\nu^{-3/10})\to0$;
+multiply by $k+L_0$ and sum over rows.
+\end{proof}
+
+
+\input{sections/integer_word_rates}
+
+\subsection{The resonant block estimate}\label{app:zero-blocks}
+\begin{proof}[Proof of Lemma~\ref{lem:zero:support}]
+Put $A_p=(1-1/p)\sum_{F_p(v)\ne0}p^{-v}$.
+Outside $S_0$, valuations $0$ and $1$ are allowed, so
+$1-p^{-2}\le A_p\le1$; on $S_0$, $A_p\ge1-1/p>0$.
+The Euler product therefore converges to a positive number with tail
+error at most $\sum_{p>w}p^{-2}\le1/w$.
+For finitely many primes, CRT and truncation of the geometric
+valuation tails give the product of the $A_p$ as the natural density.
+A discarded prime $p>w$ can exclude an integer only if $p^2\mid n$,
+and counting multiples bounds their union by $X/w$ among $n\le X$.
+Let $X\to\infty$ and then $w\to\infty$.
+Finally couple $v'_q$ to a geometric valuation $V_q$ by
+$v'_q=\min(V_q,e_q-1)$. Local support can differ only for
+$V_q\ge e_q$, of probability $q^{-e_q}<w^{-2}$.
+The sum over $q\le w$ is at most $1/w$; adding the product-tail
+error proves $|D_w-\delta(g)|\le2/w$.
+\end{proof}
+
+The notation of this subsection is local; in particular $w$, $Q$, $S$, $z$,
+$u$, $k$ are not the quantities of Appendix~\ref{app:normality-frame}.
+Write $R$ for the number of active classes. Later in this proof $Z$ counts hits and $W$ is a nonnegative weighted tail.
+
+Put $t_*:=\max_i\mathsf t_i$, where $a_i=c^{\mathsf t_i}$. Fix $\epsilon$, then $L$. Until the final comparison, let $N\to\infty$
+with $L$, $k$, $u$ and $\Delta$ fixed. We first construct a constant-block
+event, compare its core probabilities by the relative sieve, and then
+average over the small-prime residue classes. The final comparison lets
+$L$ grow.
+
+\emph{Fixed parameters.} It suffices to prove the assertion for
+$0<\epsilon<1$. Put $C_0=\prod_{p\in S_0}C_p\ge1$ and
+$\eta_0=\log(3/2)/\log K_*$. Thus
+$|g(m)|^{\eta_0}\le C_0^{\eta_0}2^{\Omega(m)}$ and $g$ has polynomial
+growth, as in \eqref{tail:eta}. Set
+\[
+ H=\log_cC_0+\left(3+\sum_{q\in S_0}\frac1{q-1}\right)\log_cK_*.
+\]
+The auxiliary $\delta=\epsilon/8$ below is distinct from the support
+density $\delta(g)$.
+Let $L$ be a sufficiently large integer and
+\begin{gather*}
+ \delta=\frac\epsilon8,\quad L_0=\Bigl\lceil\log_B\frac{40}\delta\Bigr\rceil,
+ \quad L'=L+L_0,\quad M_0=\tfrac14B^{L_0},\quad
+ \Delta=\Bigl\lfloor\frac{\epsilon \mathsf rL}{8t_*}\Bigr\rfloor,\\
+ k=L^2,\quad \theta=\frac1{4k},\quad u=k^2.
+\end{gather*}
+For large $L$ we have $u\ge480k+16$. The relative sieve error with
+even degree $60k$ is bounded, for $m\le2k$, by
+$\varepsilon_1:=4e^{4k}(e/30)^{60k}\le e^{-100k}$.
+
+\emph{Scale parameters.} For large $N$ let $\lambda=A(N)\le\log\log N+O(1)$,
+$w=\lfloor e^{\sqrt\lambda}\rfloor$, and for a prime $q\le w$ let $e_q$ be least
+with $q^{e_q}>w^2$. Take $N$ large enough that every prime in $S_0$
+is at most $w$. Put
+\[
+ Q=\prod_{q\le w}q^{e_q},\qquad
+ S=\Bigl\lceil\frac{4\lambda}{\eta_0\log B}\Bigr\rceil,\qquad
+ z=N^{1/u},\qquad\mathcal P=\{p\in\mathcal P_0:w<p\le z\}.
+\]
+Indeed $q^{e_q}\le qw^2\le w^3$ and there are at most $w$ factors, so
+$Q\le\exp(3w\log w)=N^{o(1)}$. Here $\eta_0$ is the tail exponent of $g$.
+For an integer $m\ge1$ let
+$d(m)=\prod_{p\in\mathcal P,\,p\mid m}p$ be its \emph{core},
+$K_i(m)$ the number of class-$i$ primes in its core,
+$K(m)=\sum_i\mathsf t_iK_i(m)$, and $\omega^+(m)$ the number of active primes
+$p\in\mathcal P_0$, $p>z$, dividing $m$. Let $\omega_i^+(m)$ count those of class $i$. Put
+\[
+ \hat h(m)=\log_cC_0+(\log_cK_*)
+ \left(\sum_{q\in S_0}\sum_{v\ge1}\ind_{q^v\mid m}
+ +\sum_{\substack{q\le w\\q\notin S_0}}\sum_{v\ge2}v\ind_{q^v\mid m}\right).
+\]
+The bound $\sum_q\sum_{v\ge2}vq^{-v}<3$ follows by majorizing the primes
+by all integers $q\ge2$: the inner sum is
+$1/(q(q-1))+1/(q-1)^2$. Also
+$\sum_{v\ge1}q^{-v}=1/(q-1)$. Hence
+$x^{-1}\sum_{m\le x}\hat h(m)\le H$ for every $x\ge1$.
+These weighted counts remain valid on multiples of any integer whose
+prime factors exceed $w$, by coprimality with every prime in the weight.
+For every fixed $a$ we have $\lambda^a/w\to0$; this absorbs the finitely
+many Bonferroni comparison errors below. For $s\bmod Q$ let $\mathcal A_s=\{n\in(N,2N]:n\equiv s\ (Q)\}$, with uniform
+law $\P_s$ and expectation $\E_s$; $|\mathcal A_s|=N/Q+O(1)$.
+
+\emph{Step 1: the terms on a residue class.} Call $n$ \emph{regular} if for
+every $1\le j\le S$: $v_q(n+j)<e_q$ for all $q\le w$, and $p^2\nmid n+j$
+for all primes $p>w$. For a residue $b\bmod Q$ let
+$v'_q(b)=\sum_{1\le v<e_q}\ind_{q^v\mid b}$, which is defined
+also at the zero residue. Let $\gamma_i(b)$ count the class-$i$ primes $q\le w$ with
+$v'_q(b)=1$. Put $\Gamma(b)=\sum_i\mathsf t_i\gamma_i(b)$ and
+\[
+ \upsilon(b)=\prod_{q\in S_0}H_q(v'_q(b))
+ \prod_{\substack{q\le w,\ q\notin S_0\\v'_q(b)\ge2}}G_q(v'_q(b)),
+ \qquad
+ h(b)=\begin{cases}\lceil\log_c|\upsilon(b)|\rceil,&\upsilon(b)\ne0,\\
+ 0,&\upsilon(b)=0.\end{cases}
+\]
+Fix $s$ and write $\gamma_{j,i},\Gamma_j,\upsilon_j,h_j$ for the values at $b=s+j$. If
+$n\in\mathcal A_s$ is regular and $1\le j\le S$, then
+\begin{equation}\label{zero:height}
+ \upsilon(n+j)=\upsilon_j,\qquad
+ \omega_i^*(n+j)=\gamma_{j,i}+K_i(n+j)+\omega_i^+(n+j),
+\end{equation}
+because the valuations at the primes $q\le w$ are fixed by $s$, the
+primes $p>w$ divide $n+j$ at most once, and inactive simple prime factors
+contribute $1$. Let $\upsilon_j\ne0$. With height $x=\mathsf rj-\sum_i\mathsf t_i\omega_i^*(n+j)$, the
+absolute value of the site term is $|\upsilon_j|c^{-x}\le c^{h_j-x}$,
+and the site is
+\[
+ \text{\emph{integral} if }x\le0,\qquad
+ \text{a \emph{hit} if }1\le x\le \mathsf rL'+h_j,\qquad
+ \text{\emph{small} if }x>\mathsf rL'+h_j ;
+\]
+a small site contributes less than $B^{-L'}$ in absolute value.
+We also use the height
+without the large primes, $x'=\mathsf rj-\Gamma_j-K(n+j)=x+\sum_i\mathsf t_i\omega_i^+(n+j)$.
+Figure~\ref{fig:height-buffer} shows the buffer for the omitted primes.
+Define, for integers $\kappa\ge0$,
+\begin{gather*}
+ \mathcal I_j=\bigl\{\kappa:\ 1\le \mathsf rj-(\Gamma_j+\kappa)\le \mathsf rL'+h_j+t_*\Delta\bigr\},
+ \\
+ \phi_j(\kappa)=c^{-y}\ind_{y\ge1},\qquad
+ y=\mathsf rj-(\Gamma_j+\kappa)-\mathsf rL'-h_j-t_*\Delta .
+\end{gather*}
+If $\upsilon_j=0$ the term vanishes, and we put $\mathcal I_j=\emptyset$,
+$\phi_j=0$. For $n\in\mathcal A_s$ let, with $K_j=K(n+j)$ and $d_j=d(n+j)$,
+\[
+ Z(n)=\#\{j\le S:\ K_j\in\mathcal I_j,\ d_j\le N^\theta\},\qquad
+ W(n)=\sum_{j\le S}\phi_j(K_j)\ind_{d_j\le N^\theta}.
+\]
+Let
+$\mathcal X$ be the set of $n\in(N,2N]$ with one of the properties:
+\begin{enumerate}[label=\textup{(x\arabic*)},leftmargin=*]
+\item $n$ is not regular, or $\sum_{j>S}|g(n+j)|B^{-j}\ge\frac14B^{-L}$;
+\item $n$ is regular and some site $j\le S$ is a hit with
+$\omega^+(n+j)>\Delta$;
+\item $n$ is regular and some site $j\le S$ has $K_j\in\mathcal I_j$ and
+$d_j>N^\theta$;
+\item $n$ is regular and the sum of absolute values of the small-site
+terms $j\le S$ with $\omega^+(n+j)>\Delta$ or $d_j>N^\theta$ is at least
+$\frac14B^{-L}$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:zero:det}
+If $n\in\mathcal A_s\setminus\mathcal X$, $Z(n)=0$ and $W(n)<M_0$, then
+$\|B^n\alpha\|<B^{-L}$. If all coefficients are nonnegative, then also
+$\{B^n\alpha\}<B^{-L}$.
+\end{lemma}
+
+\begin{proof}
+Suppose a site $j\le S$ is a hit. By (x2), $\omega^+(n+j)\le\Delta$, so
+$1\le x'\le \mathsf rL'+h_j+t_*\Delta$, that is $K_j\in\mathcal I_j$; by (x3),
+$d_j\le N^\theta$; this contradicts $Z(n)=0$. Every nonzero site
+$j\le S$ is therefore integral or small. Let $j$ be small with $\omega^+(n+j)\le\Delta$ and
+$d_j\le N^\theta$. Then $x'\ge x>\mathsf rL'+h_j$ and, as $Z(n)=0$,
+$K_j\notin\mathcal I_j$; hence $y\ge1$, and the absolute value of the term
+is at most
+$c^{h_j-x}\le c^{h_j-x'+t_*\Delta}=B^{-L'}\phi_j(K_j)$. The sum of their
+absolute values is at most $B^{-L'}W(n)<B^{-L'}M_0=\frac14B^{-L}$.
+The other small sites have total absolute value less than $\frac14B^{-L}$
+by (x4), and the tail has total absolute value less than $\frac14B^{-L}$
+by (x1). After removal of the integral sites the absolute value of the
+remainder is therefore less than $\frac34B^{-L}$. This proves the
+distance assertion. For nonnegative coefficients the remainder is
+nonnegative as well, giving the one-sided assertion.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=12mm,y=9mm,font=\small,
+ axis/.style={-{Stealth[length=1.8mm]}},
+ heightarrow/.style={-{Stealth[length=2mm]},thick}]
+\fill[black!12] (0,1.96) rectangle (5.5,2.24);
+\fill[black!12] (0,-.14) rectangle (7,.14);
+\fill[black!28] (5.5,-.14) rectangle (7,.14);
+\draw[axis] (-1.8,2.1)--(8.5,2.1) node[right] {$x$};
+\draw[axis] (-1.8,0)--(8.5,0) node[right] {$x'$};
+\foreach \y in {0,2.1} {
+ \draw (0,\y-.12)--(0,\y+.12);
+ \node[below=3pt] at (0,\y-.12) {$0$};
+}
+\draw[densely dashed] (5.5,.18)--(5.5,1.92);
+\draw (5.5,1.96)--(5.5,2.24);
+\node[below=3pt] at (5.5,1.96) {$A_j$};
+\draw (7,-.14)--(7,.14);
+\node[below=3pt] at (7,-.14) {$A_j+t_*\Delta$};
+\node at (-.9,2.65) {integer};
+\node at (2.75,2.65) {hit};
+\node at (7,2.65) {small};
+\node at (2.6,-.65) {enlarged hit window};
+\fill (4.3,2.1) circle (1.7pt);
+\fill (6.1,0) circle (1.7pt);
+\draw[heightarrow] (4.3,2.04)--(6.1,.08);
+\node[fill=white,inner sep=2pt] at (4.45,1.06) {$+\sum_i\mathsf t_i\omega_i^+$};
+\draw[<->] (5.5,-.85)--(7,-.85);
+\node[below=2pt] at (6.25,-.85) {buffer $t_*\Delta$};
+\end{tikzpicture}
+\caption{Heights at a regular nonzero site, with $A_j=\mathsf rL'+h_j$ and
+$0\le\omega^+\le\Delta$. Every hit $0<x\le A_j$ lies in the enlarged
+core window $0<x'\le A_j+t_*\Delta$. Excluding that window removes hits;
+the weighted quantity $W$ and the exceptional-set bounds still control
+the sum of the small terms.}
+\label{fig:height-buffer}
+\end{figure}
+
+
+\emph{Step 2: the exceptional set.} We claim
+\begin{equation}\label{zero:exc}
+\begin{gathered}
+ \limsup_{N\to\infty}\frac{|\mathcal X|}N\le\beta_L:=
+ 3\Bigl(L'+\frac{t_*}{\mathsf r}\Delta+6\Bigr)(1+H)(\rho_1+\rho_2),\\
+ \rho_1=\Bigl(\frac{e(1+\log u)}{\Delta+1}\Bigr)^{\Delta+1},\qquad
+ \rho_2=e^{14-k/2}.
+\end{gathered}
+\end{equation}
+
+\emph{One-point bounds.} For all large $N$,
+\begin{equation}\label{zero:onepoint}
+\begin{aligned}
+ \sum_{m\le3N}(1+\hat h(m))\ind_{\omega^+(m)>\Delta}&\le3N(1+H)\rho_1,\\
+ \sum_{m\le3N}(1+\hat h(m))\ind_{d(m)>N^\theta}&\le3N(1+H)\rho_2 .
+\end{aligned}
+\end{equation}
+For the first, a number $m\le3N$ with $\omega^+(m)>\Delta$ is divisible by a
+product $P$ of $\Delta+1$ distinct primes in $(z,3N]$; the number of
+$m\le3N$ divisible by $P$, respectively by $Pq^v$ with $q\le w$, is at most
+$3N/P$, respectively $3N/(Pq^v)$; and
+$\sum_P1/P\le(\sum_{z<p\le3N}1/p)^{\Delta+1}/(\Delta+1)!$ with
+$\sum_{z<p\le3N}1/p\le1+\log u$ and $(\Delta+1)!\ge((\Delta+1)/e)^{\Delta+1}$.
+For the second use $\eta=2/\log z$. Then
+$\ind_{d(m)>N^\theta}\le e^{-k/2}d(m)^\eta$, since
+$N^{\eta\theta}=e^{2\theta u}=e^{k/2}$.
+Expand $d(m)^\eta=\sum_{e\mid d(m)}\prod_{p\mid e}(p^\eta-1)$.
+The primes of $e$ exceed $w$, so counting multiples of $e$ and $eq^v$
+as above gives
+\[
+ \sum_{m\le3N}(1+\hat h(m))d(m)^\eta
+ \le3N(1+H)\exp\Bigl(\sum_{p\le z}\frac{p^\eta-1}p\Bigr)
+ \le3N(1+H)e^{14}.
+\]
+Here convexity gives $p^\eta-1\le(e^2-1)(\log p)/\log z$, and the
+prime-sum calculation at the start of Appendix~\ref{app:imports} gives
+$\sum_{p\le z}(\log p)/p\le2\log z$ for large $z$, bounding the
+exponent by $2(e^2-1)<14$.
+The same counting with weight $1$ proves both bounds in
+\eqref{zero:onepoint} with the factors $1+\hat h(m)$ and $1+H$ omitted.
+
+\emph{Proof of \eqref{zero:exc}.} \emph{(x1).} The number of $n$ with
+$q^{e_q}\mid n+j$ for some $q\le w$, or $p^2\mid n+j$ for some $p>w$, is at
+most $N(\pi(w)w^{-2}+w^{-1})+w+\sqrt{3N}$; with $S=O(\lambda)$ sites and
+$\lambda/w\to0$ the proportion of the non-regular $n$ tends to $0$. For uniform $n\in(N,2N]$ and $|j|\le N$, zero extension and
+Lemma~\ref{lem:active-mean} give
+$\E|g(n+j)|^{\eta_0}\ll N^{-1}\sum_{m\le3N}|g(m)|^{\eta_0}
+\ll e^{\lambda/2}$, since $A(3N)=A(N)+o(1)$.
+Apply Lemma~\ref{transfer:geometric-tails} with $r=0$, $H=S$ and
+$b=B$ to obtain
+\[
+ \E\left(\sum_{j>S}|g(n+j)|B^{-j}\right)^{\eta_0}
+ \ll e^{\lambda/2}B^{-\eta_0S}+o(1)
+ \ll e^{-7\lambda/2}+o(1).
+\]
+Markov at the fixed level $(\tfrac14B^{-L})^{\eta_0}$ makes the
+exceptional proportion tend to zero.
+
+\emph{(x2) to (x4).} Exchange the roles of $n$ and $m=n+j$. For regular
+$n\in\mathcal A_s$, by \eqref{zero:height} the quantities $x$, $x'$, $h_j$ and $y$
+depend on $m$ only up to the term $\mathsf rj$, and $h_j\le1+\hat h(m)$, since
+for $\upsilon_j\ne0$,
+\[
+ \log_c|\upsilon_j|\le\log_cC_0+(\log_cK_*)
+ \left(\sum_{q\in S_0}v_q(m)
+ +\sum_{\substack{q\le w,\ q\notin S_0\\v_q(m)\ge2}}v_q(m)\right)
+ \le\hat h(m);
+\]
+if $\upsilon_j=0$, then $h_j=0$. For a
+fixed $m$, the site is a hit for at most $L'+h_j/\mathsf r+1$ values of $j$, and
+$K\in\mathcal I_j$ holds for at most $L'+(t_*/\mathsf r)\Delta+h_j/\mathsf r+1$ values of $j$,
+because $\mathsf rj$ runs through an interval. So by \eqref{zero:onepoint} the
+proportions of (x2) and (x3) are at most $3(L'+2)(1+H)\rho_1$ and
+$3(L'+\frac{t_*}{\mathsf r}\Delta+2)(1+H)\rho_2$. For fixed $m$ the absolute values of
+the terms at all small sites form a geometric progression with ratio
+$B^{-1}$ and first term at most $c^{-\mathsf rL'-1}$, so their sum is at most
+$B^{-L'}c^{-1}/(1-B^{-1})\le B^{-L'}$. Hence the mean over $n$ of the
+contribution in (x4) is at most $3B^{-L'}(\rho_1+\rho_2)$, and by Markov's
+inequality the proportion of (x4) is at most
+$12B^{-L_0}(\rho_1+\rho_2)\le12(\rho_1+\rho_2)$.
+
+\emph{Step 3: comparison with independent cores.} Under $\P_*$ the
+indicators $\xi_{p,j}$, $p\in\mathcal P$, $1\le j\le S$, are independent
+with mean $1/p$. Define $d_j=\prod_{p:\xi_{p,j}=1}p$,
+$K_{j,i}=\sum_{p\in\mathcal P_i}\xi_{p,j}$ and
+$K_j=\sum_i\mathsf t_iK_{j,i}$, and then $Z,W$ as before.
+The sites are independent. In one site the largest class mass is at least
+$(\lambda-\tfrac12\log\lambda-\log u-O(1))/R$ by
+\eqref{prime:mertens}. Let $K_i$ be that class count and
+$\sigma_i^2=\sum_{p\in\mathcal P\cap\mathcal P_i}(1/p-1/p^2)$,
+so $\sigma_i^2\gg\lambda/R$. Fixing the other class counts, a value
+of $K=\sum_i\mathsf t_iK_i$ requires at most one value of $K_i$.
+Since $|\E e^{i\vartheta K_i}|\le e^{-2\sigma_i^2\vartheta^2/\pi^2}$
+for $|\vartheta|\le\pi$, Fourier inversion gives
+\begin{equation}\label{zero:local}
+ \sup_\kappa\P_*(K=\kappa)\le\sup_v\P_*(K_i=v)
+ \le\frac1{2\pi}\int_{-\pi}^{\pi}e^{-2\sigma_i^2\vartheta^2/\pi^2}\,d\vartheta
+ \le\frac1{\sigma_i}\ll\sqrt{R/\lambda}.
+\end{equation}
+
+\begin{lemma}\label{lem:zero:laws}
+Let $N$ be large, $s\bmod Q$, $1\le m\le2k$, $1\le j_1<\dots<j_m\le S$, and
+let $F$ be a function of $(d_{j_1},\dots,d_{j_m})$ with values in $[0,1]$
+that vanishes unless every $d_{j_i}\le N^\theta$. Then, uniformly in $s$,
+\[
+ |\E_sF-\E_*F|\le\varepsilon_1\E_*F+r_N,\qquad
+ r_N=\frac{8k^2}w+N^{-1/5},\qquad S^{2k+1}r_N\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+We first compare exact core probabilities with independent residue
+classes. We then replace each prime's mutually exclusive incidence
+vector by independent Bernoulli entries.
+
+For this proof let $\P_\circ$ use independent uniform residues $V_p$ modulo
+$p$, with $\xi_{p,j}=\ind_{p\mid V_p+j}$. Fix squarefree cores
+$\mathbf d=(d_1,\dots,d_m)$ from $\mathcal P$, each at most $N^\theta$.
+Since $p>w>S$, a prime divides at most one of the $n+j_i$; non-coprime
+tuples are impossible under $\P_s$ and $\P_\circ$. Otherwise
+$D^*=\prod_i d_i\le N^{m\theta}\le N^{1/2}$, and the event of these exact
+cores specifies one residue class modulo $D^*$ and avoids the $m$ offsets
+for every prime in $\mathcal Q=\{p\in\mathcal P:p\nmid D^*\}$. On the
+progression modulo $QD^*$, Lemma~\ref{lem:sieve} with even degree $60k$ gives its count as
+\[
+ \left(\frac{N}{QD^*}+\vartheta\right)V
+ (1+\tfrac12\vartheta'\varepsilon_1)
+ +\vartheta''N^{1/4}(\log N)^{2k+1},\qquad
+ V=\prod_{p\in\mathcal Q}(1-m/p).
+\]
+Here the error factors $\vartheta$, $\vartheta'$ and $\vartheta''$
+have absolute value at most $1$ and may change at each occurrence.
+The $\P_\circ$-probability is $V/D^*$. Divide by
+$|\mathcal A_s|=N/Q+O(1)$ and use $Q=N^{o(1)}$; the probability
+under $\P_s$ is $(1+\vartheta\varepsilon_1)V/D^*+O(N^{-0.71})$.
+There are at most $N^{m\theta}\le N^{1/2}$ core tuples, so
+$|\E_sF-\E_\circ F|\le\varepsilon_1\E_\circ F+N^{-1/5}$ for large $N$.
+For a single prime, the row at the $m$ selected sites is zero or a unit
+vector under $\P_\circ$; its total variation distance from $m$ independent
+Bernoulli indicators is at most $m^2/p^2$. Independent coupling over primes
+gives $\TV(\P_\circ,\P_*)\le m^2/w$. Thus
+\[
+ |\E_sF-\E_*F|\le\varepsilon_1\E_*F+(1+\varepsilon_1)m^2/w+N^{-1/5}.
+\]
+Use $\varepsilon_1\le1$, $m\le2k$, and $\lambda^a/w\to0$ for every fixed
+$a$, with $S=O(\lambda)$ and fixed $k$.
+\end{proof}
+
+\emph{Step 4: no hit on a residue class.} For $s\bmod Q$ put
+\begin{gather*}
+ p_j=\P_*(K\in\mathcal I_j),\qquad
+ \tilde p_j=\P_*(K_j\in\mathcal I_j,\ d_j\le N^\theta)\le p_j,\\
+ \Upsilon(s)=\sum_{j\le S}p_j,\qquad
+ \Phi(s)=\sum_{j\le S}\E_*\phi_j(K),\qquad\Pi(s)=\prod_{j\le S}(1-\tilde p_j).
+\end{gather*}
+
+\begin{lemma}\label{lem:zero:class}
+Let $\Upsilon(s)\le k/10$ and $\tilde p_j\le\frac14$ for all $j$.
+Then, with an $o(1)$ that tends to $0$ as $N\to\infty$ uniformly in $s$,
+\begin{multline*}
+ \P_s\bigl(Z=0,\ W<M_0\bigr)\ge\Pi(s)\Bigl(1-\frac{4\Phi(s)}{3M_0}\Bigr)\\
+ -\Bigl(1+\frac{\Phi(s)}{M_0}\Bigr)\bigl(2e^{-(2k-2)}+2\varepsilon_1e^{k/10}\bigr)
+ -o(1).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Bonferroni bounds control the no-hit event; the same expansion with
+one inserted weight controls the remaining tail.
+
+Let $H_j=\{K_j\in\mathcal I_j,\ d_j\le N^\theta\}$ and
+$V_j=\phi_j(K_j)\ind_{d_j\le N^\theta}$. Then $Z=\sum_j\ind_{H_j}$,
+$W=\sum_jV_j$, and $V_j>0$ implies $H_j^c$. Under $\P_*$ the sites are
+independent. Write
+$S_m^*=\sum_{j_1<\dots<j_m}\P_*(H_{j_1}\cap\dots\cap H_{j_m})$; then
+$S_m^*\le\Upsilon(s)^m/m!$. Apply the lower Bonferroni bound through
+order $2k-1$ and Lemma~\ref{lem:zero:laws} to each term. All additive
+errors total $O(S^{2k}r_N)=o(1)$, while the relative errors total at most
+$\varepsilon_1e^{k/10}$. Since
+$S_{2k}^*\le(e/20)^{2k}\le e^{-2k}$, this gives
+\begin{equation}\label{zero:nohit}
+ \P_s(Z=0)\ge\Pi(s)-2e^{-2k}-2\varepsilon_1e^{k/10}-o(1).
+\end{equation}
+For the weights put $q=2k-2$ and $Z_{(j)}=\sum_{i\ne j}\ind_{H_i}$.
+The upper Bonferroni bound gives
+\[
+ V_j\ind_{Z=0}\le V_j\sum_{m=0}^{q}(-1)^m\binom{Z_{(j)}}m.
+\]
+Every term depends on at most $q+1\le2k$ cores and satisfies the support
+condition of Lemma~\ref{lem:zero:laws}. Under $\P_*$ its expectation
+factors into $\hat\phi_j=\E_*V_j$ and the corresponding event probability
+at the other sites. The upper Bonferroni remainder is at most the
+$q$-th elementary symmetric sum, bounded by
+$(ek/(10q))^q\le e^{-q}$,
+since $q=2k-2\ge k$ and $e^2<10$. Consequently
+\[
+ \E_s[V_j\ind_{Z=0}]\le
+ \hat\phi_j\prod_{i\ne j}(1-\tilde p_i)
+ +\hat\phi_j\bigl(2e^{-q}+2\varepsilon_1e^{k/10}\bigr)
+ +O(S^{2k}r_N).
+\]
+Sum over $j$, use $1-\tilde p_j\ge3/4$,
+$\sum_j\hat\phi_j\le\Phi(s)$ and $S^{2k+1}r_N=o(1)$, to obtain
+\[
+ \E_s[W\ind_{Z=0}]\le\Phi(s)\bigl(\tfrac43\Pi(s)+2e^{-(2k-2)}
+ +2\varepsilon_1e^{k/10}\bigr)+o(1).
+\]
+Finally $\P_s(Z=0,W<M_0)\ge\P_s(Z=0)-\E_s[W\ind_{Z=0}]/M_0$.
+\end{proof}
+
+\emph{Step 5: averages over the residue classes.} Let $s$ be uniform
+modulo $Q$, and write $\P_{\rm res},\E_{\rm res}$ for this outer law
+and expectation. The notation $\P_s,\E_s$ continues to refer to
+$n$ uniform on the fixed class $\mathcal A_s$.
+For each fixed $j$ the residue $b=s+j$ has the same uniform law, and the
+valuations $v'_q(b)$, $q\le w$, are independent with
+$\P_{\rm res}(v'_q(b)\ge v)\le q^{-v}$.
+
+\emph{(a)} Let $D_w=\P_{\rm res}(\upsilon(b)\ne0)$. The omitted local
+factors at valuations $0$ and $1$ outside $S_0$ are nonzero, so this is
+exactly $D_w$ of Lemma~\ref{lem:zero:support}. Hence
+$D_w=\delta(g)+O(1/w)$. We have
+$\E_{\rm res}\Upsilon(s)\le\bar\Upsilon_N$, where
+\[
+ \bar\Upsilon_N:=D_w\left(L'+\frac{t_*}{\mathsf r}\Delta\right)
+                   +\frac{1+H}{\mathsf r}+1=O(L).
+\]
+Indeed, rename $b=s+j$ separately in each summand of the average.
+The empty-set convention at a zero coefficient then gives the exact identity
+\[
+ \E_{\rm res}\Upsilon(s)=\E_{\rm res}\E_K\,\ind_{\upsilon(b)\ne0}
+ \#\bigl\{j\le S:\ 1\le \mathsf rj-(\Gamma(b)+K)
+                    \le \mathsf rL'+h(b)+t_*\Delta\bigr\}.
+\]
+The interval count is at most
+$L'+(t_*/\mathsf r)\Delta+h(b)/\mathsf r+1$. Retain the support indicator on its first two
+terms and use $\E_{\rm res}h(b)\le1+H$ for the remainder. No independence of the
+support indicator and $h(b)$ or $\Gamma(b)$ is required. For fixed $L$,
+\[
+ \bar\Upsilon_N\longrightarrow
+ \bar\Upsilon:=\delta(g)\left(L'+\frac{t_*}{\mathsf r}\Delta\right)
+                         +\frac{1+H}{\mathsf r}+1.
+\]
+
+\emph{(b)} $\E_{\rm res}\Phi(s)\le1$: for fixed $b$ and $K$ the positive values of
+$y$ form part of a progression with difference $\mathsf r$, so
+$\sum_jc^{-y}\ind_{y\ge1}\le c^{-1}/(1-B^{-1})\le1$.
+
+\emph{(c)} $\P_{\rm res}(\max_{j\le S}h_j>\lambda^{1/4})\to0$.
+Since $K_*^{\eta_0/2}=\sqrt{3/2}\le\sqrt2$, the local growth bounds give
+\[
+ \begin{aligned}
+ \E_{\rm res}c^{\eta_0h(b)/2}
+ &\le cC_0^{\eta_0/2}
+   \prod_{q\in S_0}(1-\sqrt2/q)^{-1}
+   \prod_{q\notin S_0}\left(1+\sum_{v\ge2}(\sqrt2/q)^v\right)\\
+ &\le cC_0^{\eta_0/2}e^4
+        \prod_{q\in S_0}(1-\sqrt2/q)^{-1}=:C_h<\infty.
+ \end{aligned}
+\]
+For the last product over nonexceptional primes, the $q=2$ geometric
+sum is less than $2$, while the sum over integers $q\ge3$ is at most
+$4\sum_{q\ge3}q^{-2}<2$. The exceptional product is finite and every
+$q\ge2$ exceeds $\sqrt2$. Markov and a union bound over $S=O(\lambda)$
+sites prove the claim. The constants and the required scale may depend
+on the fixed coefficient sequence.
+
+Let $\cG$ be the set of $s$ with $\Upsilon(s)\le k/10$,
+$\Phi(s)\le5/\delta$ and $\max_jh_j\le\lambda^{1/4}$.
+For all sufficiently large $L$, (a), $D_w\le1$, and Markov give
+$\P_{\rm res}(\Upsilon(s)>k/10)\le10\bar\Upsilon_N/k\le\delta/5$.
+Together with (b) and (c), this gives
+$\P_{\rm res}(s\notin\cG)\le\delta/2$ for large $N$. For
+$s\in\cG$, $|\mathcal I_j|\le \mathsf rL'+t_*\Delta+\lambda^{1/4}+1$, so by
+\eqref{zero:local}
+$\max_j\tilde p_j\le\max_jp_j\ll_R\lambda^{-1/4}\to0$, and
+$\Pi(s)\ge\exp(-(1+o(1))\Upsilon(s))$. Moreover
+$\Phi(s)/M_0\le20B^{-L_0}/\delta\le\frac12$. Lemma~\ref{lem:zero:class}
+therefore gives, uniformly for $s\in\cG$,
+\[
+ \P_s(Z=0,\ W<M_0)\ge\tfrac13e^{-(1+o(1))\Upsilon(s)}-\eta_L-o(1),\qquad
+ \eta_L=3e^{-(2k-2)}+3\varepsilon_1e^{k/10} .
+\]
+
+\emph{Step 6: conclusion.} By Lemma~\ref{lem:zero:det},
+$|\mathcal A_s|=(1+o(1))N/Q$, Jensen's inequality for the convex function
+$e^{-x}$ under the law of $s$ conditioned on $\cG$, and
+$\E_{\rm res}[\Upsilon\mid\cG]\le\bar\Upsilon_N/(1-\delta/2)
+\le(1+\delta)\bar\Upsilon_N$,
+\begin{multline*}
+ \frac1N\#\{N<n\le2N:\|B^n\alpha\|<B^{-L}\}\\ \ge
+ (1-o(1))\,\tfrac13\bigl(1-\tfrac\delta2\bigr)
+ e^{-(1+o(1))(1+\delta)\bar\Upsilon_N}-\eta_L-\frac{|\mathcal X|}N-o(1).
+\end{multline*}
+Let $N\to\infty$, use \eqref{zero:exc} and
+$\bar\Upsilon_N\to\bar\Upsilon$: the lower limit is at least
+$\frac14e^{-(1+\delta)\bar\Upsilon}-\eta_L-\beta_L$. Now
+\[
+ (1+\delta)\bar\Upsilon
+ \le\delta(g)(1+\epsilon/8)^2L+C
+ \le(\delta(g)+\epsilon/3)L+C,
+\]
+where $C$ is independent of $L$. The last inequality uses only
+$\delta(g)\le1$ and $0<\epsilon<1$. Since $k=L^2$ and
+$\varepsilon_1\le e^{-100k}$, we have $\eta_L\le6e^{-7L}$ for large $L$.
+Also $\rho_2=e^{14-L^2/2}\le e^{-125L}$ for $L\ge251$.
+Finally, $u=L^4$ and $\Delta+1\ge\epsilon \mathsf rL/(8t_*)$ give
+$\rho_1\le\exp\bigl(-\frac{\epsilon \mathsf rL}{8t_*}
+\log\frac{\epsilon \mathsf rL}{40et_*\log L}\bigr)\le e^{-3L}$ for large $L$. Hence
+the lower limit is at least $e^{-(\delta(g)+\epsilon)L}$ for all
+$L\ge L_\epsilon$: the errors are $O(L)e^{-3L}$, whereas the main term
+is a fixed positive multiple of $e^{-(\delta(g)+\epsilon/3)L}$.
+For nonnegative coefficients Lemma~\ref{lem:zero:det} gives the same
+calculation for the one-sided zero-block event. Finally, the assertion
+for any $\epsilon\ge1$ follows from the assertion for a smaller positive
+$\epsilon$. \qed
+
+\begin{remark}\label{rem:zero}
+The support density enters through the averaged interval count in
+Step~5.
+\end{remark}
+
+
+\subsection{The Pisot orbit verification}\label{app:pisot-verification}
+The targets have one expanding direction and a uniformly contracting
+past. We first specify their geometry and then verify the common frame.
+Use the matrix and projections of Section~\ref{sec:pisot}.
+
+Choose an integer $J$ with $(1+\|\Phi\|_\infty)/J<1/4$, using the maximum
+norm and its induced matrix norm. For $\theta\in\Theta=[0,1/J)^q$ let
+$\mathcal P_\theta$ be the translated partition into half-open cubes of
+side $1/J$ and $\mathcal P_\theta^{(r)}=\bigvee_{0\le k<r}T_\Phi^{-k}\mathcal
+P_\theta$. Integrate over $\Theta$ with normalized Lebesgue measure.
+Lemmas~\ref{lem:bilateral} and \ref{lem:cubes} give (M1)--(M3).
+\begin{enumerate}[label=\textup{(M\arabic*)},leftmargin=*]
+\item the bilateral identity, for every $m\ge0$,
+\[
+ \Phi^mx_u\equiv\sum_{j\ge1}u(m+j)\beta^{-j}e_u
+ -\sum_{j=0}^{m-1}u(m-j)\Phi^jP_sv\pmod{\Z^q};
+\]
+\item $|\mathcal P_\theta^{(r)}|\le K_r:=C_A(qr+1)^q2^{rh}$ for all $r\ge1$
+and $\theta$;
+\item the perturbation inequality: if $X_d$ and $\Delta_d$, $d\in\cD$,
+are random points of $\mathbb R^q$ and $0\le e\le1/(2J)$ satisfies
+$\E\|\Phi^k\Delta_d\|_1\le e$ for every $d$ and $k<\ell$, put
+\[
+ A_\theta=(\mathcal P_\theta^{(\ell)}(X_d))_d,\qquad
+ B_\theta=(\mathcal P_\theta^{(\ell)}(X_d+\Delta_d))_d.
+\]
+Then, in both directions,
+\[
+ \int_\Theta H(A_\theta\mid B_\theta)\,d\theta
+ \le M\ell\{h_2(Je)+qJe\log_2J\},
+\]
+and the same bound holds with $A_\theta,B_\theta$ interchanged.
+\end{enumerate}
+
+\begin{lemma}[Targets]\label{lem:targets}
+There are $C_T,\gp_\Phi>0$, depending on $\Phi,v,J$ only, such that
+for all $\theta$, all integers $\ell\ge1$, all atoms $A$ of
+$\mathcal P_\theta^{(\ell)}$ and all $\Sigma\in\mathbb R^q$ the set
+\[
+ \{T\in\mathbb R:\ \Sigma+Te_u\in A+\mathbb Z^q\}
+\]
+is contained in a countable union of closed intervals of length at most
+$C_T\beta^{-\ell}$, any two at distance at least $\gp_\Phi$.
+\end{lemma}
+
+\begin{proof}
+Let $C_k\subset\mathbb R^q$, $0\le k<\ell$, be half-open cube lifts of
+the successive cube labels of $A$. For $z\in\mathbb Z^q$ put
+$I_z=\{T:\Sigma+Te_u\in C_0+z\}$ and let $E_z$ be the part of the target
+set in $I_z$. Each $I_z$ is a possibly empty bounded interval. If
+$T\in I_z$, $T'\in I_{z'}$ and $z\ne z'$, then
+$|T-T'|\,\|e_u\|_\infty>1-1/J$. Thus their closures have mutual distance at least
+$\gp_\Phi:=(1-1/J)/\|e_u\|_\infty$.
+
+For $T,T'\in E_z$, choose $n_k\in\mathbb Z^q$ such that
+$r_k=\Phi^k((T-T')e_u)-n_k$ is the difference of lifts into $C_k$.
+Then $\|r_k\|_\infty<1/J$ and $n_0=0$. The integer vector
+$n_{k+1}-\Phi n_k=\Phi r_k-r_{k+1}$ has norm less than
+$(1+\|\Phi\|_\infty)/J<1$, so every $n_k=0$. Hence
+$|T-T'|\le\beta^{1-\ell}/(J\|e_u\|_\infty)$.
+For each nonempty $E_z$ take its closed interval hull. It is contained
+in the closure of $I_z$, so these hulls retain the displayed separation,
+and their lengths are at most $C_T\beta^{-\ell}$ with
+$C_T=\beta/(J\|e_u\|_\infty)$. The index set is countable.
+\end{proof}
+
+Lemma~\ref{lem:mme} turns full itinerary entropy into uniform distribution.
+
+
+
+
+Greedy digits are generated by $T_\beta(x)=\{\beta x\}$ on $[0,1)$.
+This orbit differs from the powers in part~\textup{(ii)}: for nonintegral
+$\beta$, $T_\beta^2(\beta^{-1})=0$, whereas
+$\{\beta^2\beta^{-1}\}=\{\beta\}\ne0$.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:J}]
+The contracting past is an outer shift; all entropy comes from the
+forward exchange construction. Put $\lambda=A(Y)$, use the common
+sample with $\eta_0=\log(3/2)/\log K_*$, and set
+\[
+ c_\Phi=\min(\log\beta,-\log\rho_\Phi),\quad
+ H=\left\lceil\frac{4\lambda}{\eta_0c_\Phi}\right\rceil,\quad
+ L'=\ell+H,\quad
+ \mathcal T=\Z\cap[-(H+1)D,D(\ell+H+1)].
+\]
+Here $H=O_{\Phi,u}(\lambda)=o(\ell)$, $|\mathcal T|\le\lambda^3$,
+$\operatorname{diam}\mathcal T<\lambda^{12}$ and
+$\mathcal T\subset[-\sqrt N,\sqrt N]$ for large $Y$.
+Also $|\mathcal T|\le D(\ell+2H+2)+1=O(M\ell)$, which is the
+size bound needed for the remainder entropy.
+The active window still has mean $\mu=\lambda+O(\nu)$.
+Lemma~\ref{lem:active-mean}, the at most $d$ preimages of $m_d$, and
+$\mu_N(\{n\})\le2/N$ give
+\[
+ \E_{\mu_N}|u(m_d+j)|^{\eta_0}\ll_u De^{\lambda/2}
+ \qquad(|j|\le N),\qquad
+ De^{\lambda/2}(\beta^{-\eta_0H}+\rho_\Phi^{\eta_0H})
+ \ll De^{-7\lambda/2}=o(1).
+\]
+Thus Lemma~\ref{lem:truncation} gives recovery cost $o(M\ell)$.
+Lemmas~\ref{lem:active-structure}, \ref{lem:Frest} and \ref{lem:model},
+applied to $\mathcal T$, give the same coefficient decomposition,
+remainder entropy $o(M\ell)$ and coupling error $4\lambda^{-4}$ as
+in the forward model. All retained backward arguments are positive.
+At a rough site satisfying (Q), the multiplier is
+$C_*\prod_i a_i^{V_{t,i}}$.
+Choose a class of largest window mass as pivot, so $\mu_1\ge\mu/R$.
+Every $\alpha_0=\log_{a_1}\beta$ is irrational: a relation
+$\beta^v=a_1^u$, $u,v\ge1$, would give $z^v=a_1^u$ at a conjugate
+$|z|<1$. It has finite type by \eqref{X:type}; the finitely many
+choices have uniform constants.
+
+Define the model point by replacing all class counts in both sums
+of the bilateral truncation by their Poisson counterparts. Condition
+on the cell multisets and every outer count, including all backward
+counts and forward nonmembers. The remaining point has the form
+$\Sigma_d+U_d^{\rm c}e_u$, where $U_d^{\rm c}$ is the sum of the forward
+member contributions and $\Sigma_d$ is now fixed.
+Lemma~\ref{lem:targets} gives scalar targets for $U_d^{\rm c}$;
+division by $C_*$ scales their lengths and gaps by $1/|C_*|$ and
+reflects them if necessary. The conditional assignment proof of
+\eqref{X:atom} applies to these targets, uniformly in $\Sigma_d$,
+$\theta$ and the outer counts. Multiplication over rows and removal
+of the outer conditioning give (i) with
+$G_s(w,e)=\sum_dP_d(e)\log_2(1/\vartheta)$.
+By \eqref{X:gain} and Lemma~\ref{lem:coverage},
+\[
+ \frac1{L^*}\sum_s\E_{N,s}G_s(W,\eta^*)
+ \ge(1-o(1))M\ell\alpha_0\log_2a
+ =(1-o(1))M\ell\log_2\beta.
+\]
+This is condition (ii). The alphabet bound (M2) has
+$\log_2K_r=r\log_2\beta+O_{\Phi,v}(\log(r+1))$.
+Proposition~\ref{prop:frame} and Lemma~\ref{lem:mme}(i) now prove
+uniform distribution. Only forward iterates of $T_\Phi$ were used,
+so unimodularity is unnecessary.
+\end{proof}
+
+\input{sections/pisot_word_rates}
+
+\subsection{The active-prime converse}\label{app:active-prime-converse}
+We prove the assertion of Paragraph~\ref{par:active-prime-sharpness}.
+Indeed, put $h=\mu_{\rm Mob}*g$ and
+$\eta=\log(3/2)/\log K_*$. The function $h/C_*$ is multiplicative.
+Outside $S_0$ its local values are $G_p(j)-G_p(j-1)$; the value at
+$p$ is $\sum_i(a_i-1)\ind_{p\in\mathcal P_i}$. For $j\ge2$ the
+$\eta$-power of the local difference is $O((3/2)^j)$.
+The finitely many exceptional Euler factors are finite because
+$3/2<2$, and the non-exceptional factors of degree at least two are
+$1+O(p^{-2})$. Hence
+\[
+ \sum_{d\ge1}\frac{|h(d)|^\eta}{d}<\infty.
+\]
+The integer-valued functions
+$g_R(n)=\sum_{d\mid n,\,d\le R}h(d)$ are periodic and satisfy
+\[
+ \frac1X\sum_{n\le X}|g(n)-g_R(n)|^\eta
+ \le t_R:=\sum_{d>R}\frac{|h(d)|^\eta}{d}\longrightarrow0.
+\]
+Lemma~\ref{transfer:periodic-approximation} excludes a Haar-generic
+orbit. Lemma~\ref{lem:mme}(ii), or the power-orbit criterion in an
+integer base, excludes the corresponding scalar normality.
+
+
+\subsection{Additive coefficients}\label{app:additive-pisot}
+\begin{proof}[Proof of Theorem~\ref{thm:addpisot}]
+After identifying the torus orbit, we remove prime-power increments by
+periodic approximation; this also proves necessity. For sufficiency,
+we scale the model by the active-prime sum and retain a class of primes
+with one fixed nonzero value of $f(p)$.
+
+Let $\Phi$ be the companion matrix of the minimal polynomial of $\beta$,
+with ones on its superdiagonal. For $w(z)=(1,z,\ldots,z^{q-1})^T$ we have
+$\Phi w(z)=zw(z)$ at every conjugate $z$. The trace vector
+$v=\sum_z w(z)$ is integral and $P_uv=w(\beta)$. Thus the vector in (ii)
+is the orbit of $x_f$. Lemma~\ref{lem:mme}(ii) gives
+(ii)$\Leftrightarrow$(iii). If $\alpha\in\mathbb Q(\beta)$, take
+$a\ge1$ integral with $a\alpha$ an algebraic integer. The integer
+$\operatorname{Tr}(a\alpha\beta^m)$ differs from $a\alpha\beta^m$ by
+$o(1)$, contradicting (ii). The example follows on expanding the geometric
+series, with $f(n)=\sum_{p\in\mathcal A,\ p\mid n}1$.
+
+\emph{Removing prime powers.} For
+$e(n)=\sum_{a\mid n}c_a$ with $c_a\in\Z$ and
+$\sum_a|c_a|/a<\infty$, the truncation
+$e_Q(n)=\sum_{a\mid n,\,a\le Q}c_a$ is periodic and
+\[
+ \frac1X\sum_{n\le X}|e(n)-e_Q(n)|
+ \le\eta_Q:=\sum_{a>Q}\frac{|c_a|}{a}\longrightarrow0.
+\]
+Lemma~\ref{transfer:periodic-approximation} shows that addition of
+$x_e$ preserves Haar genericity in both directions and that its own
+orbit is not Haar-generic. Put $F(n)=\sum_{p\mid n}f(p)$.
+For $e=f-F$, the only nonzero increments are
+$c_{p^j}=f(p^j)-f(p^{j-1})$, $j\ge2$, whose reciprocal-weighted
+absolute sum is $O_C(\sum_p p^{-2})<\infty$.
+If (i) fails, the prime increments also have finite sum, because
+$|f(p)|\le C$; the same lemma then excludes (ii) for $f$ itself.
+For sufficiency it remains to treat $F$.
+
+\emph{Scaling by the active primes.} Let $Y\to\infty$ and put
+\[
+ A=2+\sum_{p\le Y:\, f(p)\ne0}p^{-1},\qquad \nu=\log A,\qquad
+ D=\lfloor e^{\sqrt\nu}\rfloor,\qquad \ell=\lceil\nu^2\rceil .
+\]
+Use the sample $N=DY$, $s\bmod L^*$, $d\in\cD$ of Appendix~\ref{app:normality-frame}.
+Use Lemma~\ref{lem:truncation} with $\eta_0=1$ and
+\[
+ H=\left\lceil\frac{3\nu}{\min(\log\beta,-\log\rho_\Phi)}\right\rceil.
+\]
+For $|j|\le N$ the $\mu_N$-mean of $|F(m_d+j)|$, with $F=0$ at
+nonpositive arguments, is $O_C(DA)$: each argument has probability at
+most $2D/N$, and
+\[
+ \sum_{n\le4N}|F(n)|
+ \le4CN\sum_{p\le4N:\,f(p)\ne0}p^{-1}=O_C(NA)
+\]
+by \eqref{prime:mertens}. The function $F$ has polynomial growth, and
+$DA(\beta^{-H}+\rho_\Phi^H)\ll\exp(-2\nu+\sqrt\nu)\to0$.
+Thus the common truncation has recovery cost $o(M\ell)$.
+
+Use the integer offsets
+$\mathcal T=\Z\cap[-(H+1)D,D(\ell+H+1)]$.
+They number $O(D\ell)\le A^3$ and have diameter less than $A^{12}$
+for large $Y$. For every nonzero value $b$ of $f$ on primes put
+\[
+ \mathcal P'_b=\{p\in\mathcal P(A,N):f(p)=b\},\qquad
+ Z_{t,b}=\sum_{p\in\mathcal P'_b}\ind_{p\mid n+t},\qquad
+ \mu_b=\sum_{p\in\mathcal P'_b}\frac1p.
+\]
+Since $A\le2\log\log N$, $L^*\le N^{1/8}$ and the modelled primes
+exceed $D$, Lemma~\ref{lem:model} with $\xi=A$ and $Q=L^*$ couples
+these counts to independent $Z^*_{t,b}\sim\mathrm{Pois}(\mu_b)$ with
+mismatch at most $4A^{-4}$, uniformly in $s$.
+For large $Y$ the prime window lies below $Y$. The omitted primes up to
+$Y$ have reciprocal sum at most
+$4\nu+\log(12\nu)+C=O(1+\nu)$, so
+$\sum_b\mu_b=A-O(1+\nu)$. Hence a value $b\ne0$ with largest $\mu_b$
+has $\mu:=\mu_b\asymp_C A$, even for arbitrarily slow divergence,
+since there are at most $2\lfloor C\rfloor$ values.
+
+At $t=t_d+dj$ the contribution of $p\le D$ to $F(m_d+j)$ is fixed by
+$s$, since $p\mid m_d+j$ exactly when $p^{v_p(d)+1}\mid s+t$.
+For $p>D$ the divisibility test is $p\mid n+t$, independently of $d$.
+Thus the coefficient is a known integer plus $\sum_{b'}b'Z_{t,b'}+W_t$,
+where $W_t$ sums $f(p)$ over primes $p>D$ outside $\mathcal P(A,N)$ dividing $n+t$.
+Uniformly in $s,t$, $\E_{N,s}|W_t|\ll_C1+\nu$: sum $1/p+2L^*/N$
+up to $\sqrt{3N}$ over the two omitted ranges, using Mertens, and allow
+one prime above $\sqrt{3N}$. By (E1) and \eqref{read:average}, the joint
+remainder $W$ at the read offsets has average entropy over $s$ at most
+$O_C(|\mathcal T|\rho_{\rm div}(D)\log(2+\nu))=o(M\ell)$.
+
+\emph{One count per pivot.} Put
+\[
+ T=\lceil\nu\sqrt\mu\rceil,\qquad L_0=\lceil\nu^{9/10}\rceil,
+ \qquad k=\lceil\log_\beta T\rceil+L_0.
+\]
+For each $d$ partition $[k,\ell-k]\cap\Z$ into full blocks of $k+L_0$
+consecutive positions and a leftover. In the last $L_0$ positions of each
+full block choose the first rough site among
+\S\ref{ssec:unshared}, when it exists. By Lemmas~\ref{lem:unshared}
+and \ref{lem:chain} this site is unshared, and the probability over $s$
+of missing a block is $o(1)$, since $\varrho L_0\to\infty$.
+Keep it when $|Z^*_{t,b}-\mu|\le T$, an event of probability
+$1-O(\nu^{-2})$ by Chebyshev. If $P$ is the total number kept, then
+\[
+ \E_{s,Z^*}P\ge(1-o(1))\frac{M\ell}{k+L_0},
+\]
+since $k=O(\nu)=o(\ell)$ and $L_0=o(k)$.
+
+For a fixed remainder pattern reveal the central-event indicators at
+these candidates and every model count except the retained ones; call
+this information $\eta$. Given $\eta$, the retained counts are independent
+Poisson variables conditioned on the central event. Each has maximum
+atom at most $\vartheta=C_0/\sqrt\mu$ by
+Lemma~\ref{lem:poissonmass}. At position $j$ its contribution along $e_u$
+is $bZ^*_{t,b}\beta^{-j}$. Move its smallest possible value into the fixed
+shift. The remaining contribution is nonnegative, has range width at most
+$2CT\beta^{-j}$, and has lattice spacing at least $\beta^{-j}$.
+
+Successive pivots of the same dilation are more than $k$ positions apart.
+The width of all later pivots, divided by the current lattice spacing, is
+at most
+\[
+ \frac{2CT\beta^{-k}}{1-\beta^{-1}}
+ \le\frac{2C\beta^{-L_0}}{1-\beta^{-1}}\longrightarrow0.
+\]
+The current width is at most $2CT\beta^{-k}\to0$, since $j\ge k$.
+Also, because $j\le\ell-k$, the target interval width divided by the
+current spacing is at most $C_T\beta^{-k}\to0$.
+Thus, for large $Y$, the current range is at most $\gp_\Phi/2$, the later
+width at most $\gp_\Phi/4$, and a one-step test interval of
+Lemma~\ref{lem:tower} contains at most one lattice value.
+Lemma~\ref{lem:targets} supplies its target intervals. Unshared sites
+belong to just one dilation, so the conditional joint itinerary atom has
+probability at most $\vartheta^P$.
+
+With $h=\log_2\beta$,
+\[
+ \log_2(1/\vartheta)=\tfrac12\log_2\mu-O(1)
+ =(1-o(1))(k+L_0)h.
+\]
+Hence conditions (i) and (ii) of Proposition~\ref{prop:frame} hold with
+$G_s(w,e)=P(e)\log_2(1/\vartheta)$. The model and remainder bounds above,
+and Lemma~\ref{lem:truncation}, give the other hypotheses and imply (ii)
+of the theorem.
+\end{proof}
+\subsection{Periodic factors}\label{app:addpisot-twist}
+\begin{proof}[Proof of Theorem~\ref{thm:addpisot-twist}]
+Lemma~\ref{lem:mme}(ii) gives (ii)$\Leftrightarrow$(iii), and the
+trace argument in the proof of Theorem~\ref{thm:addpisot} excludes
+$\alpha\in\mathbb Q(\beta)$ under (ii). Write
+$F(n)=\sum_{p\mid n}f(p)$ and $\|\chi\|=\max|\chi|$.
+
+\emph{Periodic approximation.} Let $(c'_a)$ be thin and
+$e'(n)=\sum_{a\mid n}c'_a$. The part of $\chi e'$ with $a\le Q$ is an
+integer-valued periodic sequence, and
+$\sum_{n\le X}|\chi(n)e'_{>Q}(n)|\le\|\chi\|X\sum_{a>Q}|c'_a|/a$;
+the periodic sequence $\pi$ approximates itself. By
+Lemma~\ref{transfer:periodic-approximation}, adding $x_{\chi e'}$,
+$x_e$ or $x_\pi$ preserves Haar genericity in both directions.
+With $e'=f-F$, which is thin as in the step ``Removing prime powers''
+of the proof of Theorem~\ref{thm:addpisot}, the orbit of
+$x_{\chi f+e+\pi}$ is Haar-generic if and only if that of
+$x_{\chi F}$ is. If (i) fails, then $F$ itself is thin, with
+$c'_p=f(p)$; the sum of the periodic approximants of
+$\chi(f-F)$, $\chi F$, $e$ and $\pi$ approximates the whole
+coefficient sequence, and the same lemma excludes (ii), for every
+periodic $\chi$.
+
+\emph{Sufficiency.} Assume (i), and follow the proof of
+Theorem~\ref{thm:addpisot} for $u=\chi F$, with the same parameters,
+sample, offsets, classes $\mathcal P'_b$, model and candidates;
+$|u|\le\|\chi\|\,|F|$ gives the common truncation. Two points change.
+
+\emph{The factor is part of the remainder.} For $n\in I_{N,s}$ put
+$s'=n\bmod k_0L^*$. If $t=t_d+dj$ is an offset of $d$, at a forward
+or a backward position $j$, then $d\mid s'+t$ and
+$m_d+j\equiv(s'+t)/d\pmod{k_0}$, because $d\mid L^*$. Given $s$, the
+lift $s'$ takes at most $k_0$ values. Hence
+$H_{N,s}(W,s')\le H_{N,s}(W)+\log_2k_0$, and the average entropy of
+the remainder $W'=(W,s')$ is still $o(M\ell)$. For a fixed pattern
+$w'=((w_t)_t,s')$ put
+\[
+ C_{d,j}(\zeta,w')=\chi\Bigl(\frac{s'+t}{d}\Bigr)
+ \Bigl(a_{d,t}+\sum_{b'}b'\zeta_{t,b'}+w_t\Bigr),
+\]
+where $a_{d,t}$ is the known integer of that proof, the contribution
+of the primes $p\le D$, which is fixed by $s$. Define
+the model point by inserting $C_{d,j}(\zeta,w')$ for $u(m_d+j)$ in
+both sums of $\widetilde X_d$ in Lemma~\ref{lem:truncation}. At
+$(\zeta,w')=(Z,W')$ this is the truncated point of that lemma for
+$u=\chi F$; its itineraries define $\widetilde A_{\theta,w'}$. For
+each fixed admissible pattern, apply
+Proposition~\ref{prop:frame}\textup{(i)} under the model law on the
+original class $s$. Part \textup{(ii)} uses the gain under the actual
+coupling.
+
+\emph{The factor does not vanish at a pivot.} Let $Y$ be so large
+that $D$ exceeds every prime factor of $k_0$. If the site is rough
+at $(d,j)$, then for every admissible pattern the integer
+$(s'+t)/d\equiv x_0+j\pmod{L^*/d}$ has no prime factor at most $D$,
+as in Lemma~\ref{lem:unshared}. So it is coprime to $k_0$, and
+$c_{d,j}=\chi((s'+t)/d)$ is a nonzero integer with
+$|c_{d,j}|\le\|\chi\|$. An unshared site is read by one dilation
+only, at one position, so its retained count $Z^*_{t,b}$ enters
+$C_{d,j}$ and no other coefficient. After the revelation used in
+Theorem~\ref{thm:addpisot}, the fixed shift contains all backward
+terms and all forward terms except the contributions
+$c_{d,j}\,bZ^*_{t,b}\beta^{-j}$ of the retained counts along $e_u$.
+After its smallest possible value is moved into the fixed shift,
+such a contribution is nonnegative, with range width at most
+$2C\|\chi\|T\beta^{-j}$ and lattice spacing at least $\beta^{-j}$.
+The remaining estimates hold with $C\|\chi\|$ in place of $C$ and
+give condition (i) of Proposition~\ref{prop:frame} with the same
+gain. The candidates and the number $P$ of retained pivots depend on
+$s$ and $Z^*$ only, so the lower bound for $\E_{s,Z^*}P$ holds under
+the actual coupling; this is condition (ii).
+Lemma~\ref{lem:truncation} gives (ii) of the theorem for $\chi F$.
+\end{proof}
+
+\subsection{The profile criterion}\label{app:profile}
+This subsection proves Theorem~\ref{thm:K}: diverging spread gives
+normality by the entropy frame with one central Poisson count per
+pivot (Proposition~\ref{prop:positive}), bounded spread a nonzero Weyl
+average (Proposition~\ref{prop:bounded}).
+
+\subsubsection{Comparison of windows}\label{app:profile-comparison}
+This subsection records the comparison argument needed when several
+windows of \eqref{K:slope} are traversed. Put $Q=2\Gamma^2$ and $H=\lceil c\sqrt V/3\rceil$ for a
+large integer $V$. If integers $a,b\in[3V/4-1,5V/4+1]$ satisfy
+$|a-b|\le H$, their forward windows overlap in an interval with integer
+endpoints of distance at least $c\sqrt V/2$. Comparing the lower
+bound from one window with the upper bound from the other gives,
+in both directions,
+\[
+ s_b\le\Gamma^2s_a+\frac{4\Gamma}{c\sqrt V}.
+\]
+If $s_v\sqrt v\to\infty$, the additive term is absorbed by
+$\Gamma^2s_a$, uniformly in this range. Thus, whenever
+$[V-rH,V+rH]\subset[3V/4-1,5V/4+1]$, every integer $u$ in that
+interval satisfies $Q^{-r}s_V\le s_u\le Q^rs_V$. Splitting an interval
+with integer endpoints in this range into at most $2r+1$ pieces of
+length at most $H$, and using monotonicity, gives the two bounds in
+\eqref{K:slope} with effective factor $\Gamma Q^r$ and additive error
+$2r+1$. If an interval fits in the window at its own left endpoint,
+that application still has error $1$.
+
+If instead $s_V\sqrt V\le C_0$, the same comparison gives, along
+successive steps, the recurrence
+$b_{j+1}\le\Gamma^2b_j+4\Gamma/c$ for $b_j=\sqrt V\,s_{u_j}$.
+Consequently $b_j\ll Q^j$ and the profile increment in that step is
+$O(Q^{j+1})$. Reaching $V+\lfloor x\sqrt V\rfloor$ takes at most
+$3|x|/c+2$ steps, including the final shorter step. Hence, with constants
+$C_1<\infty$ and $M_0=Q^{3/c}>1$ depending only on $c,\Gamma,C_0$,
+\[
+ \bigl|\psi(V+\lfloor x\sqrt V\rfloor)-\psi(V)\bigr|
+ \le C_1M_0^{|x|}\qquad(|x|\le\sqrt V/4).
+\]
+These comparisons also prove the equivalence in Theorem~\ref{thm:K}. If
+$s_v\sqrt v\to\infty$, apply the lower bound in \eqref{K:slope} on
+$[v,v+\lfloor\min(c,1)\sqrt v\rfloor]$ and use monotonicity. Conversely,
+a subsequence with bounded $s_v\sqrt v$ has bounded root-length
+increments by the last display at $x=1$.
+
+The growth bound of class $\mathcal A$ follows from \eqref{K:slope}.
+After reflection suppose that $\psi$ is non-decreasing for integers
+$n\ge N$, and put $F_n=\psi(n)-\psi(N)\ge0$ and
+$h=\lceil\Gamma^2\rceil$. For all large $n$, the interval
+$[n-h,n+1]$ lies in the window at $v=n-h$. Its lower bound on $[v,n]$
+and upper bound on $[n,n+1]$ give
+\[
+ s_v\le\frac{\Gamma(F_n+1)}h,\qquad
+ F_{n+1}-F_n\le\Gamma s_v+1\le F_n+2.
+\]
+Thus $F_{n+1}+2\le2(F_n+2)$, and induction, followed by enlarging the
+constant to include the finitely many earlier values, gives
+$|\psi(n)|\le C_\psi2^n$ for every $n\ge0$.
+
+
+\subsubsection{A common window}\label{ssec:window}
+In the following lemma and in the proof of Proposition~\ref{prop:bounded},
+the letters $K$, $\mu$, $Z_j$ and $R_j$ have the local
+meaning specified here. Proposition~\ref{prop:positive} uses the parameters
+of the frame with its stated adaptive choice of $D$.
+
+\begin{lemma}[Window]\label{lem:window}
+Let $f=\omega$ or $f=\Omega$ and $B\ge2$. For large real $Y$ let $m$ be
+uniform on $P_Y$, $\lambda=\log\log Y$, $\nu=\log\lambda$,
+\[
+ K=\lceil5\lambda/\log B\rceil,
+\]
+$Z_j=\sum_{p\in\mathcal P(\lambda,Y)}\ind_{p\mid m+j}$ and
+$R_j=f(m+j)-Z_j\ge0$ for $1\le j\le K$, and
+$\mu=\sum_{p\in\mathcal P(\lambda,Y)}1/p$. Then, with constants $C$
+independent of $Y$ and $j$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item the law of $(Z_j)_{j\le K}$ is within total variation
+$\delta'_Y\le4\lambda^{-4}$ of the law of $K$ independent Poisson
+variables of mean $\mu$, and
+$0\le\lambda-\mu\le C\nu$;
+\item $\E R_j^2\le C\nu^2$ for $j\le K$;
+\item for every fixed $\varepsilon>0$, put
+$a_Y=\varepsilon\sqrt\lambda\log\lambda$. The common event
+\[
+ \mathcal C_Y=\left\{\max_{j\le K}|Z_j-\mu|\le a_Y/3,\quad
+                    \max_{j\le K}R_j\le a_Y/3\right\}
+\]
+has probability tending to $1$ and is contained, for large $Y$, in
+$\mathcal A'_Y=\{\max_{j\le K}|f(m+j)-\lambda|\le a_Y\}$.
+In particular the event
+$\mathcal A_Y=\{|f(m+j)-\lambda|\le\lambda^{2/3}/4\text{ for all }j\le K\}$
+has probability tending to $1$;
+\item if $|\psi(x)|\le C_\psi2^{x}$, then
+$\E\bigl|\sum_{j>K}\psi(f(m+j))B^{-j}\bigr|\to0$ and
+$B^{-K}\max\{|\psi(h)|:\ |h-\lambda|\le\lambda^{2/3}\}\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:model} with scale $N=Y$, control $\xi=\lambda$,
+modulus $Q=1$ and offsets $1,\ldots,K$. Since $K=O_B(\lambda)\le\lambda^3$
+for large $Y$, the coupling error is at most
+$\delta'_Y=4\lambda^{-4}$. Mertens' theorem gives
+$\mu=\lambda-4\nu-\log(12\nu)+o(1)$, proving the remaining bounds.
+
+(b) Let $A_j$ count the primes $p\le Y^{1/3}$ outside
+$\mathcal P(\lambda,Y)$ dividing $m+j$, and let $\sigma'$ be their
+reciprocal sum. Mertens' theorem gives
+$\sigma'\le4\nu+\log(12\nu)+C\le C\nu$. Counting multiples,
+$\E A_j\le\sigma'+o(1)$ and $\E A_j(A_j-1)\le\sigma'^2+o(1)$, so
+$\E A_j^2\le C\nu^2$. At most three prime factors of $m+j\le3Y$ exceed
+$Y^{1/3}$. For $f=\Omega$ the excess $E_j=\Omega(m+j)-\omega(m+j)$ has
+bounded second moment: $(\sqrt2)^{\Omega-\omega}=1*h$ with $h\ge0$
+multiplicative, $h(p)=0$ and $h(p^e)\le(\sqrt2)^{e-1}$, so its mean over
+$n\le3Y$ is at most $\prod_p(1+\sum_{e\ge2}(\sqrt2)^{e-1}p^{-e})<\infty$.
+As $R_j\le A_j+3+E_j$, (b) follows.
+
+(c) Put $d=a_Y/3$. The Poisson tail estimate in
+Lemma~\ref{lem:poissonmass}, the coupling in (a), and a union bound give
+\[
+ \P\bigl(\max_{j\le K}|Z_j-\mu|>d\bigr)
+ \le4\lambda^{-4}+2K\exp(-d^2/(4\mu))=o(1).
+\]
+With $A_j,E_j$ as in (b), \eqref{eq:arith-prime-moment} at $z=3/2$
+gives $\E(3/2)^{A_j}\ll e^{O(\nu)}$ on the shifted interval;
+for $f=\omega$ take $E_j=0$, and otherwise (b) gives
+$\E(\sqrt2)^{E_j}\ll1$. Since $R_j\le A_j+3+E_j$, Markov's inequality
+and a union bound, without any independence assumption, yield
+\[
+ \P\bigl(\max_{j\le K}R_j>d\bigr)
+ \ll K\exp(O(\nu)-c_1d)=o(1)
+\]
+for an absolute $c_1>0$. Finally $0\le\lambda-\mu\le C\nu\le d$,
+so $\mathcal C_Y\subset\mathcal A'_Y\subset\mathcal A_Y$ for large $Y$.
+(d) The coefficient $u=\psi\circ f$ has polynomial growth, since
+$|\psi(f(n))|\le C_\psi2^{\Omega(n)}\le C_\psi n$. For $|j|\le Y$,
+$m+j\in(0,3Y]$ takes each value with probability at most $2/Y$, so by
+\eqref{tail:mean} $\E|u(m+j)|\le C(\log3Y)^2$.
+Lemma~\ref{transfer:geometric-tails}, with $\eta=1$, $N=Y$, $C_0=2$,
+$A_Y=C(\log3Y)^2$, $r=0$, $H=K$ and $b=B$, bounds the mean of the tail
+by $O((\log Y)^2B^{-K})+o(1)$, and $B^{-K}\le e^{-5\lambda}=(\log Y)^{-5}$.
+Finally
+$|\psi(h)|\le C_\psi2^{\lambda+\lambda^{2/3}}=(\log Y)^{\log2+o(1)}$.
+
+\end{proof}
+
+\subsubsection{Diverging spread}\label{ssec:positive}
+Put $\lambda=\log\log Y$, $\nu=\log\lambda$ and
+$v_0=\lfloor\lambda\rfloor$.
+
+\begin{proposition}[Diverging spread]\label{prop:positive}
+Assume the hypotheses of Theorem~\ref{thm:K} and suppose that
+$s_v\sqrt v\to\infty$. Then $\delta_r(Y)\to0$ for every fixed $r\ge1$;
+in particular $\sum_n\psi(f(n))B^{-n}$ is normal in base $B$.
+\end{proposition}
+
+\begin{proof}
+We choose the dilation scale from the available spread, encode the
+remainder in one of two ways, and apply the single-site instance of
+the local lemma (Lemma~\ref{lem:tower} and
+Remark~\ref{rem:instances}(a)).
+
+The estimates are unchanged on reflecting $\psi$ and the interval targets,
+so assume that $\psi$ is non-decreasing on $[x_\psi,\infty)$.
+First choose $v_0=\lfloor\lambda\rfloor$ and $s_0=s_{v_0}$, then set
+\[
+ A_0=\sqrt\lambda\min(s_0,1),\quad \chi=\log A_0,\quad
+ u=\sqrt\chi,\quad D=\lfloor e^{\sqrt u}\rfloor,\quad
+ L_0=\lceil u^{9/10}\rceil.
+\]
+Here $A_0\to\infty$ and $\chi\le\nu/2$. Only after choosing $D$ define
+the other parameters of \S\ref{ssec:parameters}, including
+$\ell=\lfloor\lambda^2\rfloor$ and the prime sum $\mu$. Thus no parameter
+is defined in terms of a later one, and $|v_0-\mu|=O(\nu)$. Then
+\[
+ D(L'+1)+1\le\lambda^3,\qquad
+ \mu=\lambda-4\nu-\log(12\nu)+o(1),\qquad L'/\ell\to1.
+\]
+The proofs of Lemmas~\ref{lem:model}, \ref{lem:rest}, \ref{lem:Q} and
+\ref{lem:tail} apply unchanged: $D\le e^{\sqrt\nu}$, $D\to\infty$,
+and the displayed orders give the same sieve and moment bounds.
+In particular the model coupling has error $\delta_Y\le4\lambda^{-4}$, while
+\[
+ \varrho=\prod_{p\le D}(1-1/p)\asymp u^{-1/2},\qquad
+ L_0\varrho\asymp u^{2/5}\to\infty.
+\]
+We apply Proposition~\ref{prop:frame} to the true digit names $\Xi_r$,
+with $\Theta$ a point, $K_r=B^r$ and $h=\log_2B$.
+
+\emph{The model and its remainder.} Write $t=t_d+dj$, with $1\le j\le L'$.
+If $s_0\ge\lambda^{-1/4}$, use the original remainder $W$, put
+$c_{d,j}=0$, and use the structure
+$f(m_d+j)=Z_t+b_{d,j}(W)$, where $b_{d,j}=V_t+\gamma_t$ for $f=\omega$
+and $b_{d,j}=V_t+\gamma_t+e_t$ for $f=\Omega$.
+If $s_0<\lambda^{-1/4}$, put
+\[
+ \Delta_{d,j}=\psi(f(m_d+j))-\psi(Z_{t_d+dj}),\qquad
+ W=(\Delta_{d,j})_{d\in\cD,\,1\le j\le L'},\qquad b_{d,j}=0,\quad c_{d,j}(W)=\Delta_{d,j}.
+\]
+In both cases the model map is
+\[
+ U_d(\zeta;w)=\sum_{j=1}^{L'}
+       \bigl(\psi(\zeta_{t_d+dj}+b_{d,j}(w))+c_{d,j}(w)\bigr)B^{-j},
+ \qquad
+ \widetilde A_w(\zeta)=
+ \bigl(\lfloor B^\ell\{U_d(\zeta;w)\}\rfloor\bigr)_d.
+\]
+Evaluated at $Z$, this is the true truncated series in both cases.
+Lemma~\ref{lem:tail} therefore gives the recovery cost
+$1+2M+\nu^{-1}M\ell\log_2B=o(M\ell)$ as in the digit application of
+the frame. It remains to pay for $W$; no independence of $W$ and $Z^*$
+is assumed.
+
+On the steep scales $\nu/4\le\chi\le\nu/2$, so the proof of
+Lemma~\ref{lem:Frest} still gives
+\[
+ \frac1{L^*}\sum_sH_{N,s}(W)
+ \ll M\ell\left(\rho_{\rm div}(D)\log\nu+\frac1{\log D}\right)=o(M\ell),
+\]
+since $\rho_{\rm div}(D)\ll u^{-1/32}=\chi^{-1/64}$ and
+$\chi\ge\nu/4$ on these scales.
+
+On the flat scales write, for $t=t_d+dj$ and $j\le L'$,
+\[
+ r_{d,j}=f(m_d+j)-Z_t\ge0.
+\]
+Uniformly in $d,j$, under $\mu_N$,
+\begin{equation}\label{positive:moments}
+ \E r_{d,j}^2\ll\nu^2,\qquad
+ \E\bigl(f(m_d+j)+Z_t\bigr)\ll\lambda.
+\end{equation}
+Indeed every value of $m_d+j$ has probability at most $2d/N\le2/Y$ and
+lies below $5Y$ for large $Y$. The omitted primes up to $Y^{1/3}$ have
+reciprocal sum
+\[
+ \sum_{\substack{p\le Y^{1/3}\\p\notin\mathcal P}}\frac1p=O(\nu).
+\]
+For their counting function $A(n)$, counting multiples gives
+$\sum_{n\le5Y}A(n)^2\le5Y(\sigma^2+\sigma)$, where $\sigma$ is this sum.
+At most three larger distinct primes divide $n\le5Y$; the excess
+$\Omega-\omega$ has bounded second mean by the exponential-moment argument
+in Lemma~\ref{lem:window}(b). This proves the first bound. For the second,
+$Z_t\le f(m_d+j)$ and
+$\sum_{n\le5Y}\Omega(n)=\sum_{p^a\le5Y}\lfloor5Y/p^a\rfloor\ll Y\lambda$.
+
+Put $d_0=\lceil\nu^3\rceil$ and $t_0=4\sqrt{\lambda\log\nu}$,
+and let $E$ be the event $r_{d,j}\le d_0$, $|Z_t-\mu|\le t_0$.
+The coupling, the Poisson tail bound and \eqref{positive:moments} give
+\[
+ p:=\P(E^c)\ll\nu^2/d_0^2+4\lambda^{-4}+2\nu^{-4}=O(\nu^{-4}).
+\]
+The comparison argument of Appendix~\ref{app:profile-comparison} covers
+$[\mu-t_0-1,\mu+t_0+d_0+1]$ from $v_0$ in
+$r_f=O_c(1+\sqrt{\log\nu})$ steps. Put $F_f=\Gamma Q^{r_f}=\nu^{o(1)}$.
+On $E$, $d_0\le c\sqrt{Z_t}$, so \eqref{K:slope} applied once at
+$Z_t$ gives
+$0\le\Delta_{d,j}\le F_fs_0d_0+1<2$. Thus
+$\Delta_{d,j}\in\{0,1\}$ there. The same comparison bounds the number
+of jumps of $\psi$ in this interval by
+$F_fs_0(2t_0+d_0+2)+2r_f+1$.
+If $E$ holds and $\Delta_{d,j}=1$, then $Z_t$ lies within $d_0$
+integers before one of these jumps. The coupling and
+Lemma~\ref{lem:poissonmass} therefore give
+\[
+ q:=\P(E,\Delta_{d,j}=1)
+ \ll\delta_Y+\nu^{3+o(1)}s_0+
+       \frac{\nu^3(1+\sqrt{\log\nu})}{\sqrt\lambda}=o(1).
+\]
+On $E^c$, $\Delta_{d,j}$ is a function of the two nonnegative integers
+$f(m_d+j),Z_t$. By (E1) and \eqref{positive:moments},
+\[
+ pH(\Delta_{d,j}\mid E^c)
+ \le p\left[2\log_2(1+C\lambda/p)+6\right]=o(1).
+\]
+The expression is read as $0$ when $p=0$; its last bound follows from
+$p=O(\nu^{-2})$ and $\log\lambda=\nu$. Splitting according to $E$ gives
+\[
+ H(\Delta_{d,j})
+ \le h_2(p)+(1-p)h_2\bigl(q/(1-p)\bigr)
+       +pH(\Delta_{d,j}\mid E^c)=o(1)
+\]
+uniformly in $d,j$. No independence between the omitted factors and the
+model count was used.
+
+The vector $W$ is finite-valued on the arithmetic sample. By entropy
+concavity for the residue-class mixture and then subadditivity,
+\[
+ \frac1{L^*}\sum_sH_{N,s}(W)
+ \le H_{\mu_N}(W)
+ \le\sum_{d,j\le L'}H_{\mu_N}(\Delta_{d,j})=o(M\ell).
+\]
+Thus the frame's remainder condition holds on flat scales as well.
+
+\emph{One central count at each pivot.}
+The interval $\mathcal I=\Z\cap[\mu-u\sqrt\mu,\mu+u\sqrt\mu]$,
+including every translate by an integer $0\le b\le\sqrt\mu$, is covered
+from $v_0$ in $r=O_c(u+1)$ comparison steps. Put
+\[
+ \begin{gathered}
+ F=\Gamma Q^r,\qquad e_r=2r+1,\qquad
+ A=\sqrt\mu\min(s_0,1),\qquad q_0=\max(1,s_0),\\
+ R_0=4Fu s_0\sqrt\mu+e_r.
+ \end{gathered}
+\]
+Here $\log A=\chi+o(1)$. With $z_-=\min\mathcal I$, the comparison gives
+\[
+ F_{j,b}(z)=\bigl(\psi(z+b)-\psi(z_-+b)\bigr)B^{-j}
+ \in[0,R_0B^{-j}].
+\]
+An interval of length $q_0B^{-j}$ contains these values for at most
+$1+F(q_0+e_r)/s_0\le3e_rF/\min(s_0,1)$ integers $z$.
+Chebyshev gives $\P(Z_t^*\notin\mathcal I)\le u^{-2}$; by
+Lemma~\ref{lem:poissonmass}, each atom conditional on $\mathcal I$ is
+at most $6/\sqrt\mu$. Thus the conditional interval mass is at most
+\[
+ \vartheta=18e_rF/A=\exp(O_{c,\Gamma}(u))/A<1
+\]
+for large $Y$.
+
+Choose
+\[
+ k=\lceil\log_B(FuA)\rceil+L_0+C_B
+\]
+with a fixed sufficiently large positive integer $C_B$.
+Use the existing tail length $H_0=\lceil4\lambda/\log B\rceil$ also
+as the initial cutoff. Partition $[H_0,\ell-L_0]\cap\Z$ into full
+consecutive blocks of $k+L_0$ positions and a leftover. For each dilation designate the first rough site
+in the last $L_0$ positions of each full block,
+if there is one. These sites depend on $s$ only and are unshared. Retain
+a designated site when $Z_t^*\in\mathcal I$ and $b_{d,j}\le\sqrt\mu$.
+For fixed $w$, reveal the central indicators and all counts not retained;
+call this information $\eta_w$. The retained counts are independent
+Poisson variables conditioned on $\mathcal I$. Distinct pivots of one
+dilation are more than $k$ positions apart. The growth bound and
+\eqref{K:slope} with one increment at $v_0$ give
+$s_0\le\Gamma(3C_\psi2^{v_0}+1)\le C2^\lambda$. Hence
+\[
+ \begin{gathered}
+ R_0/q_0\le4FuA+e_r,\qquad
+ (R_0/q_0)B^{-k}=O(B^{-L_0}),\\
+ R_0B^{-H_0}\ll e^{O_{c,\Gamma}(\sqrt\nu)}\sqrt\lambda\,
+ e^{-(4-\log2)\lambda}=o(B^{-L_0}).
+ \end{gathered}
+\]
+The sum of the ranges of all later pivots at a pivot $j$ is
+\[
+ \tau_j\le2R_0B^{-j-k}=o(q_0B^{-j}),\qquad \tau_j=o(1).
+\]
+Also $B^{-\ell}\le B^{-L_0}B^{-j}=o(q_0B^{-j})$.
+The current range is $o(1)$, so Lemma~\ref{lem:tower} with target gap $1/2$
+and the preceding interval-mass bound applies. Conditional on $\eta_w$,
+all joint digit atoms have probability at most
+$\vartheta^{\sum_dP_d}$, where $P_d$ counts the retained pivots of $d$.
+Here the pivot families are disjoint across dilations, and all other
+contributions, including every $c_{d,j}(w)$, are fixed. This is (i) of
+Proposition~\ref{prop:frame} with
+$G_s(w,e)=\sum_dP_d(e;s,w)\log_2(1/\vartheta)$.
+
+\emph{Coverage.}
+A full block fails only if it has no designated site, its designated
+count is noncentral, or $b_{d,j}$ is too large. The first two
+probabilities are at most
+$1/(L_0\varrho)+o(1)$ and $u^{-2}$. The third is zero on flat scales;
+on steep scales, since roughness gives $\gamma_t=0$, it is at most
+$(5\nu+C)/\sqrt\mu+2/D$ by Lemmas~\ref{lem:rest} and \ref{lem:Q}.
+All tend to zero, and their sum is valid under any coupling of $W$ and
+$Z^*$. Furthermore
+\[
+ k+L_0=\log_B A+o(\log A),\qquad
+ \log_B(1/\vartheta)=\log_B A-O_{c,\Gamma}(u)=\log_B A+o(\log A).
+\]
+Since $H_0+L_0=o(\ell)$ and $k+L_0=o(\ell)$, the number of full blocks
+per dilation is $(1-o(1))\ell/(k+L_0)$. Therefore
+\[
+ \frac1{L^*}\sum_s\E_{N,s}\sum_dP_d\log_B(1/\vartheta)
+ \ge(1-o(1))M\ell.
+\]
+Multiplying by $\log_2B$ gives (ii) of the itinerary frame. Its conclusion and
+Lemma~\ref{lem:deficit} prove the proposition.
+\end{proof}
+
+\subsubsection{Bounded spread}\label{ssec:bounded}
+
+\begin{proposition}[Bounded spread]\label{prop:bounded}
+Assume the hypotheses of Theorem~\ref{thm:K} and suppose that
+$s_{v_i}\sqrt{v_i}\le C_0$ for integers $v_i\to\infty$. Then
+$\sum_n\psi(f(n))B^{-n}$ is not normal in base $B$, for every $B\ge2$.
+\end{proposition}
+
+\begin{proof}
+We extract a limiting step profile, identify the law seen at shifted
+scales, and control the tail. The shift is chosen last so that the
+limiting Fourier coefficient does not vanish.
+
+Put $\alpha=\sum_{n\ge1}\psi(f(n))B^{-n}$. We may assume that $\psi$ is non-decreasing on $[x_\psi,\infty)$.
+
+\emph{Step 1: a limit profile.} Put $h_i=v_i$ and, for real $x$ with
+$|x|\le\sqrt{h_i}/4$, set
+\[
+ g_i(x)=\psi\bigl(h_i+\lfloor x\sqrt{h_i}\rfloor\bigr)-\psi(h_i).
+\]
+The function $g_i$ is non-decreasing and integer-valued. The bounded-slope
+comparison after Theorem~\ref{thm:K} gives
+\[
+ |g_i(x)|\le C_1M_0^{|x|}
+\]
+for large $i$. Enumerate the rationals. At each rational $q$, the integers $g_i(q)$
+are defined for all large $i$ and take only finitely many values by the
+last bound. Successively choose subsequences on which they are constant,
+and take a diagonal subsequence. Write $h(q)$ for their eventual values;
+$h$ is non-decreasing on $\mathbb Q$. Put
+\[
+ g(x)=\inf_{q\in\mathbb Q,\ q>x}h(q).
+\]
+This is a finite, right-continuous, non-decreasing integer-valued function
+with
+\[
+ |g(x)|\le C_1M_0^{|x|}.
+\]
+At a continuity point $x$, the
+integer-valued function $g$ is constant near $x$; choose rational
+$a<x<b$ in this interval. Then $h(a)=h(b)=g(x)$, so monotonicity gives
+$g_i(x)=g(x)$ for all large $i$. More generally, if $x'<x''$ are
+continuity points with $g(x')=g(x'')$, then $g_i=g$ on $[x',x'']$ for
+all large $i$.
+
+\emph{Step 2: the coefficients at shifted scales.} Fix a real $t$, to be
+chosen in Step~4, and let $Y_i$ be defined by
+$\lambda_i:=\log\log Y_i=h_i+t\sqrt{h_i}$. Let $m$ be uniform on $P_{Y_i}$
+and $x_{i,j}=(f(m+j)-h_i)/\sqrt{h_i}$, so that
+$\psi(f(m+j))-\psi(h_i)=g_i(x_{i,j})$ whenever $g_i$ is defined at
+$x_{i,j}$. For each fixed $r$, Lemma~\ref{lem:window}(a) couples the first $r$
+counts to independent Poisson variables of mean
+$\mu_i=\lambda_i-O(\nu_i)$, where $\nu_i=\log\lambda_i$, with an error
+tending to zero. The Gaussian limit in Lemma~\ref{lem:poissonmass} applies to these
+model variables. Part (b) gives
+$\E R_j^2/h_i=O(\nu_i^2/h_i)\to0$, uniformly for $j\le r$; also
+\[
+ x_{i,j}=\sqrt{\mu_i/h_i}\,
+       \frac{Z_j-\mu_i}{\sqrt{\mu_i}}
+       +t+\frac{\mu_i-\lambda_i+R_j}{\sqrt{h_i}},
+ \qquad \sqrt{\mu_i/h_i}\to1.
+\]
+The last error tends to zero in probability, jointly in the fixed $r$
+coordinates. The rescaling error does too, since the centered model
+variables have second moment $1$. Enlarging and shrinking each rectangle
+by an arbitrary $\varepsilon>0$, then using that the Gaussian density
+gives its boundary measure zero, shows that $(x_{i,j})_{j\le r}$
+converges in law to $(t+G_j)_{j\le r}$ for independent standard normal variables $G_j$.
+Let
+$\varepsilon>0$. As $g$ is a step function, there is a finite union $F$ of
+closed intervals with continuity points as endpoints, on each of which $g$
+is constant, such that $\P(t+G\in F)\ge1-\varepsilon$ for a standard
+normal $G$. By Step~1, $g_i=g$ on $F$ for large $i$. Hence, up to an event
+of probability at most $r\varepsilon+o(1)$,
+$\psi(f(m+j))-\psi(h_i)=g(x_{i,j})$ for all $j\le r$, and $g$ is
+continuous on $F$. As $\varepsilon$ is arbitrary,
+$(\psi(f(m+j))-\psi(h_i))_{j\le r}$ converges in law to $r$ independent
+copies of
+\[
+ \xi_t=g(t+G).
+\]
+The exponential bound on $g$ and the Gaussian density give
+$\E|\xi_t|<\infty$.
+
+\emph{Step 3: the tail.} Apply Lemma~\ref{lem:window} at the scale
+$Y_i$ with $\varepsilon=1/(2\log(2M_0))$, and write
+$h=h_i$, $\lambda=\lambda_i$, $\mu=\mu_i$, $a=\varepsilon\sqrt\lambda\log\lambda$.
+On the common event $\mathcal C_{Y_i}$, all $j\le K$ satisfy
+$|Z_j-\mu|\le a/3$, $R_j\le a/3$ and
+$|f(m+j)-h|\le2a<h/4$. The comparison from Step~1 and
+$|\mu-h|/\sqrt h=O_t(1)$ give by Cauchy--Schwarz
+\begin{align*}
+ \E\bigl[\ind_{\mathcal C_{Y_i}}
+       |\psi(f(m+j))-\psi(h)|\bigr]
+ &\le C_t\left(\E\left[\ind_{\{|Z_j-\mu|\le2a\}}
+             M_0^{2|Z_j-\mu|/\sqrt h}\right]\right)^{1/2}
+          \left(\E M_0^{2R_j/\sqrt h}\right)^{1/2}
+ \ll_t1.
+\end{align*}
+Indeed the first expectation changes under the Poisson coupling by at
+most $4\lambda^{-4}M_0^{4a/\sqrt h}\le4\lambda^{-3/2}$ for large $i$.
+In the model it is bounded by the two centered exponential moments
+at $\pm2\log M_0/\sqrt h$, which are $O(1)$ by the proof of
+Lemma~\ref{lem:poissonmass}. For the second expectation use
+$R_j\le A_j+3+E_j$ from Lemma~\ref{lem:window}(b), put
+$z=M_0^{2/\sqrt h}$ and apply Cauchy--Schwarz again. With
+$p=2\log z/\log(3/2)\le1$, concavity gives
+\[
+ \E z^{2A_j}\le\bigl(\E(3/2)^{A_j}\bigr)^p
+ \le e^{O(\nu_i p)}=O(1),\qquad
+ \E z^{2E_j}\le\E(\sqrt2)^{E_j}=O(1).
+\]
+All bounds are uniform for $j\le K$ and require no independence of
+$Z_j$ and $R_j$.
+The uniform bound on the centered profile increments and the triangle
+inequality give
+\[
+ \E\left[\ind_{\mathcal C_{Y_i}}
+ \left|\sum_{r<j\le K}
+   \bigl(\psi(f(m+j))-\psi(h_i)\bigr)B^{-j}\right|\right]
+ \le C'_tB^{-r}.
+\]
+The part with $j>K$ has expected absolute value $o(1)$ by
+Lemma~\ref{lem:window}(d), which applies to $\psi(h_i)$ because
+$|h_i-\lambda_i|\le\lambda_i^{2/3}$. Since $\P(\mathcal C_{Y_i})\to1$,
+the full tail tends to zero in probability, uniformly in the limit
+$i\to\infty$ as $r\to\infty$.
+Centering $X_m$ by $\psi(h_i)/(B-1)$ changes its Weyl average only by a
+factor of modulus $1$. For fixed $r$, Step~2 gives convergence of the
+truncated expectation to $\prod_{j\le r}\E e(\xi_tB^{-j})$.
+The tail estimate and $|e(x)-e(y)|\le\min(2,2\pi|x-y|)$ now give,
+for every $B\ge2$,
+\begin{equation}\label{bounded:limit}
+ \lim_{i\to\infty}\Bigl|\frac1{|P_{Y_i}|}\sum_{m\in P_{Y_i}}e(B^m\alpha)\Bigr|
+ =\prod_{j\ge1}\bigl|F_{2\pi/B^{j}}(t)\bigr|,\qquad
+ F_\theta(t)=\E e^{i\theta g(t+G)} .
+\end{equation}
+
+\emph{Step 4: the choice of $t$.} Put $c_{\rm G}=(2\pi)^{-1/2}$.
+For real $\theta$,
+\[
+ F_\theta(t)=c_{\rm G}\int_{\mathbb R}e^{i\theta g(x)}\,e^{-(x-t)^2/2}\,dx
+\]
+extends to an entire function of $t$, the integral converging locally
+uniformly for complex $t$. It does not vanish identically: otherwise, with
+$k(x)=e^{i\theta g(x)-x^2/2}\in L^1(\mathbb R)$, the identity
+\[
+ e^{z^2/2}F_\theta(z)=c_{\rm G}\int_{\mathbb R}k(x)e^{zx}\,dx
+\]
+at $z=-iy$ would give $\widehat k(y)=0$ for every real $y$.
+The uniqueness theorem for the Fourier transform
+\cite[Theorem~9.12, p.~185]{Rudin87} would then imply $k=0$ almost everywhere.
+This contradicts $|k(x)|=e^{-x^2/2}>0$.
+So the real zeros of
+$F_\theta$ form a countable set, and so does their union over
+$\theta=2\pi/B^{j}$ with $B\ge2$, $j\ge1$. Choose $t$ outside this union.
+Then for every $B$ no factor in \eqref{bounded:limit} vanishes, and the
+product is positive because
+$\sum_j|1-F_{2\pi/B^{j}}(t)|\le\sum_j2\pi B^{-j}\E|\xi_t|<\infty$. If $\alpha$ were normal in base $B$, replacing $e(B^m\alpha)$ by
+$e(\Xi_r(m)B^{-r})$ would change a dyadic average by at most
+$2\pi B^{-r}$. For fixed $r$, equal word frequencies make the latter
+average tend to
+$B^{-r}\sum_{c=0}^{B^r-1}e(cB^{-r})=0$. First let the scale tend to
+infinity and then $r\to\infty$. The original dyadic average would tend
+to zero, contradicting the positive limit in \eqref{bounded:limit}.
+\end{proof}
+
+The proof uses the freedom to choose the scale: moving $\log\log Y$ by $t$
+standard deviations translates the limit profile, and one translation
+avoids the zeros of all factors for all bases. No value of the coefficient
+has to be dominant.
+
+\subsubsection{Proof of Theorem~\ref{thm:K}}
+If $s_v\sqrt v\to\infty$, Proposition~\ref{prop:positive} gives normality
+in every base. Otherwise there are integers $v_i\to\infty$ and a constant
+$C_0$ with $s_{v_i}\sqrt{v_i}\le C_0$; Proposition~\ref{prop:bounded}
+excludes normality in every base. The equivalence with the profile
+increments follows from the comparison argument in
+Appendix~\ref{app:profile-comparison}.
+\qed
+
+\begin{remark}[Sharpness of the window]\label{rem:profile-window-sharpness}
+For each prescribed positive function $W(x)=o(\sqrt x)$ and each $G>1$
+there is a smooth increasing $\varphi=O(x)$, depending on $W$ and $G$,
+with $\varphi'>0$ and
+$G^{-1}\le\varphi'(x')/\varphi'(x)\le G$ whenever $x,x'$ are sufficiently
+large and $|x'-x|\le W(x)$. Its increments over $[x,x+\sqrt x]$ tend to
+infinity, but, for both $f=\omega,\Omega$, the number
+$\sum_n\lfloor\varphi(f(n))\rfloor B^{-n}$ is nonnormal in each respective
+integer base $B\ge2$.
+
+Here is a construction. Put $p(h)=\lfloor4\sqrt h+1/2\rfloor$.
+Lemma~\ref{lem:floors} gives nonnormality for $p\circ f$ in every base,
+since the scaled derivative is $2$. For each pair $(B,f)$ some fixed
+nonzero integer frequency therefore has dyadic Weyl means of modulus
+bounded below along arbitrarily large scales. Indeed, vanishing of all
+dyadic means would imply vanishing of the initial means by successive
+dyadic halving, and normality by Weyl's criterion.
+
+Repeat every pair infinitely often as $(B_k,f_k)$ and set $A_k=B_k^k$.
+Write $y=4\sqrt x$, $\varphi(x)=F(y)$. On a stage $n_k\le y<n_{k+1}$
+with integer endpoints, prescribe mass $A_k$ on each unit cell by
+\[
+ F'(y)=\tfrac14\cos^2(\pi y)+(A_k-1/8)h_k(y),
+\]
+where $h_k$ is the translate in that cell of a smooth unit-mass bump
+supported within $\delta_k=1/(10k^4)$ of its midpoint and positive there.
+Start $F$ at a half-integer. The endpoint values remain half-integers,
+$F'>0$, and the derivatives match smoothly across stage boundaries.
+Outside the midpoint intervals,
+$\lfloor F(4\sqrt h)\rfloor=C_k+A_kp(h)$ for an integer $C_k$ constant
+on the stage; the error is at most $A_k$ everywhere on that stage.
+
+Choose $n_k\ge A_k$ so large that the finite bound for
+$|(\log F')'|$ on all stages through $k$, multiplied by
+$(W(x)+1)/\sqrt x$, is sufficiently small whenever $4\sqrt x\ge n_k-2$.
+The required derivative comparison then follows by integration,
+including windows crossing stage boundaries. The cell masses imply
+$F(y)=O(y^2)$. A root-length interval in $x$ has length $2+o(1)$ in $y$
+and contains a whole midpoint bump. Its mass is at least
+$\min(A_k,A_{k+1})-1/8$ when it starts in stage $k$, so the increments
+diverge, also at integer endpoints with $\lfloor\sqrt x\rfloor$.
+
+After $n_k$ is chosen, choose an exceptional reference scale $Y_k$ with
+$\lambda=\log\log Y_k$ and $4\sqrt\lambda>2n_k$; subsequently choose
+$n_{k+1}>8\sqrt\lambda$. Lemma~\ref{lem:window}(c) places all $K$
+sampled arguments in stage $k$ with probability $1-o(1)$. For fixed $k$
+and $j\le2k$, Lemma~\ref{lem:window}(a,b) and the Gaussian limit give
+$4\sqrt{f_k(m+j)}-4\sqrt\lambda\Rightarrow2G_0$, with $G_0$ standard normal.
+The periodized Gaussian density is bounded. Passing to convergent
+subsequences of the central phase proves, uniformly in that phase,
+an $O(\delta_k)$ limiting probability of a midpoint interval. Choose
+$Y_k$ large enough that their union over $j\le2k$ has probability at
+most $O(k\delta_k)+1/k$.
+
+On the resulting event the coefficients, after subtracting $C_k$,
+agree with $A_kp$ through $2k$; the weighted error through $K$ is
+$O(A_kB_k^{-2k})$. The tails after $K$ tend to zero in mean by
+Lemma~\ref{lem:window}(d), including $|C_k|B_k^{-K}$; choose $Y_k$ so
+that the reference tail multiplied by the already fixed $A_k$ is
+less than $1/k$. The uniform majorant $\varphi(h)=O(1+h)$ controls
+the constructed tail independently of future stages. For each fixed
+pair the centered Weyl means thus differ by $o(1)$ from those of
+$B_k^k\sum_np(f_k(n))B_k^{-n}$ at its chosen frequency. Multiplication
+by $B_k^k$ shifts the sample by $k$ indices, changing the mean by at
+most $2k/|P_{Y_k}|$. The reference lower bound survives, and removing
+the centering does not change its modulus.
+\end{remark}
+
+\subsection{Thin Lambert series}\label{app:thin}
+We prove Proposition~\ref{prop:badic}(i) and the right-return assertion
+under \eqref{eq:pisot-large-moment}; thin coefficients have
+$\alpha=1$ and $t_k\le\eta_k$. The trace argument below proves part (ii).
+\begin{proof}[Proof of Proposition~\ref{prop:badic}]
+For $N\ge0$ put
+$u_a(N)=(B^{N\bmod a}-1)/(B^a-1)$. Geometric summation gives
+$u_a(N)=\sum_{i\ge1}B^{-i}\ind_{a\mid N+i}-(B^a-1)^{-1}\ge0$
+and $(B^N-1)/(B^a-1)\equiv u_a(N)\pmod1$, with $u_a(N)=0$ if $a\mid N$.
+Adding finitely many divisors gives $t_0<\infty$; then
+$|c_a|^\alpha\le at_0$ ensures absolute convergence, hence
+\begin{equation}\label{eq:thin-displacement}
+ (B^N-1)x-D_N\in\Z,\qquad
+ D_N:=\sum_ac_au_a(N)=\sum_{i\ge1}e(N+i)B^{-i}-x.
+\end{equation}
+Write $V_N=\sum_a|c_a|u_a(N)\ge|D_N|$ and $M=\lcm(1,\ldots,k)$.
+For intervals $\mathcal J_T$ of $T$ positive integers with
+$\max\mathcal J_T\le AT$, where $A$ is fixed, subadditivity gives
+\[
+ \limsup_{T\to\infty}\frac1T\sum_{t\in\mathcal J_T}V_{Mt}^{\alpha}
+ \le C_{B,\alpha}t_k,\qquad C_{B,\alpha}=\sum_{i\ge1}iB^{-\alpha i}.
+\]
+Indeed $V_{Mt}^{\alpha}\le\sum_iB^{-\alpha i}g_k(Mt+i)^\alpha$.
+For the finite divisor range $k<a\le H$, its period mean is at most
+$it_k$: the valuation coupling used in \eqref{eq:pisot-residue-moment}
+dominates the law on $M\widehat\Z+i$ by that on $i\widehat\Z$.
+The discarded tail has mean at most $(MA+i)t_H$, by comparison with
+the full sum up to $MAT+i$. The majorant $(MA+i)t_0B^{-\alpha i}$
+is summable, so first $T\to\infty$ and then $H\to\infty$ prove the bound.
+For thin coefficients the sharper original estimate is
+\begin{equation}\label{eq:thin-mean}
+ \frac1T\sum_{t\in\mathcal J_T}\sum_{a>k}|c_a|u_a(Mt)
+ \le\eta_k+o(1).
+\end{equation}
+To see this, the period mean of $u_a(Mt)$, with $g=(a,M)$, is
+$g/[a(B^g-1)]-(B^a-1)^{-1}\le1/a$; the same tail argument applies.
+
+For $x\notin\Z$, choose $k$ with
+$C_{B,\alpha}t_k<(\|x\|/2)^\alpha$ and take
+$\mathcal J_T=\{t:h\le Mt\le(1+\delta/2)h\}$, for fixed $\delta>0$.
+Its length tends to infinity and $\max\mathcal J_T=O(T)$, so for all large
+$h$ some $N=Mt$ in this interval has $V_N<\|x\|/2$ and
+$\|B^Nx\|>\|x\|/2$. Since $B^NpB^{-h}\in\Z$,
+\[
+ |x-pB^{-h}|\ge B^{-N}\|B^Nx\|
+ >\tfrac12\|x\|B^{-(1+\delta/2)h}>B^{-(1+\delta)h}.
+\]
+If $x=r/(b_1b_2)$ is reduced, every prime of $b_1$ divides $B$ and
+$(b_2,B)=1$, then $b_1>1$ would make $b_2x$ a nonintegral $B$-adic
+rational. Its coefficients $b_2c_a$ satisfy the same condition,
+contradicting the estimate. This proves part (i), including its
+extension under \eqref{eq:pisot-large-moment}.
+For an infinite $A$ and $c=\ind_A$, we have $D_N=V_N>0$ for every
+$N\ge1$, since each $a\in A$ with $a>N$ contributes positively.
+The upper-mean bound tends to zero with $k$, so arbitrarily large $N$
+have $0<D_N<\epsilon$ for each $\epsilon>0$. These are the asserted
+right returns. Part (ii) follows from the theorem proved next.
+\end{proof}
+
+\subsubsection{The base field and large divisors}\label{ssec:pisot-divisor-proof}\label{ssec:thin-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:pisot-large-divisors}]
+Write \(S=\{a:c_a\ne0\}\), \(u(n)=\chi(n)\sum_{a\mid n}c_a\), taking
+\(d=1,\ \chi=1\) for the untwisted assertion. We have \(t_0<\infty\)
+by adding finitely many divisors to a tail. In particular
+\(g_0(n)^\alpha\le nt_0\), so all the real series and their
+geometric rearrangements converge absolutely. Truncation at \(a\le R\) gives a periodic
+sequence \(u_R\) with mean error in the \(\alpha\)-moment at most
+\(\|\chi\|_\infty^\alpha t_R\). Lemmas~\ref{transfer:periodic-approximation}
+and~\ref{lem:mme}(ii) give nonnormality. A periodic coefficient
+sequence has its sum in the base field by geometric summation.
+Suppose henceforth that \(S\) is infinite and \(x\in\mathbb Q(\beta)\),
+where \(x=\sum_n u(n)\beta^{-n}\). Choose an integer \(q\ge1\)
+with \(qx\) an algebraic integer.
+
+\emph{The trace relation.}
+Take the first coordinate in Lemma~\ref{lem:bilateral} with the
+companion matrix and the trace vector. For the conjugates \(\lambda\ne\beta\) put
+\[
+ K(i)=\begin{cases}
+ \beta^{-i},&i>0,\\
+ -\sum_{\lambda\ne\beta}\lambda^{-i},&i\le0 .
+ \end{cases}
+ \qquad |K(i)|\le C\rho^{|i|}\quad(0<\rho<1).
+\]
+The kernel is real by conjugate pairing. Use the empty sum in degree one. Let \(Z\) be uniform in
+\(\widehat{\Z}=\prod_\ell\Z_\ell\), so its reductions modulo finite
+moduli are uniform. Interpret \(a\mid Z\) as \(Z=0\bmod a\).
+Finite periodic means and monotone convergence give
+\(\E g_R(Z)^\alpha\le t_R\). Thus the divisor sums are finite
+almost surely. We claim that, almost surely,
+\begin{equation}\label{eq:pisot-trace-filter}
+ q\sum_{h\in\Z}K(h+j)u(Z+h)\in\Z\qquad(j\in\Z).
+\end{equation}
+The sums converge absolutely since the sums of the expected
+\(\alpha\)-powers of their terms converge.
+For \(j=0\), extend \(u\) by zero at nonpositive arguments. At an
+integer time \(m\ge1\), subtracting
+\(\sum_{n\le m}u(n)\operatorname{Tr}(\beta^{m-n})\) from \(\beta^m x\)
+gives \(\sum_i K(i)u(m+i)\). Its \(q\)-multiple tends to zero modulo
+one, by \(\operatorname{Tr}(\beta^m qx)\in\Z\).
+Replacing \(u\) by its truncation costs at most
+\[
+ q^\alpha\|\chi\|_\infty^\alpha t_R
+ \sum_i |K(i)|^\alpha(1+|i|)
+\]
+in mean \(\alpha\)-power over \(1\le m\le X\), since a shifted mean
+costs at most \(1+|i|/X\). For fixed \(R\), extending \(u_R\)
+periodically to the past changes its filtered value by \(O_R(\rho^m)\).
+Its limiting mean distance to the integers, raised to \(\alpha\),
+is therefore \(O(t_R)\), and is exactly its mean over \(Z\).
+Let \(R\to\infty\), using \(\E g_R(Z)^\alpha\le t_R\) in the filter.
+Translation gives all \(j\).
+
+We shall also use \eqref{eq:pisot-trace-filter} at a fixed
+\(r\in\widehat\Z\) if every positive integer divisor of \(r+h\)
+divides some \(D_h\in\mathbb N\) of polynomial growth in \(|h|\).
+To see this, condition \(Z\) to equal \(r\bmod M\), with
+\(M=\lcm(d,1,\ldots,R)\). For every \(h\) and every cutoff \(H\),
+\begin{equation}\label{eq:pisot-residue-moment}
+ \E\bigl(g_H(Z+h)^\alpha\mid Z=r\bmod M\bigr)\le D_h t_H .
+\end{equation}
+Indeed, couple the valuations of \(Z+h\) from above by those of
+\(D_h V\) with \(V\) uniform in \(\widehat\Z\). At \(\ell^k\Vert M\)
+a valuation below \(k\) is fixed and is at most \(v_\ell(D_h)\).
+Otherwise it has law \(k+v_\ell(V)\), and \(\ell^k\mid D_h\).
+Use the same free coordinates outside \(M\). Independence at distinct
+primes gives the coupling. For a finite truncation the mean on the
+multiples \(D_h V\) is at most \(D_h t_H\), by bounding the sum over
+\(D_h,2D_h,\ldots,LD_h\) by the full sum up to \(LD_h\) over a
+period \(L\). Increase the truncation to obtain
+\eqref{eq:pisot-residue-moment}.
+At each fixed \(h\), the conditional \(u(Z+h)\) thus tends to
+\(u(r+h)\) in \(\alpha\)-moment: their truncations agree and the
+deterministic tail vanishes when \(R\ge D_h\).
+The case \(H=0\) and \(g_0(D_h)^\alpha\le D_h t_0\) give polynomial
+domination against the exponential filter. Each conditioning class
+has positive measure. Hence the limit of its filtered values satisfies
+\eqref{eq:pisot-trace-filter} at \(r\).
+
+\emph{Changing one prime power.}
+For \(p^v\Vert m\) and \((m,d)=1\) write
+\(\Delta_p(m)=\sum_{a\mid m,\,v_p(a)=v}c_a\).
+We prove that \(\Delta_p(m)=0\) if \(p^v>C_0\log(2m)\), for a
+constant independent of \(m,p,v\). Take \(D=m+1,\ E=2m+1\).
+At primes \(\ell\nmid D\) use the local coordinate \(r_\ell=m/D\),
+and at \(\ell\mid D\) use \(r_\ell=m/E\). Both denominators are
+units where used. The divisors of \(r\) are exactly those of \(m\).
+Change only \(r_p\), adding \(t=p^{v-1}\lfloor p/2\rfloor\), to
+obtain \(r'\). Its divisors at the centre are exactly those of \(m/p\).
+Both points agree modulo \(d\), since \(p\nmid d\).
+For \(0<|h|<p^v/3\), the \(p\)-valuations at \(r+h,r'+h\) agree.
+Below valuation \(v-1\) this is immediate. At valuation \(v-1\)
+the sole new class modulo \(p^v\) in which the valuation could rise
+is \(-t\bmod p^v\), at distance at least \(p^v/3\) from zero.
+There are no other cases in the stated window.
+
+Since \(p\mid m\), its denominator is \(D\). Every divisor at either
+point shifted by \(h\) divides
+\[
+ D_h=\big|(m+Dh)(m+Eh)(m+D(h+t))\big| .
+\]
+This is a positive integer for every integer \(h\), since both
+denominators exceed \(m\). It is bounded by \(C(2+m+|h|)^6\), as
+\(t\le m\). The trace relation therefore holds at both points,
+and \(\delta_h=u(r+h)-u(r'+h)\) has a uniform bound
+\(C(2+m+|h|)^{6/\alpha}\).
+At the centre \(\delta_0=\chi(r)\Delta_p(m)\), with \(\chi(r)\ne0\).
+If this is nonzero, take the least \(j\ge1\) such that
+\(q|\delta_0|\beta^{-j}\le1/4\). Then \(j=O(\log(2m))\) and
+\[
+ 1/(4\beta)<q|\delta_0|\beta^{-j}\le1/4 .
+\]
+By increasing \(C_0\), the rest of the difference of the two trace
+relations has absolute value less than \(1/(4\beta)\). Indeed, only
+\(|h|\ge p^v/3\) contribute, and there \(|h+j|\ge |h|/2\).
+The sum is at most \(C'(2+m)^{6/\alpha}\rho^{p^v/12}\), absorbing
+the polynomial in \(|h|\) into the exponential. This contradicts
+integrality and proves the assertion.
+
+If \(a=p^v a'\in S\), \(p\nmid a'\), and \(p^v>C_0\log(2a)\),
+apply the assertion to \(m=p^v d'\) for every \(d'\mid a'\).
+M\"obius inversion gives \(c_a=0\). Thus every prime dividing an
+element of \(S\cap[1,X]\) is at most \(C_0\log(2X)\). In particular
+\begin{equation}\label{eq:pisot-support-count}
+ \#(S\cap[1,X])\ll X^{1/10}.
+\end{equation}
+Indeed Rankin's bound with exponent \(1/20\) is \(X^{1/20}\)
+times \(\prod_{p\le C_0\log(2X)}(1-p^{-1/20})^{-1}\), whose
+logarithm after removing the factor \(X^{1/20}\) is
+\(O((\log(2X))^{19/20})=o(\log X)\).
+
+\emph{Isolating a coefficient on the sparse support.}
+Let \(U\) have independent uniform unit coordinates in \(\Z_\ell^\times\).
+For any positive integer \(l\), the divisors of \(lU\) are exactly
+those of \(l\). For \(h\ne0\), put \(v=(a,l)\) and
+\(\psi(a)=\prod_{\ell\mid a}(1-1/\ell)^{-1}\). Then
+\begin{equation}\label{eq:pisot-unit-bound}
+ \P(a\mid lU+h)\le\ind_{v\mid h}\,(v/a)\psi(a)
+ \le |h|\psi(a)/a .
+\end{equation}
+The congruence requires \(v\mid h\) and fixes one residue of \(U\)
+modulo \(a/v\). The same first bound holds if the unit restriction is
+imposed at only finitely many primes. At \(h=0\) use \(l\psi(a)/a\).
+With \(\eta=\alpha/4\), the inequalities
+\(|c_a|^\eta\ll a^{1/4}\) and \(\psi(a)\le1+\log_2 a\)
+give, by dyadic summation in \eqref{eq:pisot-support-count},
+\begin{equation}\label{eq:pisot-unit-tail}
+ \sum_{a\in S,\,a\ge b}|c_a|^\eta\psi(a)/a\ll b^{-1/2}.
+\end{equation}
+Here the \(i\)-th distinct prime factor is at least \(i+1\), which
+gives the bound on \(\psi\) by telescoping.
+
+Relation \eqref{eq:pisot-trace-filter} holds almost surely at \(lU\)
+for fixed \(l\). Impose the unit restriction first at primes up to \(R\),
+using unrestricted independent Haar coordinates at the other primes.
+Multiplication by \(l\) gives a law absolutely continuous with respect
+to Haar measure, since \(l\widehat\Z\) has index \(l\).
+The finite divisor sums at every fixed shift agree with their limits
+once their primes and those of \(d\) are included, using the same unit
+coordinates. By \eqref{eq:pisot-unit-bound}--\eqref{eq:pisot-unit-tail}
+the discarded divisors beyond \(H\) cost \(O((l+|h|)H^{-1/2})\)
+in \(\eta\)-moment, uniformly in \(R\). Summing against
+\(|K(h+j)|^\eta\) proves convergence of the filtered values in
+\(\eta\)-moment and hence the asserted integrality.
+
+Choose \(M=\lcm(d,\{a\in S:a\le H\})\), let \(b\) be the first member
+of \(S\) not dividing \(M\), and put \(l=(b,M)\). Couple \(r=bU\)
+and a point \(r'\) of law \(lU\) so that \(r=r'\bmod M\).
+Explicitly, multiply each coordinate \(r_p\) by
+\(p^{v_p(l)-v_p(b)}\). Its new valuation is \(v_p(l)\) and the unit
+part is still uniform. Where a valuation decreases, both coordinates
+are zero modulo \(p^{v_p(M)}\). At the centre the only contributing
+divisor lost is \(b\), by its minimality. Thus
+\(\delta_0=\chi(r)c_b\) and \(1\le|\chi(r)|\le J=\|\chi\|_\infty\).
+At every shift the two periodic factors agree and the contributions
+from divisors of \(M\) cancel.
+For \(h\ne0\), subadditivity and
+\eqref{eq:pisot-unit-bound}--\eqref{eq:pisot-unit-tail} give
+\(\E|\delta_h|^\eta\ll |h| b^{-1/2}\).
+Take the least \(j\ge1\) with \(qJ|c_b|\beta^{-j}\le1/4\).
+The central term in the difference of the \(q\)-relations has distance
+at least \(1/(4\beta J)\) from the integers. The remaining terms have
+\(\eta\)-moment
+\[
+ \E\left|q\sum_{h\ne0}K(h+j)\delta_h\right|^\eta
+ \ll b^{-1/2}\sum_h |h|\,|K(h+j)|^\eta
+ \ll b^{-1/2}(1+j).
+\]
+Since \(j=O(\log(2b))\) and \(b>H\), this tends to zero.
+Both filtered values satisfy the integral relation almost surely,
+so the remaining terms must have absolute value at least
+\(1/(4\beta J)\) almost surely. This contradiction proves the theorem.
+\end{proof}
+
+\paragraph{Fibonacci subsums.}
+Write \(\phi=(1+\sqrt5)/2\) and let \(\chi_4\) be the nonprincipal
+character modulo four. Let \(A\) be infinite, with odd part \(O\) and
+even part \(E\), and suppose its indicator satisfies \eqref{eq:pisot-large-moment}.
+Since \(1/(\sqrt5 F_a)=\phi^{-a}/(1-(-1)^a\phi^{-2a})\),
+the coefficient of \(\phi^{-n}\) in the normalized sum is
+\[
+ u(n)=\chi_4(n)\sum_{a\mid n,\,a\in O}\chi_4(a)
+      +\sum_{a\mid n}(\ind_E(a)-\ind_{2E}(a)).
+\]
+Indeed \(\chi_4(n/a)=\chi_4(n)\chi_4(a)\) for odd \(a\), and
+\(z/(1-z^2)=z/(1-z)-z^2/(1-z^2)\).
+The tail for \(2E\) is bounded by the tail for \(A\) at half the cutoff.
+Thus the periodic approximations and the trace test apply to the sum
+of the two terms, by subadditivity. Multiplication by
+\(\sqrt5=2\phi-1\) sends its periodic orbit approximants to periodic
+approximants by the integer matrix \(2\Phi-I\), as in
+Appendix~\ref{app:quadratic}. This proves nonnormality.
+
+Suppose the value lies in \(\mathbb Q(\sqrt5)\). At an odd centre
+\(m\), changing \(p^v\Vert m\) in the prime-power comparison preserves
+the class modulo four and both centres are odd. Thus the even
+divisors vanish at the centre, and there the difference is
+\(\chi_4(r)\Delta_p(m)\) for \(c_a=\chi_4(a)\ind_O(a)\).
+Off the centre all terms still agree for \(0<|h|<p^v/3\).
+Here every coefficient at either point is \(O(\tau(D_h))\).
+The divisor bound therefore gives
+\(|\delta_h|\ll_\kappa(2+m+|h|)^\kappa\) for every \(\kappa>0\).
+For any fixed \(\epsilon>0\), take \(\kappa\) small enough that
+\(j\le\epsilon\log m/6\) for large \(m\) and
+\(m^\kappa\rho^{\epsilon\log m/12}=o(1)\).
+The same comparison now gives \(\Delta_p(m)=0\) whenever
+\(p^v>\epsilon\log m\) and \(m\) is large. Inverting as before, any
+large \(a\in O\) has all its prime powers at most \(\epsilon\log a\),
+since all the centres in the inversion for a larger power are at least
+that power. This would give
+\(\log a\le\Psi(\epsilon\log a)\le(\log4)\epsilon\log a\),
+by the lcm of the integers up to \(\epsilon\log a\). Choose
+\(\epsilon<1/\log4\). Hence \(O\) is finite.
+
+The finitely many odd terms are rational. Apply the untwisted theorem
+to \(c=\ind_E-\ind_{2E}\) to obtain the stated field criterion.
+When \(E\triangle2E\) is finite, membership in \(E\) is unchanged
+by doubling beyond the largest exception, and any member above that
+bound is even with its half in \(E\). Up to finite changes, \(E\) is
+therefore a disjoint union of finitely many chains
+\(b,2b,4b,\ldots\) with \(b\) even. Each chain telescopes to
+\(y_b=\sqrt5/(\phi^b-1)\) in the original Fibonacci sum. Under the
+nontrivial conjugation \(\sigma\), \(\sigma(y_b)-y_b=\sqrt5\).
+At least one chain is present when \(A\) is infinite and \(O\) finite.
+The conjugate difference is then a positive multiple of \(\sqrt5\),
+as finite changes add rationals. This proves irrationality also in the
+field cases.
+
+\subsubsection{The multiples of shifted primes}
+Write \(S(X)=\#(S\cap[1,X])\) and
+\(N_S(x,y)=\#\{n\le x:\exists a\in S,\ a>y,\ a\mid n\}\).
+The latter count is zero for \(x<y\).
+
+\begin{lemma}\label{lem:rate-to-moment}
+If \(N_S(x,y)\ll x(\log y)^{-c}\) for \(x\ge y\ge3\), then
+\eqref{eq:pisot-large-moment} holds for \(c_a=\ind_S(a)\) and every
+\(0<\alpha<\min(c,1)/2\).
+\end{lemma}
+\begin{proof}
+Set \(\gamma=\min(c,1)/2\). The proportion with \(g_k>u\) is at most
+\(N_S(x,k)/x\). It is also at most
+\(N_S(x,y)/x+(1+\log y)/u\), for \(y\ge k\), by counting the divisors
+at most \(y\). Use the first bound until \(U=(\log k)^2\) and thereafter
+the second with \(y=\exp(\sqrt u)\), giving \(O(u^{-\gamma})\).
+Integration against \(\alpha u^{\alpha-1}\,du\) gives
+\(t_k\ll U^\alpha(\log k)^{-c}+U^{\alpha-\gamma}\).
+\end{proof}
+
+\begin{lemma}\label{lem:ew}
+Suppose \(S(X)\ll X/\log X\) and, for \(0<\varepsilon\le1/2\),
+\(\sum_{a\in S,\,a>y,\,\Omega(a)\le\varepsilon\log\log a}1/a
+\ll(\log y)^{-\varepsilon}\) for \(y\ge3\).
+Then \(N_S(x,y)\ll x(\log y)^{-\varepsilon^2/12}\).
+\end{lemma}
+\begin{proof}
+Erd\H{o}s and Wagstaff proved the large-divisor bound for \(p-1\)
+\cite[Theorem~2]{EW80}, and Ford determined its sharp order
+\cite[Theorem~1]{FordShift}. We split the count into three classes. Write \(n=am,\ a\in S,\ a>y\),
+\(L(t)=\log\log t,\ z_\pm=1\pm\varepsilon/2\), and
+\(\Omega_t(m)=\sum_{p\le t}v_p(m)\). Since
+\(\Omega_a(n)=\Omega(a)+\Omega_a(m)\), we may cover the count by the three conditions
+\[
+ \Omega(a)\le\varepsilon L(a),\qquad \Omega_a(m)\le z_- L(a),
+ \qquad \Omega_a(n)>z_+ L(a).
+\]
+The first class costs \(O(x(\log y)^{-\varepsilon})\).
+Put \(I(z)=z\log z-z+1\). With the products in
+Lemma~\ref{lem:divisor-effective}, Mertens' estimate gives
+\(G_z(t)\asymp_z(\log t)^{z-1}\), \(0<z<2\).
+For \(1\le z<2\), the nonnegative convolution gives
+\(\sum_{n\le X}z^{\Omega_t(n)}\le XG_z(t)\).
+For \(0<z\le1,\ t\le X\), the logarithmic weighting in that lemma
+applies to \(f(n)=z^{\Omega_t(n)}\), since \(f(p^jm)\le f(m)\).
+It gives \(\sum_{n\le X}f(n)\ll (X/\log X)\Pi(X)G_z(t)\).
+
+In the second class, for \(a\le\sqrt x\) this last estimate at
+\(t=a,\ X=x/a,\ z=z_-\) bounds the count by
+\(O((x/a)(\log a)^{-I(z_-)})\).
+The reciprocal sum of \(S\) in \((u,u^2]\) is \(O(1)\) by partial
+summation. Sum over \(u=y^{2^i}\). For \(a>\sqrt x\), count \(a\)
+first by \(O(x/(m\log x))\). Now \(m<\sqrt x<a\), hence
+\(\Omega(m)\le z_-L(x)\), giving a reciprocal sum over such \(m\) of
+\(\ll z_-^{-z_-L(x)}\Pi(\sqrt x)G_{z_-}(\sqrt x)\).
+Together these bounds give \(O(x(\log y)^{-I(z_-)})\).
+In the third class take \(t_i=\exp(2^i)\) and \(t_{i-1}<a\le t_i\).
+Then \(\Omega_{t_i}(n)>z_+(L(t_i)-\log2)\). The upper moment estimate
+costs \(O(x\,2^{-iI(z_+)})\) on this scale. Sum over \(t_i>y\).
+Finally \(I(1-u)\ge u^2/2\) and \(I(1+u)\ge u^2/2-u^3/6\)
+for \(0\le u<1\). The claimed exponent follows.
+\end{proof}
+
+\begin{lemma}\label{lem:shifted-omega}
+For fixed \(s\ne0\), \(0<w\le1,\ k\ge0\), and \(X\) sufficiently
+large in terms of \(s\),
+\[
+ \#\{p\le X:p+s\ge1,\ \Omega(p+s)\le k\}
+ \ll_s w^{-k}X(\log X)^{w-2}(\log\log X)^4.
+\]
+Here \(\Omega(1)=0\). The positive shifted primes satisfy Lemma~\ref{lem:ew} with
+\(\varepsilon=1/4\).
+\end{lemma}
+\begin{proof}
+Take \(z=X^{1/(\log\log X)^2}\), omit \(p\le z\) at cost \(O(z)\),
+and let \(b\) be the \(z\)-smooth part of \(p+s\).
+For \(b>\sqrt X\) a progression contributes at most \(3X/b\).
+With \(\sigma=1/\log z\), Rankin's bound for the sum is
+\[
+ 3X^{1-\sigma/2}\prod_{\ell\le z}(1-\ell^{\sigma-1})^{-1}
+ \ll X\exp(-(\log\log X)^2/2)(\log z)^e .
+\]
+Here and below products over \(\ell\) run over primes.
+The terms beyond first order in the logarithm cost \(O(1)\) for
+\(\sigma\le1/4\), and \(\ell^\sigma\le e\).
+
+For \(b\le\sqrt X\), sieve \(n\equiv-s\bmod b\) in \([1,X]\) by
+the two shifts \(0,s\) at the primes \(\max(4,w_1)<\ell\le z\)
+not dividing \(bs\). Each \(p\) in question survives.
+In Lemma~\ref{lem:sieve} take \(N=X,k_0=20,m=2\). We have
+\(\varepsilon_{2,20}<1\), \(z\le X^{1/176}\) for large \(X\),
+and the progression has at most \(2X/b\) terms.
+The bound, with Mertens' estimate, is
+\[
+ \ll_s \frac{X}{b(\log z)^2}\prod_{\ell\mid b}(1+4/\ell)
+       +X^{1/4}(\log X)^3 .
+\]
+Sum the absolute errors over \(b\le\sqrt X,\ \Omega(b)\le k\).
+In the main term use \(\ind_{\Omega(b)\le k}\le w^{\Omega(b)-k}\).
+The Euler factors are \(1+w/\ell+O(\ell^{-2})\) uniformly in \(w\),
+giving \(O_s(w^{-k}X(\log z)^{w-2})\), which absorbs all the errors.
+Substitution of \(z\) proves the estimate.
+
+The counting hypothesis of Lemma~\ref{lem:ew} is Chebyshev's bound.
+For \(a=p+s\in(Y,2Y]\), use \(X=2Y+|s|\), \(w=1/4\),
+\(k=(\log\log(2Y))/4\). The exceptional reciprocal mass on this
+interval is \(\ll(\log Y)^{-1-I(1/4)}(\log\log Y)^4\).
+Summing over \(Y=2^iy\) and using \(I(1/4)>0.4\) gives
+\(O((\log y)^{-1/4})\).
+\end{proof}
+
+\subsection{Reciprocal quadratic sums}\label{app:quadratic}
+This subsection proves Corollaries~\ref{cor:quadratic-reciprocals}
+and~\ref{cor:prime-index}.
+\begin{proof}[Proof of Corollary~\ref{cor:quadratic-reciprocals}]
+We first express the reciprocal sums as Lambert series. In the
+normal cases the main coefficients satisfy Theorem~\ref{thm:J},
+and an integral torus map removes the normalization of the $U$ sums.
+The correction coefficients have support of density zero and bounded
+mean. For the $V$ sum with $\varepsilon=1$ only the coefficient $h$
+defined below occurs.
+Write $\beta'=\varepsilon/\beta$ and
+$\gamma=\beta-\beta'=\sqrt\Delta$.
+The initial conditions and recurrence give
+\[
+ U_n=\frac{\beta^n-\beta'^n}{\gamma},\qquad
+ V_n=\beta^n+\beta'^n.
+\]
+The permitted ranges make $\beta>1$, $|\beta'|<1$ and $\Delta$ a
+nonsquare, so $\beta$ is a quadratic Pisot unit. Moreover,
+$\beta=(\beta^2+\varepsilon)/k$, hence
+$\mathbb Q(\beta^2)=\mathbb Q(\beta)$.
+All denominators used below are positive for $n\ge1$.
+Let
+\[
+ \Phi=\begin{pmatrix}0&1\\-\varepsilon&k\end{pmatrix},
+ \qquad
+ v=(2,k)^T,\qquad e_u=(1,\beta)^T.
+\]
+Then $P_uv=e_u$.
+
+Put
+$d_{\rm odd}(N)=\sum_{d\mid N,\ d\ {\rm odd}}1$ and
+$h(N)=\sum_{d\mid N,\ d\ {\rm odd}}\chi_4(d)$,
+where $\chi_4$ is the nonprincipal Dirichlet character modulo $4$.
+Geometric expansion, grouped by the exponent $N$, gives for
+$\varepsilon=-1$
+\begin{align*}
+ \frac1\gamma\sum_{n\ge1}\frac1{U_n}
+ &=
+ \sum_{N\ge1}d_{\rm odd}(N)(\beta^2)^{-N}
+ +\sum_{N\ {\rm odd}}h(N)\beta^{-N},\\
+ \sum_{n\ge1}\frac1{V_n}
+ &=
+ \sum_{N\ {\rm odd}}\tau(N)\beta^{-N}
+ +\sum_{N\ {\rm even}}h(N)\beta^{-N}.
+\end{align*}
+In the first line the main series is exactly $A_{\rm even}$:
+\[
+ \frac1{\gamma U_{2n}}
+ =\frac{\beta^{-2n}}{1-\beta^{-4n}}
+ =\sum_{j\ge0}(\beta^2)^{-(2j+1)n}.
+\]
+Summing over $n$ gives its $d_{\rm odd}$ coefficients.
+For $\varepsilon=1$, the corresponding identity is
+\[
+ \frac1\gamma\sum_{n\ge1}\frac1{U_n}
+ =\sum_{N\ge1}d_{\rm odd}(N)\beta^{-N}.
+\]
+Indeed
+$1/(\gamma U_n)=\beta^{-n}/(1-\varepsilon^n\beta^{-2n})$ and
+$1/V_n=\beta^{-n}/(1+\varepsilon^n\beta^{-2n})$.
+In the alternating geometric expansions the odd quotient $d=2j+1$
+has sign $(-1)^j=\chi_4(d)$.
+All the rearrangements are absolutely convergent, being majorized
+by a constant times $\sum_N\tau(N)\beta^{-N}<\infty$.
+
+The two main coefficient functions are in $\mathcal M_2^*$:
+outside the exceptional prime $2$ use $G_p(v)=v+1$;
+at $2$ use respectively $H_2(v)=1$ for $d_{\rm odd}$, and
+$H_2(v)=\ind_{\{v=0\}}$ for $\tau\ind_{\rm odd}$.
+For the first main series when $\varepsilon=-1$, apply
+Theorem~\ref{thm:J} to $\Phi^2$, the same $v$, and $d_{\rm odd}$.
+Its characteristic polynomial $x^2-(k^2+2)x+1$ is irreducible
+because $\beta^2$ also has degree two.
+The expanding projection is still $P_u$.
+Thus the main series has a Haar-generic even-time orbit under $\Phi$.
+The odd-time orbit is its image under the Haar-preserving
+automorphism $\Phi$, so the full orbit is Haar-generic.
+For the stated even-part pair, use the integral matrix
+$R_k=\left(\begin{smallmatrix}1&0\\1&k\end{smallmatrix}\right)$:
+it has determinant $k\ne0$ and
+$R_k(1,\beta)^T=(1,\beta^2)^T$, since $\beta^2=1+k\beta$.
+Its torus map is surjective and preserves Haar measure.
+The other main series are treated by Theorem~\ref{thm:J} for $\Phi$.
+
+We verify that the two correction series contribute orbits tending
+to zero in density. The Euler factors of $h$ are $v+1$ at primes
+$p\equiv1\pmod4$, and $1-1+\cdots+(-1)^v$ at primes
+$p\equiv3\pmod4$; the factor at $2$ is one.
+Thus $h\ge0$, and its support avoids $v_p(N)=1$ for every
+$p\equiv3\pmod4$.
+Their reciprocal sum diverges by
+\eqref{prime:modfour}.
+For any finite collection of these primes, CRT bounds the upper
+density of the support of $h$ by
+$\prod_p(1-1/p+1/p^2)$; these products tend to zero.
+Also
+\[
+ 0\le\sum_{N\le X}h(N)
+ =\sum_{\substack{d\le X\\d\ {\rm odd}}}
+   \chi_4(d)\lfloor X/d\rfloor
+ \le X,
+\]
+because the last sum alternates with nonincreasing nonnegative
+magnitudes.
+Both $c(N)=h(N)\ind_{\{N\ {\rm odd}\}}$ and
+$c(N)=h(N)\ind_{\{N\ {\rm even}\}}$ inherit these two properties.
+
+For either $c$, extend it by zero to nonpositive arguments and
+apply Lemma~\ref{lem:bilateral}.
+For every fixed $H$, all coefficients $c(m+j)$ with $|j|\le H$
+vanish outside a set of $m\le X$ of size $o_H(X)$.
+The remaining two kernels have norms $O(\beta^{-|j|})$, since
+$\rho_\Phi=\beta^{-1}$. For $m$ uniform on $[1,X]$ and $|j|\le X$,
+$\E c(m+j)\le X^{-1}\sum_{n\le2X}c(n)\le2$, and $0\le c\le\tau$.
+Lemma~\ref{transfer:geometric-tails}, with $\eta=1$, $N=X$, $A_X=2$,
+$r=0$, $b=\beta$ and $\rho=\beta^{-1}$, therefore bounds the mean norm
+of both tails beyond $H$ by $O(\beta^{-H})+o(1)$.
+Markov's inequality, first with $X\to\infty$ and then $H\to\infty$,
+shows that the correction orbit tends to zero in density.
+Adding it to a Haar-generic orbit preserves continuous averages by
+uniform continuity.
+This proves Haar genericity for the normalized $U$ series for both
+signs and for the $V$ series with $\varepsilon=-1$.
+
+Finally the integral matrix
+\[
+ S=2\Phi-kI
+  =\begin{pmatrix}-k&2\\-2\varepsilon&k\end{pmatrix}
+ \quad\text{satisfies}\quad
+ Se_u=\gamma e_u,\qquad \det S=-\Delta\ne0.
+\]
+It commutes with $\Phi$ and induces a surjective,
+Haar-preserving torus endomorphism.
+Applying it removes the factor $1/\gamma$ from the $U$ series.
+Lemma~\ref{lem:mme}(ii) gives the asserted normality in these cases.
+
+For $\varepsilon=1$, put $q=\beta^{-1}$ and extend $h$ by zero
+to nonpositive indices. Expanding $1/V_n=q^n/(1+q^{2n})$ as above
+gives $\xi=\sum_{N\ge1}h(N)q^N<q/(1-q)<1$. The same truncation
+and tail estimate, now with $c=h$, give
+$W_m=\sum_{j\in\mathbb Z}h(m+j)q^{|j|}\to0$ in density.
+Lemma~\ref{lem:bilateral} bounds the distance of the pair orbit
+from zero by $O_\beta(W_m)$. Hence the orbit tends to zero in
+density, and Lemma~\ref{lem:mme}(ii) excludes normality.
+
+Let $y_m=\sum_{N=1}^m h(N)q^N$, with $m\ge1$. A $\beta$-integer
+is a number whose greedy expansion uses only nonnegative powers of $\beta$.
+Since $q=k-\beta$, we have $\beta^{m-1}y_m\in\mathbb Z[\beta]$.
+Whenever $W_m<1$,
+the conjugate of $\beta^{m-1}y_m$ lies in $[0,\beta)$, since it is
+$\beta\sum_{j\ge0}h(m-j)q^j$. Thus $\beta^{m-1}y_m$ is a
+$\beta$-integer by \cite[Proposition~2.3]{MV14}, so the greedy
+expansion of $y_m$ is zero from place $m$ onwards. Follow its first
+$m$ digits by the greedy expansion of $\beta^m(\xi-y_m)\le W_m<1$.
+This represents $\xi$. Write $d_\beta(y)$ for the greedy fractional
+digit string of $0\le y<1$ and $d_\beta^*(1)$ for its digitwise
+limit as $y\uparrow1$. By \cite{Par60}, a digit string is greedy
+if and only if every suffix is lexicographically smaller than $d_\beta^*(1)$.
+Here the endpoint algorithm has first digit $k-1$ and fixed
+remainder $1-q$, so $d_\beta^*(1)=(k-1)(k-2)^\omega$,
+where $\omega$ denotes infinite repetition. Since $k\ge3$, we have
+$k-2\ge1$, so the digit $0$ does not occur in $d_\beta^*(1)$.
+Each suffix starting in the prefix agrees
+with a suffix of $d_\beta(y_m)$ through the final zero of the prefix,
+by which point the strict comparison is decided. Every later suffix
+is admissible. Thus digit $m$ is zero on the density-one set
+$\{m:W_m<1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:prime-index}]
+Keep $\gamma$, $\Phi$, $v$, $e_u$ and $S$ from the proof of
+Corollary~\ref{cor:quadratic-reciprocals}. Let
+$\mathcal A'=\mathcal A\setminus\{2\}$,
+$\omega_{\mathcal A'}(N)=\#\{p\in\mathcal A':p\mid N\}$ and
+$f_{\mathcal A'}(N)=\sum_{p\in\mathcal A',\,p\mid N}\chi_4(p)$.
+Both are additive, with values $0,\pm1$ at prime powers, and nonzero
+at a prime $p$ exactly for $p\in\mathcal A'$. Let $p$ be an odd prime.
+As in that proof,
+$1/(\gamma U_p)=\beta^{-p}/(1-\varepsilon\beta^{-2p})$ and
+$1/V_p=\beta^{-p}/(1+\varepsilon\beta^{-2p})$. If $p\mid N$, then
+$N/p$ is odd exactly when $N$ is, and then
+$\chi_4(N/p)=\chi_4(N)\chi_4(p)$. Geometric expansion, grouped by the
+exponent, therefore gives
+\begin{align*}
+ \sum_{p\in\mathcal A'}\frac{\beta^{-p}}{1-\beta^{-2p}}
+ &=\sum_{N\ge1}\ind_{\{N\ \mathrm{odd}\}}\,
+    \omega_{\mathcal A'}(N)\beta^{-N},\\
+ \sum_{p\in\mathcal A'}\frac{\beta^{-p}}{1+\beta^{-2p}}
+ &=\sum_{N\ge1}\chi_4(N)f_{\mathcal A'}(N)\beta^{-N}.
+\end{align*}
+For $\varepsilon=-1$ the first series is
+$\sum_{p\in\mathcal A'}1/V_p$ and the second is
+$\gamma^{-1}\sum_{p\in\mathcal A'}1/U_p$; for $\varepsilon=1$ the
+roles are interchanged. By Theorem~\ref{thm:addpisot-twist} with
+$e=\pi=0$ and $\chi=\ind_{\rm odd}$, respectively $\chi=\chi_4$, each
+is normal in base $\beta$ exactly when $\sum_{p\in\mathcal A}1/p$
+diverges; by the proof of that theorem its orbit is otherwise a
+Ces\`aro limit of periodic sequences.
+
+Apply $S$ to the normalized odd-prime $U$-sum. Its torus map
+preserves Haar measure and sends periodic sequences to periodic
+sequences, so it preserves the conclusion in each case, including
+Ces\`aro approximation in the convergent case. If $2\in\mathcal A$,
+add the rational terms $1/k$ and $1/(k^2-2\varepsilon)$ to the
+respective sums. The orbit of $re_u$ for rational $r$ differs from
+the eventually periodic orbit of $rv$ by $O(\rho_\Phi^m)$, so this
+addition changes neither conclusion. In the divergent case the trace
+argument excludes $\mathbb Q(\beta)$.
+
+Finally, for every Pisot number $\beta$,
+\[
+ \sum_{p\in\mathcal A}\frac1{\beta^p+1}
+ =\sum_{N\ge1}\bigl((-1)^{N-1}\omega_{\mathcal A'}(N)+\pi(N)\bigr)
+   \beta^{-N},
+ \qquad
+ \pi(N)=\ind_{\{2\in\mathcal A\}}
+ \bigl(\ind_{\{4\mid N-2\}}-\ind_{\{4\mid N\}}\bigr),
+\]
+since $(-1)^{N/p-1}=(-1)^{N-1}$ for odd $p\mid N$. The factor
+$\chi(N)=(-1)^{N-1}$ never vanishes, and
+Theorem~\ref{thm:addpisot-twist} applies with period $4$.
+For a thin change of indices put $c_a=\ind_A(a)-\ind_{\mathcal A}(a)$.
+The geometric expansions of $(\gamma U_a)^{-1}$, $V_a^{-1}$ and
+$(\beta^a+1)^{-1}$ have coefficients of absolute value at most one,
+supported on multiples of $a$ and periodic with period dividing $4a$.
+Truncated to $a\le H$, the coefficients of the change are therefore an
+integer-valued periodic sequence, and the remainder has mean absolute
+value at most $\eta_H=\sum_{a>H}|c_a|/a$.
+Lemma~\ref{transfer:periodic-approximation}, followed by the same map
+$S$ for the $U$-sum,
+preserves Haar genericity in the divergent case and approximation by
+periodic sequences in the convergent case; the trace argument again
+excludes $\mathbb Q(\beta)$ in the normal case.
+\end{proof}
+
+\subsection{Profiles on the resonant lattice}\label{app:lattice-profile}
+We extend the exchange construction of \S\ref{ssec:construction} to the
+resonant lattice. For a set $\mathcal Q$ of primes let
+$\omega_{\mathcal Q}(n)$ and $\Omega_{\mathcal Q}(n)$ count the prime
+factors of $n$ in $\mathcal Q$ without and with multiplicity, respectively,
+and put $A_{\mathcal Q}(x)=\sum_{p\le x,\,p\in\mathcal Q}1/p$.
+
+\begin{proposition}[Profiles on the resonant lattice]\label{prop:lattice-profile}
+Let $c\ge2$ and $\mathsf r,\mathsf t\ge1$ be integers and put
+$B=c^{\mathsf r}$, $a=c^{\mathsf t}$. Let $g\in\mathcal M_a^*$
+have active primes $\mathcal P_0$, and let $\delta>0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Let $f=\omega_{\mathcal P_0}$ or $f=\Omega_{\mathcal P_0}$, and let
+$\psi$ satisfy the profile hypotheses of Theorem~\ref{thm:K} with
+$s_v\ge v^{-1/2+\delta}$ for all large $v$. Then
+$\sum_{n\ge1}\psi(f(n))g(n)B^{-n}$ is normal in base $B$.
+\item Let $\mathcal Q\subseteq\mathcal P_0$ with
+$A_{\mathcal Q}(x)\ge A(x)^\delta$ and
+$A_{\mathcal P_0\setminus\mathcal Q}(x)\ge A(x)^\delta$ for all large
+$x$, and let $f=\omega_{\mathcal Q}$ or $f=\Omega_{\mathcal Q}$. Then
+$\sum_{n\ge1}f(n)g(n)B^{-n}$ is normal in base $B$.
+\end{enumerate}
+For $g\in\mathcal M_a$ with all primes active, the corresponding
+series $\sum_{n\ge1}u(n)B^{-n}$ is normal in base $B$ for every
+$u:\mathbb N\to\Z$ with $|u(n)|\le CK^{\Omega(n)}$ for some $C>0$, $K\ge2$,
+that agrees with
+$\psi(f(n))g(n)$, respectively $f(n)g(n)$, at squarefree $n$ and
+depends only on the multisets of the exponents $v_p(n)\ge1$ at the
+primes in $\mathcal Q$ and at the other primes. In \textup{(i)} take
+$\mathcal Q=\mathcal P_0$.
+\end{proposition}
+
+\begin{proof}
+We use the exact height of a site as its card in the exchange of
+\S\ref{ssec:construction}. At fixed height the argument of the profile
+varies with the site, and the lower slope bound limits how many
+arguments can give values in a short interval. In
+\textup{(ii)} the split of the total count supplies the scatter instead.
+
+\emph{The frame.} Write $u$ for the coefficient. We may decrease $\delta$
+to at most $1/4$ and, by reflection, assume $\psi$ non-decreasing on
+$[x_\psi,\infty)$. By Appendix~\ref{app:profile-comparison},
+$|\psi(v)|\le C_\psi2^v$. Since $f(n)\le\Omega_{\mathcal P_0}(n)$
+and simple inactive primes outside $S_0$ contribute a factor one to $g$,
+we have $|u|^{\eta_0}\le CM$ for the majorant $M$ in the proof of
+Lemma~\ref{lem:active-mean}, with $\eta_0=\log(3/2)/\log(2K_*)$.
+In the extension use $\eta_0=\log(3/2)/\log K$ and all primes active.
+Thus the proof of Lemma~\ref{lem:tail} applies.
+
+Use \S\ref{ssec:parameters} with $\lambda=A(Y)$ and the classes
+$\mathcal P_0$ in \textup{(i)}, $\mathcal Q$ and
+$\mathcal P_0\setminus\mathcal Q$ in \textup{(ii)}, all of value $a$.
+In \textup{(ii)} keep $\mathcal Q$ as class~$1$ regardless of its mass.
+At $t=t_d+dj$ the exponents at $p\le D$ are fixed by $s$ and
+$E_t^{\rm cap}$, and $Q_t$ records the repeated large primes with
+their classes. Subtracting their numbers in each class from
+$Z_{t,i}+V_{t,i}$ gives the simple large counts there. These data
+determine $u(m_d+j)$ by Lemma~\ref{lem:structure} and the multiset
+hypothesis in the extension. At each site use this rule with the
+model counts $\zeta_{t,i}$. Use the member formula below whenever
+$Q_t=\varnothing$ and $v_p(n+t)\le v_p(d)$ for $p\le D$, even for
+unrealizable model counts. Set the term to zero for all other
+impossible local data.
+The coupling, remainder and recovery estimates for
+Theorem~\ref{thm:I} apply unchanged. In Proposition~\ref{prop:frame}
+let $\eta_w$ record the number $P_d$ of selected cards in each row
+and take $G_s(w,e)=\sum_dP_d\log_2(1/\vartheta)$.
+For the atom bound fix $s,w$ and use the marginal product law of
+$Z^*$ without conditioning on $W=w$. We work on finer records
+and sum over them.
+
+\emph{Cells.} Take $L_0=\lceil\nu^{9/10}\rceil$ and the centers
+$\bar v_i$ of Lemma~\ref{lem:var}. Put $\bar v=\sum_i\bar v_i$,
+$V_t=\sum_iV_{t,i}$ and $\zeta_t=\sum_i\zeta_{t,i}$. The height $h_t$
+and its model counterpart are specified by
+\[
+ y_t=-h_t=\mathsf t(\zeta_t+V_t)-\mathsf r j,\qquad
+ y_t^\circ=\mathsf t(\zeta_t+\bar v)-\mathsf r j.
+\]
+In both cases $H\asymp\sqrt\mu$, $k\asymp\nu$ and
+$G\asymp\lambda$ will be chosen below with
+$G\ge\mathsf t(\mu+\bar v)$. Take consecutive full cells $[b,b+H)$,
+$b\in H\Z$, in $[-\mathsf r\ell+2G,-4H-G)$, losing only $O(G+H)$
+at the ends. The sites with
+$b\le\mathsf t(\mu+\bar v)-\mathsf r j<b+H$ form a window of
+$K_b=H/\mathsf r+O(1)$ consecutive integers in $[1,\ell]$.
+Among its rough sites take a most numerous residue class of $j$
+modulo $\mathsf t$, breaking ties by least residue. These \emph{base
+sites} are chosen before $W$ is read.
+
+A base site is a \emph{member} if $Q_t=\varnothing$ and
+$|V_{t,i}-\bar v_i|\le L_0$ for every $i$. We require also that the
+recorded exponents of $n+t$ at $p\le D$ be at most $v_p(d)$,
+automatic at actual rough sites. Then the actual $m_d+j$ is squarefree.
+By Lemma~\ref{lem:structure}(a),(d) the model term including
+$B^{-j}$, divided by $C_*$, is
+$\psi(\zeta_t+V_t)c^{y_t}$ in \textup{(i)} and
+$(\zeta_{t,1}+V_{t,1})c^{y_t}$ in \textup{(ii)}.
+For actual data set $\zeta_{t,i}=Z_{t,i}$.
+The target intervals now have length $\iota=c^{-\mathsf r\ell}/|C_*|$
+and gaps at least $1/(2|C_*|)$.
+Use left-closed, right-open bands throughout.
+From the left of each cell take full blocks of length $k+L_1$,
+$L_1=(4\mathsf t+1)L_0$, calling their first $L_1$ units the bottoms.
+Since $|y_t-y_t^\circ|\le2\mathsf tL_0$ at members, a model hit
+in the middle $L_0$ units gives an actual hit in the bottom.
+Each cell uses only the members of its own window. Values of $y_t$
+in distinct bottoms differ by more than $k$, also across cells.
+
+\emph{(i) Height cards.} Writing $c_\psi$ for the width constant
+in \eqref{K:slope}, take
+\[
+ H=\lfloor\min(1,c_\psi/10)\sqrt\mu\rfloor,\quad
+ k=\delta\nu/(2\log c),\quad G=(8\mathsf t+7)\lambda,\quad
+ v_*=\lfloor\mu+\bar v-3H\rfloor .
+\]
+Put $s_*=s_{v_*}$ and $R_\psi=5\Gamma s_*H+1$. Since
+$\mu\sim\lambda$, $\bar v=O(\nu)$ and $5H\le c_\psi\sqrt{v_*}$,
+we have $H\min(1,s_*)\gg\lambda^\delta$.
+Also $R_\psi\ll 2^{v_*+5H}$ by the lower bound in \eqref{K:slope}
+at $v_*,v_*+5H$ and the exponential bound on $\psi$.
+
+Record the multiset of member heights in each cell and all counts
+outside the members. Given this record, assign labels uniformly to
+equal copies. By Lemma~\ref{lem:unshared} the cells use disjoint
+offsets. The assignments are therefore independent across cells,
+with product weights as in \S\ref{ssec:construction}. The weight
+of height $h$ at site $j$ is
+$\pi((\mathsf r j-h)/\mathsf t-V_t)$, where
+$\pi(z)=\P(\mathrm{Pois}(\mu)=z)$, zero for $z<0$.
+The common residue makes the argument integral.
+
+A cell is active if at least $T=c_*\varrho H$ member cards have
+$y_t$ in the reserve $[b-2H,b-H)$, with $c_*>0$ small and fixed.
+In each occupied bottom of an active cell select a card of least
+$y_t$, breaking ties by label. Reveal all placements except those
+of selected cards and the reserves of cells with selections.
+Open the selections in decreasing order of $y_t$, releasing each
+reserve immediately after its cell's last selection. Every hidden
+reserve is at least $H$ below the current $y_t$ in its row.
+
+Apply Lemma~\ref{lem:tower} in each row. For every hidden card of
+height $h$ and every free site $j$ of its cell,
+\[
+ (\mathsf r j-h)/\mathsf t\in
+ \mu+\bar v+[-3H/\mathsf t,H/\mathsf t]\subset[v_*,v_*+5H].
+\]
+Before opening selection $m$, put all open contributions and
+$\psi(v_*)c^{-h}$ for each hidden card in $K_m$. The excess lies in $[0,R_\psi c^{-h}]$ by
+\eqref{K:slope}. For selection $m$ of height $h_m$, the current
+excess $Y_m$ and the remaining hidden excess $T_m$ satisfy
+\[
+ 0\le Y_m\le R_\psi c^{-h_m},\qquad
+ 0\le T_m\le\tau_m:=R_\psi c^{-h_m}
+ \left(\frac{c^{-k}}{1-c^{-k}}+L'c^{-H}\right)
+ \le3R_\psi c^{-h_m-k}.
+\]
+Both bounds are $o(1)$ since $h_m\ge G$. This gives (T1), and
+the earlier contributions are known as required in (T3).
+
+For (T2), each free Poisson index is at least
+$\mu-3H-L_0\ge\mu/2$. Changing cards in the cell changes it by
+at most $3H$. Changing sites changes it by at most $H+2L_0$. The factorial
+comparison of \S\ref{ssec:construction} thus bounds the
+transposition ratio by $\exp(6H(H+2L_0)/\mu)\le e^7$.
+For a fixed card the profile arguments are distinct integers.
+If their values after scaling and subtraction lie in an interval
+of length $\iota+\tau_m$, their diameter in the argument is at most
+\[
+ \frac{\Gamma}{s_*}\bigl(1+\iota c^{h_m}+3R_\psi c^{-k}\bigr)
+\]
+by \eqref{K:slope}. As $\iota c^{h_m}\le c^{-2G}/|C_*|$, at most
+$C(1+1/s_*+Hc^{-k})$ sites qualify. There are at least $T$
+free places, so Lemma~\ref{lem:exchange} gives (T2) with
+\[
+ \vartheta\ll\varrho^{-1}\bigl(H^{-1}+(s_*H)^{-1}+c^{-k}\bigr)
+ \ll c^{-k}/\varrho .
+\]
+Take a sufficiently large constant times the last bound.
+The tower estimate and independence between rows give the first
+gain condition.
+
+\emph{(ii) Splitting the total.} Write $\mu_1,\mu_2$ for the two
+window masses, $m=\min(\mu_1,\mu_2)$ and $p=\mu_1/\mu$.
+Omitting $O(\nu)$ from each reciprocal sum leaves
+$m\ge\lambda^\delta/2$ by \eqref{par:orders}. Take
+\[
+ H=\lfloor\sqrt\mu\rfloor,\quad G=8\mathsf t\lambda,\quad
+ W_0=L_0\sqrt{2m},\qquad k=\log_c(16L_0\sqrt m).
+\]
+There is no reserve. A member is eligible if
+$|\zeta_t-\mu|\le4\sqrt\mu$ and $|\zeta_{t,1}-p\zeta_t|\le W_0$.
+In each bottom containing eligible members select one of least
+$y_t$, breaking ties by least $j$. Record the totals, the tests and
+the counts at all unselected sites.
+
+Given the total $z$, the first count is binomial with parameters
+$z,p$. In the central range $zp(1-p)\le2m$, so the second test
+retains probability at least $1-L_0^{-2}$. On each record the
+selected counts are independent with these truncated laws, since
+any replacements within their windows preserve both heights and
+selection. By Lemma~\ref{lem:poissonmass}, with lower-bound constant
+$c_{\rm P}$, the product of the two Poisson masses divided by that
+of the total is at most $9\sqrt\mu/(c_{\rm P}\sqrt{\mu_1\mu_2})$.
+Thus each retained atom is at most
+$\vartheta=13/(c_{\rm P}\sqrt m)$ for large $Y$, since $9\sqrt2<13$.
+
+The step at a selected site is $c^{y_t}$ and the range has length at
+most $2W_0c^{y_t}$. In decreasing order the steps fall by factors
+at least $c^k\ge8W_0$. The whole row therefore varies by at most
+$4W_0c^{-G}=o(1)$, and after a step $w'$ the remaining variation is
+at most $4W_0w'c^{-k}\le w'/2$. Two assignments giving the same
+word must lie in the same target interval. At their first differing
+count the sums would differ by at least $w'/2>\iota$, since
+$\iota/w'\le c^{-2G}/|C_*|$. Thus on each record a joint word determines every
+selected split. By Lemma~\ref{lem:unshared} the selected sites
+are distinct across rows as well. Multiplication of the atom
+bounds gives the first gain condition.
+
+\emph{Coverage.} We adapt Lemma~\ref{lem:coverage} to both cases.
+Fix $d,b$ and let $I_b=\lfloor H/(k+L_1)\rfloor$. By Lemma~\ref{lem:chain},
+except on a proportion $O((\varrho H)^{-1})$ of residues, at
+least $\varrho K_b/2$ sites are rough, leaving at least
+$\varrho H/(4\mathsf r\mathsf t)$ base sites. At each such site,
+placing $y_t^\circ$ in a strip of width $w'\ge2\mathsf t$ in
+$[b-2H,b+H)$ allows at least $w'/(2\mathsf t)$ integer totals,
+all within $3H/\mathsf t$ of $\mu$. By Lemma~\ref{lem:poissonmass}
+and $H\asymp\sqrt\mu$, the middle of each bottom is thus hit with
+probability at least $c_{\rm hit}L_0/H$ for some fixed $c_{\rm hit}>0$, including
+the two tests in \textup{(ii)} by the conditional bound above.
+In \textup{(i)} the reserve trimmed by $2\mathsf tL_0$ at either
+end has width at least $H/2$ and hit probability at least $c_{\rm hit}$,
+decreasing $c_{\rm hit}$ if necessary. For fixed $s,d$ these model tests
+are independent over the base sites. Thus the probability of
+missing a given middle is at most $e^{-c'\varrho L_0}=o(1)$.
+For $c_*\le c_{\rm hit}/(16\mathsf r\mathsf t)$ the expected reserve count
+is at least $4T$, so the probability of fewer than $2T$ hits
+is $O(T^{-1})$ by Chebyshev.
+
+Let $F_b$ count base sites failing membership. As in
+Lemma~\ref{lem:coverage}, $\E_{s,n}F_b\le p_{\rm out}\varrho K_b$.
+Outside the reserve exception deletions cost at most
+$F_b+I_bF_b/T$ bottoms in \textup{(i)}, since each deletion loses
+at most one middle and deactivation requires more than $T$
+deletions. In \textup{(ii)} the cost is at most $F_b$.
+Surviving hits give actual cards in the required bands.
+Since $\sum_b K_b\le\ell$, $\sum_b I_b\sim\mathsf r\ell/(k+L_1)$,
+$p_{\rm out}=O(\nu^{-4/5})$ and $\varrho\asymp\nu^{-1/2}$, the
+expected count per row is at least
+$(1-o(1))\mathsf r\ell/(k+L_1)$, with no independence assumption
+on $W$ and $Z^*$. In both cases
+$\log_c(1/\vartheta)=k+O(\log\nu)\sim k+L_1$.
+Multiplying by $\log_2(1/\vartheta)$ and summing over rows
+gives the second gain condition with $h=\mathsf r\log_2c=\log_2B$.
+Lemma~\ref{lem:deficit} completes the proof.
+\end{proof}
+
+\begin{corollary}[Lambert series with additive weights]\label{cor:lattice-lambert}
+Let $B\ge2$ be an integer.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The numbers $\sum_{n\ge1}\Omega(n)/(B^n-1)$ and
+$\sum_{n\ge1}\omega(n)/(B^n-1)=\sum_pE(B^p)$ are normal in base $B$.
+\item Let $\mathcal Q$ be a set of primes. Suppose that
+$\liminf_{x\to\infty}A_{\mathcal Q}(x)/\log\log x>0$ or that, for
+some $\delta>0$ and all large $x$, both $A_{\mathcal Q}(x)$ and the
+reciprocal sum of the primes $p\le x$ outside $\mathcal Q$ are at
+least $(\log\log x)^\delta$. Then $\sum_{p\in\mathcal Q}E(B^p)$ is
+normal in base $B$, in particular for the primes $p\equiv1\pmod4$.
+\end{enumerate}
+If $B$ is a power of two, no single $E(B^p)$ is normal in base $B$.
+\end{corollary}
+
+\begin{proof}
+For $w=\Omega$ or $\omega_{\mathcal Q}$ we have $0\le w(n)\le n$,
+so geometric summation gives
+$\sum_nw(n)(B^n-1)^{-1}=\sum_N\bigl(\sum_{d\mid N}w(d)\bigr)B^{-N}$.
+Pairing $d$ with $N/d$ gives
+$\sum_{d\mid N}\Omega(d)=\frac12\Omega(N)\tau(N)$, and
+\[
+ \sum_{d\mid N}\omega_{\mathcal Q}(d)
+ =\sum_{p\mid N,\,p\in\mathcal Q}\tau(N/p)
+ =\tau(N)\sum_{p^e\,\|\,N,\ p\in\mathcal Q}\frac e{e+1}
+\]
+is the coefficient of $B^{-N}$ in $\sum_{p\in\mathcal Q}E(B^p)$,
+since $E(B^p)=\sum_{k\ge1}\tau(k)B^{-pk}$. Take all primes in (a).
+Twice either coefficient is at most $\Omega(N)\tau(N)\le4^{\Omega(N)}$,
+since $\omega_{\mathcal Q}(d)\le\Omega(d)$ and $\tau(N)\le2^{\Omega(N)}$.
+The doubled coefficients
+depend only on the exponents in and outside $\mathcal Q$, and equal
+$\Omega(N)\tau(N)$, respectively $\omega_{\mathcal Q}(N)\tau(N)$, at
+squarefree $N$. The example follows from \eqref{prime:modfour}.
+
+First suppose that $B$ is a power of two. Apply Proposition~\ref{prop:lattice-profile} with
+$\tau\in\mathcal M_2$, $c=2$, $\mathsf t=1$, $\psi(v)=v$ and $s_v=1$,
+using $\delta=1/2$ in (a). This also proves the two-sided case of
+(b) with $\delta/2$, since $A(x)=\log\log x+O(1)$ by
+\eqref{prime:mertens}.
+
+Suppose now that the lower limit in (b) is positive.
+Use the frame and cells of Proposition~\ref{prop:lattice-profile}\textup{(ii)}
+with $B=2^{\mathsf r}$.
+By \eqref{par:orders} we have $\mu_1\ge\kappa\mu$ for some fixed
+$0<\kappa\le1$ at all large scales. Take
+$H=\lfloor\kappa\sqrt\mu/100\rfloor$, $k=\nu/(8\log2)$ and $G=15\lambda$.
+Use the exchange of part~\textup{(i)} with cards
+$(y,z)=(y_t,\zeta_{t,2})$, allowing only cards with
+$|z-\mu_2|\le2\sqrt\mu$ for selections and reserves.
+Record the multiset of member pairs in each cell and all outside
+counts. Label the copies distinctly, uniformly permuting labels among
+identical pairs, and break ties by label.
+At site $j$ the weight and term are
+\[
+ \pi_{\mu_1}(\mathsf r j+y-V_t-z)\pi_{\mu_2}(z),
+ \qquad (\mathsf r j+y-V_{t,2}-z)2^y,
+\]
+where $\pi_m$ denotes Poisson mass of mean $m$.
+The second mass cancels in exchanges, also when $\mu_2=0$ and $z=0$.
+At any free site the first index is $\mu_1+O(\sqrt\mu)\ge\mu_1/2$.
+Changing cards varies it by at most $3H+4\sqrt\mu$, changing sites
+by at most $H+4L_0\le2H$. The same factorial comparison bounds
+the transposition ratio by $\exp(4H(3H+4\sqrt\mu)/\mu_1)\le e^7$.
+
+Put $R_0=\mu+\bar v-b-H-\bar v_2-L_0$ in this cell.
+Subtracting $(y-z+R_0)2^y$ leaves
+$(\mathsf r j-V_{t,2}-R_0)2^y\in[0,(H+2L_0)2^y]$
+by the window and membership conditions. Apply the same tower bound
+with $R_\psi=H+2L_0$. For a fixed card, sites meeting the interval
+in \textup{(T2)} have $\mathsf r j$ in an interval of length at most
+$2L_0+\iota2^{-y}+3R_\psi2^{-k}$, since $|V_{t,2}-\bar v_2|\le L_0$.
+As $L_0=o(H2^{-k})$, Lemma~\ref{lem:exchange} again gives
+$\vartheta\ll2^{-k}/\varrho$.
+
+For coverage, given a model total $n$ hitting a middle or trimmed
+reserve, $|n-\mu|\le3H$. The conditional binomial count $z$ has
+mean within $3H$ of $\mu_2$ and variance at most $n/4\le\mu/2$.
+Thus the restriction on $z$ retains at least half the mass by
+Chebyshev. Apply this test before deleting nonmembers. The coverage
+and gain estimates of \textup{(i)} follow with $c_{\rm hit}$ and
+$c_*$ reduced accordingly.
+
+Suppose instead that $B$ is not a power of two. The mantissas now
+supply the scatter, and the linear factor varies little on the
+hidden cards. Use the frame of Proposition~\ref{prop:lattice-profile}
+with two classes of value $2$, allowing the complement of $\mathcal Q$
+to be empty. In \S\ref{ssec:construction} take $\beta=B$ and a class
+of largest window mass as pivot, relabelled $1$. Write $i$ for the index
+of $\mathcal Q$ after relabelling. By \eqref{par:orders}, removing
+$O(\nu)$ from the reciprocal sum leaves $\mu_i\ge\lambda^\gamma/2$,
+with $\gamma=1/2$ under the positive lower limit and $\gamma=\delta/2$
+under the other hypothesis. Increase $\kappa$ in \eqref{X:type}
+for $\alpha_0=\log_2 B$ to at least $2/\gamma$.
+
+Use the cards and windows of \S\ref{ssec:construction}, writing
+$H=H_{\rm cell}$. If $i\ne1$, require also
+$|z_i-\mu_i|\le L_0\sqrt{\mu_i}$ for eligibility in both selection
+and reserve. This test depends only on the card, leaving the
+conditional exchange weights unchanged. In Lemma~\ref{lem:coverage}
+count typical base cards first, then delete failures of the extra
+test along with nonmembers. By Chebyshev under the Poisson marginal
+this adds at most $L_0^{-2}$ to $p_{\rm out}$, so coverage is unchanged.
+
+At a member the doubled coefficient gives the term in
+\eqref{eq:card-factor} multiplied by $F_t=\zeta_{t,i}+V_{t,i}$.
+Put $F_0=\mu_i+\bar v_i\asymp\mu_i$, since $\bar v_i=O(\nu)$.
+For any hidden card at any free site in its cell,
+Lemma~\ref{lem:card-local} if $i=1$, and the extra test otherwise, give
+\[
+ \left|F_t/F_0-1\right|\le
+ e:=\frac{(L_0+4)\sqrt{\mu_i}+L_0}{\mu_i}\le 2^{-k}.
+\]
+Indeed $k\log 2=(1/(2\kappa)+o(1))\log H$ and
+$H\asymp\sqrt\lambda$, whereas $e\ll L_0\lambda^{-\gamma/2}$.
+
+In Lemma~\ref{lem:tower} take $Y_m=F_{t_m}\rho_{t_m}2^{s_m}$.
+Since $0\le F_t\le2F_0$ on hidden cards, multiply the tail bound
+of \S\ref{ssec:construction} by $2F_0$. Both bounds are
+$O(F_0\rho_+2^{-4H})=o(1)$, giving (T1) and (T3) with the same
+revelations. For (T2), divide the interval by $F_0 2^{s_m}$ and
+enlarge it at each end by $\rho_+e$ to contain every possible
+$\rho_{t_m}$. Its length is $O(2^{-2\mathsf M}+\rho_+2^{-k})$
+since $F_0\ge1$ and $\iota 2^{-s_m}\le2^{-2\mathsf M}$.
+As $\rho_t\ge2^{-2L_0}$, the admissible $\log_2\rho_{t_m}$
+span $O(2^{4L_0-k})=o(H^{-1/(2\kappa)})$.
+Thus Lemmas~\ref{lem:cells} and~\ref{lem:exchange} give
+\eqref{X:atom} as before. Now \eqref{X:gain} and coverage give normality
+by Proposition~\ref{prop:frame}, as in Theorem~\ref{thm:I}.
+
+In both cases Lemma~\ref{lem:normal-transfers}(a) removes the factor two.
+Finally, if $B$ is a power of two, $E(B^p)$ is not normal in base $B^p$
+(Corollary~\ref{cor:EB}), hence not in base $B$
+(Lemma~\ref{lem:normal-transfers}(b)).
+\end{proof}

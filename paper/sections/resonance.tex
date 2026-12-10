@@ -1,0 +1,115 @@
+\section{Resonance}\label{sec:resonance}
+For part~(ii) of Theorem~\ref{thm:main-multiplicative}, write
+$a_i=c^{\mathsf t_i}$, $B=c^{\mathsf r}$ with integer $c\ge2$;
+prime factorization gives this form for dependent integers. The terms
+$\prod_i a_i^{Z_i}B^{-j}=c^{\sum_i\mathsf t_iZ_i-\mathsf rj}$ have
+integral heights. Our constant-block lower bound gives nonnormality
+for $B\ge3$, and for $B=2$ with sufficiently sparse support, also
+for signed local factors.
+
+\subsection{Blocks of zeros and support density}
+
+Use the class $\mathcal M^\sharp$ of Section~\ref{sec:frame}. Write $F_p=H_p$
+on $S_0$ and $F_p=G_p$ otherwise, so $g(n)=\prod_pF_p(v_p(n))$;
+the exceptional factors are included also at valuation zero.
+
+\begin{lemma}[Support density]\label{lem:zero:support}
+For $g\in\mathcal M^\sharp$ the support has natural density
+\[
+ \delta(g)=\prod_p\left((1-1/p)
+       \sum_{\substack{v\ge0\\F_p(v)\ne0}}p^{-v}\right),
+ \qquad 0<\delta(g)\le1.
+\]
+Let $w\ge2$ be an integer with every prime in $S_0$ at most $w$;
+let $e_q$ be least with $q^{e_q}>w^2$, and put
+$Q=\prod_{q\le w}q^{e_q}$ and
+$v'_q(b)=\sum_{1\le v<e_q}\ind_{q^v\mid b}$. For uniform $b\bmod Q$, set
+\[
+ D_w=\P_b\bigl(F_q(v'_q(b))\ne0\text{ for all }q\le w\bigr).
+\]
+Then $|D_w-\delta(g)|\le2/w$.
+\end{lemma}
+
+The proof is included in Appendix~\ref{app:zero-blocks}.
+
+\begin{theorem}[Resonant blocks and support density]\label{thm:zero}
+Let $c\ge2$, $\mathsf r\ge1$ and $\mathsf t_i\ge1$ be integers, with
+$B=c^{\mathsf r}$ and $a_i=c^{\mathsf t_i}$.
+Let $g\in\mathcal M^\sharp(a_1,\ldots,a_r)$ and put
+$\alpha=\sum_{n\ge1}g(n)B^{-n}$.
+For every $\epsilon>0$ there is $L_\epsilon$ such that for every integer
+$L\ge L_\epsilon$,
+\[
+ \liminf_{N\to\infty}\frac1N
+ \#\{N<n\le2N:\ \|B^n\alpha\|<B^{-L}\}
+ \ge e^{-(\delta(g)+\epsilon)L},
+\]
+where $\|x\|=\min_{m\in\Z}|x-m|$. If all coefficients $g(n)$ are
+nonnegative, the same bound holds with $\{B^n\alpha\}<B^{-L}$ in place
+of $\|B^n\alpha\|<B^{-L}$.
+Consequently $\alpha$ is not normal in base $B$ whenever
+$\delta(g)<\log B$, in particular for every resonant $B\ge3$.
+\end{theorem}
+
+Indeed a normal number has frequency $2B^{-L}$ in the two intervals
+$[0,B^{-L})$ and $(1-B^{-L},1)$, whereas for
+$0<\epsilon<\log B-\delta(g)$ the displayed lower bound exceeds
+$2B^{-L}$ for all large $L$. For nonnegative coefficients just the first
+interval suffices.
+
+\begin{corollary}[The dichotomy for $B\ge3$]\label{cor:dichotomy}
+Let $B\ge3$ and $g\in\mathcal M^\sharp(a_1,\ldots,a_r)$, with
+$\liminf_x A_i(x)/A(x)>0$ for every $i$.
+Then $\sum_ng(n)B^{-n}$ is normal in base $B$ if and only if
+some $a_i$ is multiplicatively independent of $B$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:I} if some value is independent. Otherwise write
+$B=c^{\mathsf r}$ with $c$ not a perfect power. Comparison of prime
+exponents shows that every dependent integer $a_i$ is a positive
+integral power of $c$. Theorem~\ref{thm:zero} applies, since
+$\delta(g)\le1<\log B$.
+\end{proof}
+
+\begin{remark}[Base $2$]\label{rem:boundary}
+For a resonant coefficient sequence with $\delta(g)<\log2$, the theorem
+does give nonnormality in base $2$. It does not settle the full-support
+case $\delta(g)=1$: the lower bound $e^{-(1+\epsilon)L}$
+is below $2^{-L}$.
+For all-active coefficients and for the partially active pure data
+covered by Theorem~\ref{thm:res-partial}(ii), the circle law of
+Section~\ref{sec:binary} gives binary nonnormality. At density
+$1/2$ this requires the quantitative mismatch condition of
+Proposition~\ref{prop:half-import}(i). The zero-block bound above
+uses only the relative sieve.
+\end{remark}
+
+\subsection{The idea}
+Write $g(m)=\upsilon(m)c^{\sum_i\mathsf t_i\omega_i^*(m)}$,
+where $\omega_i^*(m)$ counts the class-$i$ primes with $v_p(m)=1$ and
+\[
+ \upsilon(m)=\prod_{p\in S_0}H_p(v_p(m))
+      \prod_{\substack{p\notin S_0\\v_p(m)\ge2}}G_p(v_p(m)).
+\]
+The term of the site $j$ in $B^n\alpha\equiv\sum_{j\ge1}g(n+j)B^{-j}$ is
+\[
+ \upsilon(n+j)c^{-x},\qquad x=\mathsf rj-\sum_i\mathsf t_i\omega_i^*(n+j).
+\]
+A site with $x\le0$ contributes an integer, also when its sign is negative.
+A site of large height contributes little in absolute value. A fixed
+nonzero coefficient can disturb about $L$ shifted positions; retaining
+its support indicator in the residue-class average gives the leading
+bound $\delta(g)L$ for the mean number of disturbing sites. We bound
+the event of no disturbing site from below without assuming a Poisson
+limit for the arithmetic coefficients.
+
+The small empty-window probability needs a relative lower bound.
+Lemma~\ref{lem:model} leaves active primes above its cutoff, each
+moving the height by at most $\max_i\mathsf t_i$, and its additive
+error accumulates over site tuples. Instead use Lemma~\ref{lem:sieve}
+at a fixed level $u$, with boundedly many offsets, a fixed-width
+buffer for primes above $N^{1/u}$ and fixed-order Bonferroni
+inequalities. Appendix~\ref{app:zero-blocks} proves that the omitted
+primes, large sieve cores and geometric tail each cost less than the
+empty-window probability for sufficiently large block length.

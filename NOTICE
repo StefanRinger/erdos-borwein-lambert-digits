@@ -1,0 +1,38 @@
+The Erdős–Borwein constant and the digits of Lambert series
+Copyright 2026 Stefan Ringer
+
+The original Lean code, scripts and repository documentation are licensed
+under the Apache License, Version 2.0. See LICENSE.
+
+The paper's TeX sources, PDFs and generated figures are separately licensed
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See paper/LICENSE and https://creativecommons.org/licenses/by/4.0/.
+
+The Arithmetic directory includes 1,466 modules from openai/math, pinned at
+3344da59991ed94f9ba711217b29c1d760badfa6. Their Apache-2.0 license is retained
+in lean/LambertDigits/ThirdParty/Arithmetic/. Another 133 modules in that
+directory are original project extensions, identified in its source manifest.
+
+The 14 required PrimeNumberTheoremAnd modules are based on revision
+c39a751132c88b6e8080b74c74023fd95b3d8be0. Their Apache-2.0 license and upstream
+citation, crediting Alex Kontorovich and Terence Tao, are retained in
+lean/LambertDigits/ThirdParty/PrimeNumberTheoremAnd/.
+
+The seven modules in lean/LambertDigits/ThirdParty/StrongPNT are taken from
+the Lean 4.34.1 compatibility port in openai/math (commit
+3344da59991ed94f9ba711217b29c1d760badfa6), which adapts StrongPNT
+(math-inc/strongpnt, commit 2f5835c322314f55f1026ec2f139d704b7c45c69).
+Their proofs are unchanged apart from module relocation. They are not
+covered by this repository's licenses. See
+lean/LambertDigits/ThirdParty/StrongPNT/PROVENANCE.md.
+
+The required PNT compatibility ports were published with the pinned
+openai/math source; their provenance documents record this additional step.
+The file lean/LambertDigits/Primes/SiegelWalfisz/L1Kernel.lean retains its upstream
+Apache attribution to Michael Stoll, David Loeffler and Chris Birkbeck.
+The corresponding Mathlib license is retained byte for byte at
+lean/LambertDigits/Primes/SiegelWalfisz/LICENSE.
+
+Lean, Mathlib and their pinned dependencies retain their upstream licenses
+and attribution. Dependency authorship does not imply authorship or
+endorsement of this paper's normality results.

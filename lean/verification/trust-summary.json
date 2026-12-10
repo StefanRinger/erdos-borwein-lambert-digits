@@ -1,0 +1,32 @@
+{
+  "status": "PASS: static source-command scan",
+  "source_modules": 7499,
+  "source_manifest_sha256": "3aab6bf251fb8f68d667c752496884586a1b2811243db287bfa6e103962f64a3",
+  "risky_occurrences": 0,
+  "unknown_options": 0,
+  "trust_sensitive_options": 0,
+  "closure_issues": {
+    "ambiguous_imports": 0,
+    "import_cycles": 0,
+    "metadata_path_issues": 0,
+    "missing_local_imports": 0,
+    "parse_issues": 0,
+    "path_issues": 0
+  },
+  "observed_options": {
+    "Elab.async": 489,
+    "autoImplicit": 61,
+    "backward.isDefEq.respectTransparency": 1262,
+    "backward.isDefEq.respectTransparency.types": 27,
+    "exponentiation.threshold": 1,
+    "linter.dupNamespace": 1,
+    "linter.unusedSimpArgs": 1,
+    "linter.unusedVariables": 1,
+    "maxHeartbeats": 792,
+    "maxRecDepth": 620,
+    "pp.fullNames": 12,
+    "pp.proofs": 161,
+    "relaxedAutoImplicit": 50
+  },
+  "limits": "NOT kernel, type, freshness, semantic-assumption, mathematical-coverage, or release acceptance"
+}

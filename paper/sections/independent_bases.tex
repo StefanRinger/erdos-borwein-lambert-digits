@@ -1,0 +1,53 @@
+\section{Multiplicative coefficients}\label{sec:exchange}
+For part~(i) of Theorem~\ref{thm:main-multiplicative}, independence
+of an active value $a_i$ and $B$ spreads the mantissas of $a_i^zB^{-j}$
+through long cells. Weighted transpositions quantify the uncertainty
+in locations after sizes are fixed; separated size classes supply
+almost full digit entropy. The same construction treats the expanding
+direction of a Pisot torus, with a real algebraic base.
+
+\subsection{Normality}
+
+\begin{theorem}[Exponential regime]\label{thm:I}
+Let $g\in\mathcal M^\sharp(a_1,\ldots,a_r)$ and let $B\ge2$ be an integer.
+Let $\mathcal I$ consist of the indices $i$ for which $a_i$ and $B$
+are multiplicatively independent. If
+\begin{equation}\label{eq:independent-mass}
+ \liminf_{x\to\infty}\frac{\sum_{i\in\mathcal I}A_i(x)}{A(x)}>0,
+\end{equation}
+then $\sum_{n\ge1}g(n)B^{-n}$ is normal in base $B$.
+In particular one independent value carrying a positive lower proportion
+of the active reciprocal mass suffices.
+\end{theorem}
+
+\begin{proof}
+The exchange bound and the common frame give the digit entropy.
+At each scale choose an independent class of largest window mass;
+\eqref{eq:independent-mass} gives \eqref{eq:pivot-mass}. Relabel it as
+$1$, put $a=a_1$, $\beta=B$ and $\alpha_0=\log_aB$.
+This irrational number satisfies \eqref{X:type}; the finitely many
+possible pivots have uniform constants. We verify the hypotheses of
+Proposition~\ref{prop:frame} for all large $Y$, with the tail exponent
+$\eta_0$ from \eqref{tail:eta}. By \eqref{F:structure} the function
+$U_d(\zeta;w)$ of the frame is \eqref{X:U}. By \eqref{top:target} the event
+$\operatorname{top}_d=c_d$ is $U_d\in\mathcal T_{c_d}$, a target set with
+$\iota=B^{-\ell}$ and $\gp=1/2$. So \eqref{X:atom} is condition (i), with
+$\eta$ the cell multisets of cards, $P_d$ the number of selected cards and
+$\vartheta$ as in \eqref{X:atom}. Since $\log_Bx=\log_ax/\alpha_0$, \eqref{X:gain}
+and Lemma~\ref{lem:coverage} give
+\[
+ \frac1{L^*}\sum_s\E_{N,s}\sum_{d}P_d(\eta^*)\log_B\frac1\vartheta
+ \ge(1-o(1))M\ell ,
+\]
+which is condition (ii).
+\end{proof}
+
+\begin{remark}\label{rem:classM}
+The uniform local growth bounds defining $\mathcal M^\sharp$ provide the
+same fractional moment for the digit tail in Lemma~\ref{lem:tail}
+and the Pisot truncation in Lemma~\ref{lem:truncation}; they also
+control the heights in Section~\ref{sec:resonance}.
+For $a^{\Omega(n)}$ every coefficient is a power of $a$, so condition
+(Q) of Lemma~\ref{lem:Q} is not needed for this function.
+\end{remark}
+

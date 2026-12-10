@@ -1,0 +1,109 @@
+\section{Formalization}\label{app:formalization}
+The table lists every theorem, proposition and corollary in the main
+text and Appendix~\ref{app:partial-ideal}, together with selected lemmas
+and quantitative results. Its names belong to
+\path{LambertDigits.Paper} in \path{LambertDigits/Paper.lean};
+each entry refers to the proved statement, or to a bundle of statements
+covering its hypotheses and conclusions. All 67 entries were rebuilt with
+Lean~4.34.1 and Mathlib commit
+\path{d13f23b723b8a846827a245b89c10fc7d3f11612}; their
+\texttt{\#print axioms} lists contain only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+All 67 entries are covered. For Theorem~\ref{thm:rate-pisot} and
+Lemma~\ref{lem:parry-mixing}, two primitive recursive programs take
+the coded minimal polynomial as input. They approximate the conjugates
+to prescribed dyadic accuracy and return rational Gibbs and mixing
+constants. The rate constant and mass threshold are explicit real
+formulas using the algebraic data and the inputs of Theorem~\ref{thm:rate}.
+The scale threshold is relative to a supplied mass crossing.
+Remarks~\ref{rem:erdos257-values} and~\ref{rem:bindigits-entropy}
+are not part of the formalization.
+For Appendix~\ref{app:AS}, the proof builds on OpenAI's Lean library
+from \cite{OAI007} (commit
+\path{3344da59991ed94f9ba711217b29c1d760badfa6}, Apache License~2.0).
+The sources also prove the rational-multiple normality transfer
+\cite{Max53} used in Lemma~\ref{lem:normal-transfers}\,(a) and
+Remark~\ref{rem:signed-lambert-combinations}. The public audit entry \path{LambertDigits.PaperAudit} prints all
+67 statement types and their transitive axioms. The source code,
+certificates and verification records are available at
+\url{https://github.com/StefanRinger/erdos-borwein-lambert-digits}.
+
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{.08\textwidth}p{.46\textwidth}p{.42\textwidth}@{}}
+\toprule
+Number & Lean name & Content\\
+\midrule\endfirsthead
+\toprule Number & Lean name & Content\\\midrule\endhead
+\bottomrule\endfoot
+\ref{thm:main-binary} & {\scriptsize\path{mainBinary}} & Natural word law and zero bias for $E(2)$.\\
+\ref{thm:main-missing} & {\scriptsize\path{mainMissing}} & Nonvalues and Poisson representations.\\
+\ref{thm:main-multiplicative} & {\scriptsize\path{mainMultiplicative}} & Integer-base normality classification.\\
+\ref{thm:main-pisot} & {\scriptsize\path{mainPisot}} & Normality in Pisot bases.\\
+\ref{thm:main-profile} & {\scriptsize\path{mainProfile}} & Profile criterion for $\lfloor\varphi(f(n))\rfloor$.\\
+\ref{prop:arith-interface} & {\scriptsize\path{arithInterface}} & Three counting conclusions for heights.\\
+\ref{prop:res-collision-upper} & {\scriptsize\path{resCollisionUpper}} & Source-pair limits at every scale.\\
+\ref{thm:res-digits} & {\scriptsize\path{resDigits}} & Pure carry laws and word frequencies.\\
+\ref{lem:res-full-support} & {\scriptsize\path{resFullSupport}} & Full support and positive word frequencies.\\
+\ref{thm:binhit} & {\scriptsize\path{binhit}} & Three marked binary height laws.\\
+\ref{cor:bindigits} & {\scriptsize\path{bindigits}} & Binary laws and zero-digit certificates.\\
+\ref{cor:res-natural-conditional} & {\scriptsize\path{resNaturalConditional}} & Cumulative criteria for pure laws.\\
+\ref{thm:res-general} & {\scriptsize\path{resGeneral}} & Resonance with general local factors.\\
+\ref{cor:res-general-natural-conditional} & {\scriptsize\path{resGeneralNaturalConditional}} & A criterion for finite encodings.\\
+\ref{cor:res-phase-diagram} & {\scriptsize\path{resPhaseDiagram}} & Fully active base classification.\\
+\ref{cor:res-omega-powers} & {\scriptsize\path{resOmegaPowers}} & Binary laws for $2^{k\omega},2^{k\Omega}$.\\
+\ref{cor:res-plus-lambert} & {\scriptsize\path{resPlusLambert}} & Positive frequencies in the plus series.\\
+\ref{cor:pisot-lambert-complete} & {\scriptsize\path{pisotLambertComplete}} & Lambert classification in Pisot bases.\\
+\ref{cor:bailey-crandall} & {\scriptsize\path{baileyCrandall}} & Bailey--Crandall limiting measure.\\
+\ref{thm:res-partial} & {\scriptsize\path{resPartial}} & Partial activity and the half case.\\
+\ref{thm:additive-shift} & {\scriptsize\path{additiveShift}} & Representation laws for $n+w(n)$.\\
+\ref{cor:additive-shift-pairs} & {\scriptsize\path{additiveShiftPairs}} & Repeated sources and pair counts.\\
+\ref{cor:additive-shift-extensions} & {\scriptsize\path{additiveShiftExtensions}} & Extensions of additive shifts.\\
+\ref{cor:eps-almost-all} & {\scriptsize\path{epsAlmostAll}} & Cumulative equal-value asymptotics.\\
+\ref{cor:single-gap} & {\scriptsize\path{singleGap}} & Fixed gaps and fixed ratios.\\
+\ref{thm:I} & {\scriptsize\path{integerIndependent}} & Normality in independent bases.\\
+\ref{thm:zero} & {\scriptsize\path{zero}} & Resonant zero-block bounds.\\
+\ref{cor:dichotomy} & {\scriptsize\path{dichotomy}} & Dichotomy for bases at least three.\\
+\ref{thm:J} & {\scriptsize\path{multiplicativePisot}} & Multiplicative Pisot normality.\\
+\ref{cor:pisot-lambert} & {\scriptsize\path{pisotLambert}} & Scalar and Lambert Pisot series.\\
+\ref{thm:addpisot} & {\scriptsize\path{addpisot}} & The additive prime-sum criterion.\\
+\ref{cor:thin} & {\scriptsize\path{thin}} & Thin perturbations of the coefficients.\\
+\ref{thm:addpisot-twist} & {\scriptsize\path{addpisotTwist}} & Additive criterion with periodic factors.\\
+\ref{thm:K} & {\scriptsize\path{integerProfile}} & Integer-profile form of the criterion.\\
+\ref{cor:sqrt} & {\scriptsize\path{sqrt}} & Normal and nonnormal profile examples.\\
+\ref{cor:EB} & {\scriptsize\path{EB}} & The Lambert series $E(B)$.\\
+\ref{cor:qlog-dichotomy} & {\scriptsize\path{qlogDichotomy}} & Base classification of $q$-logarithms.\\
+\ref{cor:binary-support} & {\scriptsize\path{binarySupport}} & Binary support filters.\\
+\ref{prop:badic} & {\scriptsize\path{badic}} & Thin series: approximation, irrationality.\\
+\ref{cor:cothin} & {\scriptsize\path{cothin}} & Irrationality of thin complements.\\
+\ref{cor:galois} & {\scriptsize\path{galois}} & Galois Lambert classification.\\
+\ref{cor:gaussian} & {\scriptsize\path{gaussian}} & Gaussian and cyclotomic examples.\\
+\ref{cor:quadratic-reciprocals} & {\scriptsize\path{quadraticReciprocals}} & Reciprocal sums of quadratic recurrences.\\
+\ref{cor:golden} & {\scriptsize\path{golden}} & Fibonacci and Lambert sums, golden base.\\
+\ref{cor:prime-index} & {\scriptsize\path{primeIndex}} & Reciprocal sums over prime indices.\\
+\ref{cor:galois-binary-degree-one} & {\scriptsize\path{galoisBinaryDegreeOne}} & The degree-one ideal series.\\
+\ref{cor:galois-binary} & {\scriptsize\path{galoisBinary}} & Binary Galois ideal laws.\\
+\ref{cor:galois-ternary} & {\scriptsize\path{galoisTernary}} & Quadratic fields in powers of three.\\
+\ref{cor:galois-pure-resonance} & {\scriptsize\path{galoisPureResonance}} & Locally pure Galois resonances.\\
+\ref{thm:fields} & {\scriptsize\path{fields}} & Complete classification for every number field.\\
+\ref{lem:fields-spectrum} & {\scriptsize\path{fieldsSpectrum}} & Four binary spectral cases.\\
+\ref{lem:fields-split-sign} & {\scriptsize\path{fieldsSplitSign}} & One-sided split-prime character bound.\\
+\ref{prop:fields-distance} & {\scriptsize\path{fieldsDistance}} & Distance outside binary field resonances.\\
+\ref{thm:fields-binary} & {\scriptsize\path{fieldsBinary}} & Binary laws for non-Galois fields.\\
+\ref{lem:divisor-effective} & {\scriptsize\path{divisorEffective}} & Explicit divisor-density bound.\\
+\ref{thm:rate} & {\scriptsize\path{rate}} & Uniform word-frequency rate.\\
+\ref{cor:rate-loglog} & {\scriptsize\path{rateLoglog}} & Triple-logarithmic rate.\\
+\ref{thm:pisot-large-divisors} & {\scriptsize\path{pisotLargeDivisors}} & Base-field criterion from divisor-tail moments.\\
+\ref{cor:pisot-prime-shifts} & {\scriptsize\path{pisotPrimeShifts}} & Shifted prime Lambert and Fibonacci sums.\\
+\ref{lem:rate-to-moment} & {\scriptsize\path{rateToMoment}} & Multiples bounds imply divisor-tail moments.\\
+\ref{lem:ew} & {\scriptsize\path{ew}} & Three-class large-divisor bound.\\
+\ref{lem:shifted-omega} & {\scriptsize\path{shiftedOmega}} & Few prime factors at shifted primes.\\
+\ref{thm:rate-pisot} & {\scriptsize\path{ratePisot}} & Uniform Parry word-frequency rate.\\
+\ref{lem:itinerary-digits} & {\scriptsize\path{itineraryDigits}} & Entropy of itineraries from digits.\\
+\ref{lem:parry-mixing} & {\scriptsize\path{parryMixing}} & Effective Parry cylinder mixing.\\
+\end{longtable}
+\endgroup
+
+The two entries for \S\ref{app:lattice-profile} are
+\path{latticeProfile} for Proposition~\ref{prop:lattice-profile}
+and \path{latticeLambert} for Corollary~\ref{cor:lattice-lambert}.

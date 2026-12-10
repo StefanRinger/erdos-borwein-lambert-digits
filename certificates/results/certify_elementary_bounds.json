@@ -1,0 +1,9 @@
+{
+  "all_exact_assertions_passed": true,
+  "odd_square_sum_upper": "5/18",
+  "phase_product_lower": "4/9",
+  "mark_moment_upper": "7047/4",
+  "phase_error_upper": "9691/458752",
+  "phase_separation_strictly_greater_than": "1/5",
+  "carry_mean_upper": "363/47 < 8"
+}

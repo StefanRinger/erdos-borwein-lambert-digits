@@ -1,0 +1,1224 @@
+\section{The counting mechanism}\label{app:counting}
+
+\input{sections/counting_core}
+
+\subsection*{Proof of Proposition~\ref{prop:arith-interface}}
+\phantomsection\label{app:proof-arithmetic-counting}
+\begin{proof}
+For the marked array use $\mathcal P_0$; for $n\pm f(n)$ use all
+primes, $\mathsf r=\mathsf t=1$, $\varkappa=f$, $U=1$, $A_0=0$.
+Constants may depend on fixed $C,\kappa_0$. The void and collision
+lower bounds use no correlation estimate.
+
+\subsubsection{A common elementary moment bound}
+For any set of primes $\mathcal A$, write
+$\Omega_{\mathcal A}(n)=\sum_{p\in\mathcal A}v_p(n)$.
+For each fixed $1<z<2$ and $v\ge2$,
+\begin{equation}\label{eq:arith-prime-moment}
+ \frac1v\sum_{n\le v}z^{\Omega_{\mathcal A}(n)}
+ \ll_z
+ \exp\left((z-1)\sum_{\substack{p\in\mathcal A\\p\le v}}\frac1p\right).
+\end{equation}
+Its divisor expansion has coefficients $(z-1)z^{a-1}\ge0$ at
+$p^a$ for $p\in\mathcal A$, and zero otherwise. Counting multiples
+bounds the mean by
+\[
+ \prod_{\substack{p\in\mathcal A\\p\le v}}
+       \frac{1-1/p}{1-z/p}.
+\]
+The local logarithm is $(z-1)/p+O_z(p^{-2})$, with summable error
+also at $p=2$ since $z<2$. This proves \eqref{eq:arith-prime-moment},
+also for intervals of length comparable with $v$ in $[1,Cv]$,
+with a constant depending on $C$.
+
+\subsubsection{Parameters, the enlarged modulus, and the position law}
+At output scale $Y$ set
+\[
+ \lambda=\log\log Y,\quad \nu=\log\lambda,\quad
+ D=\lfloor e^{\sqrt\nu}\rfloor,\quad N=DY,\quad
+ \ell=\lfloor\lambda^2\rfloor.
+\]
+Choose the fixed margin
+\[
+ K=\lceil8C/\mathsf r\rceil+8,\qquad
+ x_0=\lceil K\lambda\rceil,\qquad L'=\ell+x_0.
+\]
+For unmarked maps use $\mathsf r=\mathsf t=1$, $A_0=0$ and
+$f(p^v)\le Cv$. This subsection's symmetric margin leaves the
+normality construction unchanged.
+Put
+\begin{equation}\label{eq:arith-parameters}
+\begin{gathered}
+ P=\lceil\lambda^{12}\rceil,\quad
+ Q=\prod_{p\le P}p^{e_p^Q},\quad
+ e_p^Q=\lceil30\nu/\log p\rceil,\\
+ w=\lceil\nu^2\rceil,\quad
+ m_1=\nu^{3/4},\quad B_1=(\log(2+\nu))^2.
+\end{gathered}
+\end{equation}
+The superscript on $e_p^Q$ distinguishes a modulus valuation from
+the exponent of a local coefficient.
+
+For large $Y$ all primes of $S_0$ are at most $D$, every $d\le D$
+divides $Q$, and $Q\le N^{1/8}$.  To check the last two claims,
+use
+\[
+ v_p(d)\le\frac{\log D}{\log p}
+       <\frac{30\nu}{\log p}\le e_p^Q,\qquad
+ \log Q\le30\nu\pi(P)+\sum_{p\le P}\log p
+       =O(\lambda^{12}\nu)=o(\log N).
+\]
+Moreover, for every fixed integer $q$, eventually
+\begin{equation}\label{eq:arith-period-divisibility}
+ q\mid Q/d\qquad\text{for every }d\le D.
+\end{equation}
+For each prime dividing $q$, the lower bound
+$e_p^Q-v_p(d)\ge(30\nu-\log D)/\log p$ tends to infinity,
+uniformly in $d$.  In particular this applies to
+$q=\mathsf t$ and to every fixed local-data period.
+
+Sample $s\bmod Q$ uniformly, and then sample $n$ uniformly in
+$(N,2N]\cap(s+Q\mathbb Z)$; denote the resulting law by $\mu_N^Q$.
+Each residue-class size is $N/Q+O(1)$, so
+\begin{equation}\label{eq:arith-atom}
+ \mu_N^Q(\{n\})=\frac{1+O(Q/N)}N,\qquad
+ \Pr_{\mu_N^Q}(\lceil n/d\rceil=m)
+       \le(1+O(Q/N))\frac dN .
+\end{equation}
+Counting the at most two incomplete endpoint fibres of
+$n\mapsto\lceil n/d\rceil$ also gives
+\begin{equation}\label{eq:arith-positions}
+ d_{\rm TV}\left(\operatorname{law}_{\mu_N^Q}(\lceil n/d\rceil),
+       {\rm Unif}(\mathbb Z\cap(N/d,2N/d])\right)
+       \le\frac{4(Q+D)}N .
+\end{equation}
+This proves Lemma~\ref{lem:positions} with modulus $Q$.
+Use \eqref{eq:arith-positions} for bounded tests and
+\eqref{eq:arith-atom} for pair counts and moments.
+
+Let $\mathcal D=(D/2,D]\cap\mathbb Z$, with $M=|\mathcal D|$.
+For $d\in\mathcal D$ put
+\[
+ m_d=\lceil n/d\rceil,\qquad t_d=dm_d-n,\qquad
+ t=t_d+dj\quad(1\le j\le L').
+\]
+The offset list and all its incidence pairs $(d,j)$ are fixed by
+$s$, since $d\mid Q$.  There are $I=ML'$ incidences.  All possible
+offsets lie in
+$\mathcal T=[0,D(L'+1)]\cap\mathbb Z$, where
+\begin{equation}\label{eq:arith-offsets}
+ |\mathcal T|\le\lambda^3,\qquad
+ \operatorname{diam}\mathcal T<\lambda^{12},\qquad
+ |\mathcal T|/I=O(1).
+\end{equation}
+These follow from $D=\exp(\sqrt\nu+o(1))$ and
+$L'=\lambda^2+O_g(\lambda)$.
+
+\subsubsection{The globally defined clipped model}
+For each candidate offset $t$ let
+\[
+ A_t=\prod_{p\le P}p^{\min(v_p(n+t),e_p^Q)} .
+\]
+It is a function of $s$ alone, including at saturated valuations,
+and $d\mid A_t$ whenever $(d,j)$ has offset $t$.
+Let $Z_t$ count the distinct active prime divisors of $n+t$ in
+$(P,N^{1/\lambda^4}]$, and put
+\[
+ V_t=\min\left(w,\ \sum_{\substack{p>N^{1/\lambda^4}\\p\in\mathcal P_0}}\mathbf1_{p\mid n+t}\right).
+\]
+Primes in $(D,P]$ belong to $A_t$, not $V_t$; hence
+Lemma~\ref{lem:rest} does not apply to this enlarged modulus.
+
+Lemma~\ref{lem:model} applies on every $s\bmod Q$ with
+$\xi=\lambda$: \eqref{eq:arith-offsets} verifies the offset conditions,
+$Q\le N^{1/8}$, $\lambda\le2\log\log N$, and the window primes
+are coprime to $Q$. Its prime-subset form omits a possible prime
+at the rounded endpoint $P$. The whole field couples to independent
+$Z_t^*\sim{\rm Pois}(\mu)$ with
+\begin{equation}\label{eq:arith-coupling}
+ \Pr((Z_t)_t\ne(Z_t^*)_t\mid s)\le4\lambda^{-4},\qquad
+ \mu=\sum_{\substack{P<p\le N^{1/\lambda^4}\\p\in\mathcal P_0}}\frac1p
+       =\kappa_0\lambda+O(\nu).
+\end{equation}
+This uses \eqref{class:active-mertens}; in the fully active case
+$\mu=\lambda-4\nu-\log(12\nu)+o(1)$.
+The variables $Z^*$ and $V$ need not be independent.
+
+The comparison with the arithmetic data fails with probability
+$o(\lambda^{-5})$, before adding the coupling error:
+\begin{align}
+ \Pr(\exists t\in\mathcal T,\ p>P:p^2\mid n+t)
+       &\ll\lambda^3(P^{-1}+N^{-1/2})=O(\lambda^{-9})+o(\lambda^{-10}),
+       \label{eq:arith-squares}\\
+ \Pr_s(\exists t\in\mathcal T,\ p\le P:p^{e_p^Q}\mid s+t)
+       &\le|\mathcal T|P\lambda^{-30}=O(\lambda^{-15}).
+       \label{eq:arith-saturation}
+\end{align}
+For \eqref{eq:arith-squares}, use \eqref{eq:arith-atom} before
+division by $d$, count multiples up to $3N$, and sum over
+$p\le\sqrt{3N}$.  For \eqref{eq:arith-saturation}, uniformity of
+$s\bmod Q$ gives probability exactly $p^{-e_p^Q}$ at fixed $t,p$.
+
+For the two remaining comparisons fix $1<z<2$.
+The reciprocal sum of primes above $N^{1/\lambda^4}$ up to $3N$
+is $4\nu+O(1)$.  Equation~\eqref{eq:arith-prime-moment} and
+Markov therefore bound the probability that the cap on $V_t$
+changes any count by
+$\lambda^3z^{-w}\exp(O_z(\nu))
+=\exp(-c_z\nu^2+O_z(\nu))$.
+For fixed $t$, the capped valuations of $A_t$ under uniform
+$s\bmod Q$ are independent and dominated by geometric valuations.
+Thus
+\[
+ \mathbb E_sz^{\Omega(A_t)}
+ \le\prod_{p\le P}\frac{1-1/p}{1-z/p}
+ \ll_z(\log P)^{z-1},
+\]
+and the classes with $\max_{t\in\mathcal T}\Omega(A_t)>w$ have
+the same sufficient bound
+$\exp(-c_z\nu^2+O_z(\nu))$.
+Both estimates are $o(\lambda^{-A})$ for every fixed $A$.
+
+On classes in \eqref{eq:arith-saturation} or with
+$\max_t\Omega(A_t)>w$, assign empty lists, retaining their weights
+and cell counts. Other exceptions pay for model comparison,
+without conditioning.
+
+For every outcome, define
+\[
+ Y_t=Z_t^*+V_t,\qquad
+ \kappa_{dt}=\varkappa(A_t/d),\qquad u_{dt}=U(A_t/d).
+\]
+An incidence with $u_{dt}=0$ is inactive.  Otherwise define its
+model height relative to $m_d$ and its subcell by
+\begin{equation}\label{eq:arith-landing}
+ x_{dj}=j-\left\lfloor
+           \frac{\mathsf tY_t+\kappa_{dt}}{\mathsf r}\right\rfloor,
+ \qquad
+ \rho_{dj}=(\mathsf tY_t+\kappa_{dt})\bmod\mathsf r ,
+ \qquad U_{dj}=u_{dt}.
+\end{equation}
+This is defined globally and equals the arithmetic height and mark
+on the comparison event: primes above $P$ are simple, contribute
+$\mathsf t$ or zero to $\varkappa$ according to activity, and one to $U$.
+The constant $A_0$ occurs once, in $\kappa_{dt}$.
+On the good initial classes,
+\begin{equation}\label{eq:arith-small-data-bound}
+ 0\le\kappa_{dt}\le A_0+Cw,\qquad 0\le V_t\le w .
+\end{equation}
+For an unmarked map instead set
+$x_{dj}=j+\sigma(Y_t+f(A_t/d))$ and use a single mark and
+subcell.  Here $\kappa_{dt}=f(A_t/d)$ is at most $Cw$ on good classes;
+additivity gives the same split at $D$ with small part at most $CB_1$.
+
+There are at most $L'$ hits in each word.  A global comparison
+failure changes the sum of ordered pair counts by at most
+$ML'^2$.  Equations \eqref{eq:arith-coupling}--\eqref{eq:arith-saturation}
+and the cap estimates therefore give a normalized pair error
+\begin{equation}\label{eq:arith-pair-coupling-error}
+ O\bigl(L'(\lambda^{-4}+o(\lambda^{-5}))\bigr)=O(\lambda^{-2})+o(1).
+\end{equation}
+Bounded window tests cost only the global error probability.
+
+\subsubsection{Deletion costs and the entropy budget}
+Let
+$b(v)=\#\{d\in\mathcal D:d\mid v\}$
+be the full periodic word multiplicity.  Delete an offset if
+$b(s+t)>m_1$ or $\Omega_{\le D}(A_t)>B_1$.
+These decisions depend only on $s$; any excess deletion improves
+the retained multiplicity bound.
+
+Because $\operatorname{lcm}(1,\ldots,D)\mid Q$, uniformity of
+$s+t$ gives
+\[
+ \mathbb E b(s+t)^2
+ =\sum_{d,d'\in\mathcal D}\frac{\gcd(d,d')}{dd'}
+ =\sum_{h\le D}\frac{\varphi(h)}{h^2}
+       \left(\sum_{D/(2h)<a\le D/h}\frac1a\right)^2
+ \ll\log D .
+\]
+For fixed $1<z<2$, conditioning on $d\mid s+t$ and extending
+the capped residual valuations to geometric valuations gives
+\[
+ \mathbb E\bigl[b(s+t)z^{\Omega_{\le D}(A_t)}\bigr]
+ \le
+ \prod_{p\le D}\frac{1-1/p}{1-z/p}
+ \sum_{d\le D}\frac{z^{\Omega(d)}}d
+ \ll_z(\log D)^{2z-1}.
+\]
+The actual incidence multiplicity is bounded by $b(s+t)$.
+Using \eqref{eq:arith-offsets} and taking $z=3/2$, the mean
+deleted fraction is consequently at most a constant times
+\begin{equation}\label{eq:arith-deletion}
+ \frac{\log D}{m_1}
+ +(3/2)^{-B_1}(\log D)^2
+ =O(\nu^{-1/4})+
+   \exp\bigl(-\log(3/2)(\log\nu)^2+\log\nu+O(1)\bigr)
+ =o(1).
+\end{equation}
+
+Order retained read offsets using $s$; represent all others by
+deterministic dummy variables and empty lists. Charge only retained
+read variables.
+Let $r_{t,s}$ be the conditional marginal of $V_t$, and use the
+convolution reference $q_{t,s}=p_\mu*r_{t,s}$ for $Y_t$.
+Lemma~\ref{lem:inc-budget} gives
+\[
+ K_s\le2\sum_{t\ {\rm retained\ and\ read}}H_s(V_t).
+\]
+Each entropy is at most $\log(w+1)=O(\log(2+\nu))$ in nats.
+The periodic divisor criterion and Lemma~\ref{lem:erdos} give
+\[
+ \mathbb E_s\#\{t\ {\rm read}\}
+ \le|\mathcal T|\rho_{\rm div}(D),\qquad
+ \rho_{\rm div}(D)\ll(\log D)^{-1/16}\ll\nu^{-1/32}.
+\]
+Thus
+\begin{equation}\label{eq:arith-entropy}
+ \overline K/I\ll
+ \varepsilon:=\nu^{-1/32}\log(2+\nu).
+\end{equation}
+This budget charges only read offsets and requires no independence
+of the remainder.
+
+\subsubsection{Cells, co-degree, and the separate small-atom condition}
+For fixed $R$ use all cells
+\[
+ a=(d,x,\rho,\gamma),\qquad
+ d\in\mathcal D,\quad x_0<x\le\ell,\quad
+ 0\le\rho<\mathsf r,\quad
+ \gamma\in(\mathbb Z/B^R\mathbb Z)^\times .
+\]
+Every initial class, including empty-list classes, has the same
+$J\asymp_R I$ cells, a fixed multiple of $M(\ell-x_0)$.
+Each landing value hits at most one cell per word; site multiplicities
+sum to at most $I$ and are individually at most $m_1$.
+
+Split
+$\kappa_{dt}=\kappa_{>D,t}+\kappa_{\le D,dt}$.
+The first term is independent of $d$.  All primes of $S_0$ are
+at most $D$, so all zero-valuation constants occur in the second
+term, which lies in $[0,A_0+CB_1]$.
+For distinct offsets $t,t'$ and fixed landing values $y,y'$,
+equality of height and subcell in a common word forces
+\[
+ \mathsf r\,\frac{t-t'}d
+     =\mathsf t(y-y')+\kappa_{dt}-\kappa_{dt'} .
+\]
+The numbers $(t-t')/d$ are distinct integers as $d$ varies.
+The allowed interval has length at most
+$2(A_0+CB_1)/\mathsf r$.  A valid co-degree bound is therefore
+\begin{equation}\label{eq:arith-codegree}
+ c_0=2\lceil A_0+CB_1\rceil+1=O_g((\log(2+\nu))^2).
+\end{equation}
+For the unmarked plus sign the sign of the constant term changes;
+the interval length and the bound are the same.
+For the binary exponents $\omega$ and $v_2(\tau)$, one has
+$A_0=0$ and $0\le\kappa_{\le D,dt}\le B_1$.
+The binary bound remains $2B_1+1$: every interval of length
+$2B_1$ contains at most $2B_1+1$ integers.
+In particular, $c_0\overline K=o_R(J)$ by
+\eqref{eq:arith-entropy}.
+
+Project each countable $Y_t$ to its target list by
+Lemma~\ref{lem:inc-finite-reduction}, preserving counts, geometry
+and reference hit masses while decreasing relative entropy.
+Compute conditional probabilities and stops in this finite filtration.
+
+A fixed subcell in one word requires at most one value of $Y_t$,
+and its reference mass is at most
+$\eta_0=\max_k p_\mu(k)\ll\mu^{-1/2}$.
+Lemma~\ref{lem:inc-antipin} gives
+\begin{equation}\label{eq:arith-antipin}
+ \frac{S_2}{I}
+ \le\sqrt{\eta_0}
+       +\frac{3m_1\overline K}{I\log(1/\eta_0)}
+ \ll\lambda^{-1/4}+\nu^{-9/32}\log(2+\nu)=o(1).
+\end{equation}
+Here $\log(1/\eta_0)=\nu/2+O(1)$.
+This separate small-atom bound uses no collision upper bound.
+
+\subsubsection{The prescribed targets and their square sum}
+For a cell $a=(d,x,\rho,\gamma)$ prescribe
+\[
+ \lambda_a(s)=\lambda_{\rho,\gamma}(m_d+x)
+ =\frac{\mathsf t}{\mathsf r}
+       \pi_{\gamma,\,(\rho-\mathsf r(m_d+x))\bmod\mathsf t}.
+\]
+This is determined by $s$ before the field is read:
+\eqref{eq:arith-period-divisibility} gives
+$\mathsf t'\mid Q/d$, hence $m_d\bmod\mathsf t'$ is fixed by $s$.
+The targets lie in $[0,\mathsf t/\mathsf r]$.
+They are prescribed intensities, not the sums of the one-site
+reference probabilities.
+
+For each $\phi\bmod\mathsf t$, the congruence
+$\rho-\mathsf r h\equiv\phi\pmod{\mathsf t}$, with
+$0\le\rho<\mathsf r$ and $h\bmod\mathsf t'$, has exactly
+$\mathsf r'$ solutions.  Indeed it is soluble for a given $\rho$
+exactly when $\rho\equiv\phi\pmod{g_0}$, and then has one solution
+modulo $\mathsf t'$; there are $\mathsf r'$ such $\rho$.
+Consequently, for every $s,d$,
+\[
+ \sum_{x_0<x\le\ell}\sum_{\rho=0}^{\mathsf r-1}
+       \lambda_{\rho,\gamma}(m_d+x)^2
+ =(\ell-x_0)\frac{\mathsf t}{\mathsf r}
+                  \sum_{\phi\bmod\mathsf t}\pi_{\gamma,\phi}^2
+       +O_R(1).
+\]
+Since $L'/(\ell-x_0)\to1$, this proves
+\begin{equation}\label{eq:arith-target-squares}
+ \frac1I\mathbb E_s
+       \sum_{\substack{a\\\text{mark }\gamma}}\lambda_a(s)^2
+       =\frac{\mathsf t}{\mathsf r}
+                    \sum_{\phi}\pi_{\gamma,\phi}^2+o_R(1)
+       =2\Gamma_\gamma+o_R(1).
+\end{equation}
+Summing over $\gamma$ gives the corresponding identity for all
+cells.  In the unmarked cases all targets are one and the
+normalized sum in \eqref{eq:arith-target-squares} is $1+o(1)$.
+
+\subsubsection{The target-weighted actual first moment}
+A non-exceptional simple prime contributes zero to $\varkappa\bmod\mathsf t$
+and one to $U$, whether active or inactive. Thus the same periodic
+source labels apply to every active set considered here.
+At the incidence $(d,j)$ define its initial source label by
+\[
+ \gamma_{dj}=u_{dt}\bmod B^R,\qquad
+ \psi_{dj}=(\kappa_{dt}-\mathsf r(m_d+j))\bmod\mathsf t
+\]
+when $u_{dt}\ne0$.  Both labels are fixed by $s$; here
+$\mathsf t\mid Q/d$ suffices for the second assertion.
+Whenever the model incidence lands in a cell $a$, the identity
+\[
+ \rho_{dj}-\mathsf r(m_d+x_{dj})
+       =\mathsf tY_t+\kappa_{dt}-\mathsf r(m_d+j)
+\]
+shows that its target weight is precisely
+\begin{equation}\label{eq:arith-source-weight}
+ \lambda_a(s)=
+     \frac{\mathsf t}{\mathsf r}\pi_{\gamma_{dj},\psi_{dj}}.
+\end{equation}
+This initial weight determines the weighted first moment.
+We compute its uniform initial average.
+Fix a prime cutoff $P_0$ containing $S_0$ and a valuation cutoff
+$k$, and put
+\[
+ \Delta(P_0,k)=\sum_{p>P_0}p^{-2}
+                       +\sum_{p\le P_0}p^{-k-1}.
+\]
+Lemma~\ref{lem:res-local-densities} supplies periodic support, mark
+and phase approximants, with fixed period $q$ divisible by $\mathsf t$
+and the required small prime powers. Under uniform $s\bmod Q$,
+$m_d+j\bmod Q/d$ is uniform, with $d$ preimages per residue.
+Eventually $q\mid Q/d$ for every $d$ by
+\eqref{eq:arith-period-divisibility}, so each approximant has its
+period mean uniformly in $d,j$.
+
+For the clipped data, disagreement with that approximant requires
+a square of a prime in $(P_0,P]$ or a valuation exceeding $k$
+at a prime at most $P_0$.  Every $p^2$, $p\le P$, divides $Q/d$
+for large scales: if $p>D$ this follows from $e_p^Q\ge3$, and
+if $p\le D$ it follows from
+$e_p^Q-v_p(d)\ge(30\nu-\log D)/\log p$.
+Thus the same bound $\Delta(P_0,k)$ holds under the uniform
+initial residue, uniformly in $d,j$.  It also bounds the
+difference between the period mean and $\pi_{\gamma,\phi}$.
+Taking the scale limit with $P_0,k$ fixed, and then making
+$\Delta(P_0,k)$ arbitrarily small, proves
+\begin{equation}\label{eq:arith-source-label-density}
+ \mathbb E_s\mathbf1_{\{u_{dt}\ne0,\,
+                    \gamma_{dj}=\gamma,\ \psi_{dj}=\phi\}}
+       =\pi_{\gamma,\phi}+o_R(1)
+\end{equation}
+uniformly in $d$ and $1\le j\le L'$.
+
+For $2x_0<j\le\ell-x_0$, a retained active incidence lands in
+the target-height range whenever $Z_t^*\le2\lambda$.
+Indeed \eqref{eq:arith-small-data-bound} bounds its displacement by
+\[
+ \frac{2\mathsf t\lambda+\mathsf t w+A_0+Cw}{\mathsf r}<x_0
+\]
+for large scales.  The same statement holds for the unmarked
+plus sign.  The exceptional Poisson probability is
+$\exp(-c\lambda)$, uniformly in $s,t$; the dependence between
+$Z^*$ and $V$ does not affect this upper bound.  Only
+$O_g(M\lambda)$ incidences lie outside this central source range.
+
+Thus actual hits and initial source weights
+\eqref{eq:arith-source-weight} differ in expected total by $o_R(I)$:
+deletions cost $o_R(I)$ by \eqref{eq:arith-deletion}, as do
+empty-list classes and the boundary and Poisson errors.
+By \eqref{eq:arith-source-label-density}, for each mark class,
+\[
+ \frac1I\mathbb E_s
+     \sum_{\substack{a\\\text{mark }\gamma}}
+        \lambda_a(s)\mathbb E[N_a\mid s]
+   =\frac{\mathsf t}{\mathsf r}
+         \sum_\phi\pi_{\gamma,\phi}^2+o_R(1).
+\]
+Together with \eqref{eq:arith-target-squares} this is exactly
+\begin{equation}\label{eq:arith-weighted-first}
+ \mathbb E_s\sum_a\lambda_a(s)\mathbb E[N_a\mid s]
+       =\mathbb E_s\sum_a\lambda_a(s)^2+o_R(I).
+\end{equation}
+It holds for the whole cell family and for the predetermined
+subfamily of one mark class.  Each such subfamily has
+$J_\gamma=\mathsf r M(\ell-x_0)\asymp_g I$ cells, so the
+normalizations for that restriction are valid.
+For an unmarked map the same central-source argument proves
+\eqref{eq:arith-weighted-first} with all targets equal to one.
+
+\subsubsection{Comparison with arithmetic source pairs}
+Fix $d$ and put $u=N/d$.  In the arithmetic model every pair read
+by a word has both sources in $(u,2u+L'+O(1)]$.
+A fixed pair is read for at most $L'$ starting positions, each
+of mass at most $(1+O(Q/N))/u$ by \eqref{eq:arith-atom}.
+Extending the source interval $(u,2u]$ by $O(L')$ creates only
+$O_g(L'\log u)$ possible collision pairs:
+$\varkappa(n)\le A_0+C\log_2n$ gives at most $O_g(\log u)$ possible
+partners for each source in these intervals.
+For either unmarked sign, $f(n)\le C\Omega(n)\le C\log_2n$
+gives the same partner bound.
+
+It follows, for each mark class, that
+\begin{equation}\label{eq:arith-pair-transfer}
+ \frac1I\sum_{\substack{a\\\text{mark }\gamma}}
+          \mathbb E N_a(N_a-1)
+ \le\frac2M\sum_{D/2<d\le D}C_\gamma(DY/d)+o_R(1).
+\end{equation}
+The boundary error is $O_g(L'\log Y/Y)=o(1)$, and the coupled
+pair error is \eqref{eq:arith-pair-coupling-error}.
+The factor $1+O(Q/N)$ in the atom bound adds $o(1)$ here,
+since the same partner bound gives $C_\gamma(u)=O_g(\log u)$.
+Deleting incidences or initial classes only lowers the
+nonnegative arithmetic pair count.  The targets in
+\eqref{eq:arith-target-squares} are evaluated separately; a
+signed excess on an excluded class is never assumed nonnegative.
+For an unmarked map use $C^f_\sigma$, in particular
+$C^\omega_\sigma$ when $f=\omega$.
+
+With \eqref{eq:arith-weighted-first}, all hypotheses of
+\eqref{eq:inc-variable-collision-lower} hold for a fixed mark
+$\gamma$, with $J_\gamma\asymp_g I$. Hence
+\[
+ \frac1I\sum_{\substack{a\\\text{mark }\gamma}}
+          \mathbb E N_a(N_a-1)
+       \ge2\Gamma_\gamma-o_R(1).
+\]
+Combining this with \eqref{eq:arith-pair-transfer} proves the full-mean
+bound in part~\textup{(i)}.
+
+Fix $0<\eta<1/4$, put $T=((1-\eta)D,D]\cap\mathbb Z$ and
+$I_T=|T|L'\ge\eta I$. Apply \eqref{eq:inc-variable-collision-finite}
+to the cells of mark $\gamma$ with $d\in T$, using the subfamily
+bound of Proposition~\ref{prop:inc-stopped}. Its three errors are
+$o_R(I)$. The square sum preceding \eqref{eq:arith-target-squares}
+holds word by word. By \eqref{eq:arith-source-weight} and the uniform
+estimate \eqref{eq:arith-source-label-density}, the initial source
+weights have the same sum in expectation, up to $o_R(I)$.
+Deletions, empty-list classes, boundary positions and Poisson tails
+cost at most their full-array $o_R(I)$. Thus both the square sum and
+the weighted first moment are $2\Gamma_\gamma I_T+o_R(I)$.
+The wordwise comparison proving \eqref{eq:arith-pair-transfer} gives
+\[
+ |T|^{-1}\sum_{d\in T}C_\gamma(DY/d)\ge\Gamma_\gamma-o_{R,\eta}(1).
+\]
+For the unmarked maps the same calculation has unit targets.
+
+Put $q=(1-\eta)/2$. Every pair counted at $u=DY/d$, $d\in T$,
+has both sources in $(Y,Y/q]$, and $u\ge Y$. Hence each summand is at most
+$[N_{2,\gamma}(Y/q)-N_{2,\gamma}(Y)]/Y$.
+Sum the resulting increment bounds at $Y=xq^j$, $1\le j\le J$.
+Taking $x\to\infty$ and then $J\to\infty$ gives a lower limit
+of at least $\Gamma_\gamma q/(1-q)$. Now let $\eta\downarrow0$.
+The same summation applies to either unmarked sign.
+
+Summing \eqref{eq:arith-pair-transfer} over the marks bounds
+$I^{-1}\sum_a\mathbb E N_a(N_a-1)$ by
+$2M^{-1}\sum_{d,\gamma}C_\gamma(DY/d)+o_R(1)$.
+The signed hypothesis and \eqref{eq:arith-target-squares} give
+\eqref{eq:inc-pair-upper}. All other hypotheses of
+Theorem~\ref{thm:inc-array}(iii) were verified above, so its
+absolute conditional characteristic-function conclusion applies.
+The proof for either unmarked map uses the same signed estimate.
+
+\subsubsection{Admissible windows and the starting phase}
+Fix a starting phase $b\bmod\mathsf t'$.  On class $s$ use
+\[
+ (d,x),\qquad x_0<x\le\ell-R,\qquad
+                  m_d+x\equiv b\pmod{\mathsf t'},
+\]
+with all their cells $(d,x+j,\rho,\gamma)$ for $1\le j\le R$.
+The congruence is decided before the field is read.
+Each word has $(\ell-R-x_0)/\mathsf t'+O(1)$ such windows,
+uniformly in $s$.  Their number is at least a fixed positive
+$R$-dependent fraction of $J$, every cell is in at most $R$
+windows, and a site can hit at most one cell of a window.
+This is an admissible scheme for \eqref{eq:inc-absolute-char}.
+Normalizing separately within a word or uniformly over all
+these windows changes bounded averages by $O_R(1/\ell)$.
+
+The target vector on these windows is the fixed vector
+$(\lambda_{\rho,\gamma}(b+j))_{j,\rho,\gamma}$.
+For arbitrary fixed characteristic parameters its product
+Poisson value is
+\[
+ \Phi_b=
+ \exp\left(\sum_{j=1}^R\sum_{\rho,\gamma}
+       \lambda_{\rho,\gamma}(b+j)
+                         (e^{i\theta_{j,\rho,\gamma}}-1)\right).
+\]
+By \eqref{eq:inc-absolute-char}, the mean absolute conditional error
+from $\Phi_b$ tends to zero, uniformly in the characteristic parameters
+at fixed window size since $|e^{i\theta}-1|\le2$.
+
+\subsubsection{Restoring all arithmetic sources}
+A deleted source incidence can affect at most $R$ starting
+windows, with change at most two in a bounded characteristic
+test.  Restoring the deletions therefore costs $o_R(1)$.
+Empty-list classes, cap exceptions, and the global coupling
+failure also cost $o_R(1)$.
+
+Consider now an exterior source $n'=m_d+j$ with target
+$m_d+x'$, $x_0<x'\le\ell$.
+For the resonant minus map, $j\le0$ is impossible since
+$\mathsf h(n')\le n'$.
+If $j>L'$, then
+$\lfloor \varkappa(n')/\mathsf r\rfloor=j-x'\ge x_0$, so
+\[
+ \Omega(n')\ge(\mathsf r x_0-A_0)/C\ge8\lambda
+\]
+at sufficiently large scales.
+For $n+f(n)$ the right exterior is impossible and a left exterior
+requires $f(n')\ge x_0$, hence $\Omega(n')\ge x_0/C\ge8\lambda$.
+For $n-f(n)$ the exterior is on the right with the same threshold.
+
+Since $\varkappa(n')\le A_0+C\log_2n'$, every relevant exterior source
+is $O_g(Y)$ and lies within $O_g(\log N)$ relative positions
+of $m_d$; the extra interval length $\ell=O(\lambda^2)$ is
+smaller than this order.
+Use the unconditional atom bound \eqref{eq:arith-atom},
+\eqref{eq:arith-prime-moment} with $z=3/2$, and a union bound
+over these positions.  The probability of any exterior
+preimage is at most
+\[
+ O_g((\log N)^{3/2}(3/2)^{-8\lambda})=o(1).
+\]
+This bounded-event comparison is independent of mark size;
+rare initial classes are paid separately. All preimages are now
+restored for both unmarked signs and the marked minus map.
+
+\subsubsection{Removing the dilation average}
+Let $A(m)$ be the joint characteristic test on the restored
+arithmetic counts.  For a starting phase $b$ put
+\[
+ B_b(u)=\frac{\mathsf t'}u
+    \sum_{\substack{u<m\le2u\\m\equiv b\;(\mathsf t')}}A(m).
+\]
+This differs from the correctly normalized conditional uniform
+mean by $O_R(1/u)$.
+Apply Jensen to the absolute conditional error before
+averaging in $d$.
+Phase-selected windows can be obtained from unrestricted
+windows by inserting
+$\mathbf1_{m_d+x\equiv b\;(\mathsf t')}$; their relative number
+is $1/\mathsf t'+O_R(1/\ell)$, uniformly in $s,d$.
+Using \eqref{eq:arith-positions} for the bounded test with this
+indicator, and then translating back by $x\le\ell$, gives,
+with $\mathcal X=\{x:x_0<x\le\ell-R\}$,
+\[
+ \frac1{|\mathcal X|}\sum_{x\in\mathcal X}
+  \mathbb E_{\mu_N^Q}
+   \left[\mathbf1_{m_d+x\equiv b\;(\mathsf t')}
+                    (A(m_d+x)-\Phi_b)\right]
+ =\frac{B_b(N/d)-\Phi_b}{\mathsf t'}
+      +O_R((Q+D)/N+\ell/Y).
+\]
+Its absolute value averaged over $d$ tends to zero by the
+conditional endpoint bound and Jensen.  Therefore
+\begin{equation}\label{eq:arith-absolute-dilation}
+ \frac1M\sum_{D/2<d\le D}|B_b(DY/d)-\Phi_b|\longrightarrow0.
+\end{equation}
+The translation of the dyadic interval costs $O_R(\ell/Y)$.
+
+For fixed $0<\eta<1/4$, a proportion $\asymp\eta$ of the
+dilations lie in $((1-\eta)D,D]$.
+There $DY/d\in[Y,Y/(1-\eta)]$, and direct endpoint counting
+gives $|B_b(DY/d)-B_b(Y)|=O_R(\eta+1/Y)$.
+Use \eqref{eq:arith-absolute-dilation} on this subfamily,
+first let $Y$ tend to infinity on the proposed scales, and
+then let $\eta\downarrow0$.
+It follows that $B_b(Y)\to\Phi_b$.
+The characteristic-function continuity theorem proves
+part~\textup{(ii)}.
+The phase proportions are $1/\mathsf t'+O(1/Y)$, giving the
+asserted unconditioned mixture.
+For the unmarked maps $\mathsf t'=1$.
+
+\subsubsection{Merged cells and the unconditional void bound}
+Fix $0<\eta<1/4$ before this incidence construction, and retain
+only $\mathcal D_\eta=((1-\eta)D,D]\cap\mathbb Z$.
+Write $M_\eta=|\mathcal D_\eta|$.
+Keep the same initial modulus, candidate offsets, deletion
+decisions, and reading order; project to the variables actually
+read by the retained words.
+The full-word budget and deletion estimates, divided by the
+new incidence count, increase by at most $O(1/\eta)$.
+They still tend to zero for each fixed $\eta$.
+
+Merge all residual subcells and marks at a height, leaving
+one cell $(d,x)$ for $d\in\mathcal D_\eta$ and $x_0<x\le\ell$.
+The exact normalizations are
+\begin{equation}\label{eq:arith-merged-normalization}
+ I_\eta=M_\eta L',\qquad
+ J_\eta=M_\eta(\ell-x_0),\qquad I_\eta/J_\eta\longrightarrow1.
+\end{equation}
+One source still contributes at most one height per word,
+and the maximum site multiplicity is unchanged.
+
+For two fixed landing values at distinct offsets, equality
+of merged heights permits the residual values modulo
+$\mathsf r$ to differ.
+The possible integers $(t-t')/d$ now lie in an interval
+of length at most
+$[2(A_0+CB_1)+2(\mathsf r-1)]/\mathsf r$.
+Thus a valid merged co-degree is
+\[
+ c_{\rm mer}=2\lceil A_0+CB_1\rceil+3=O_g(B_1+1).
+\]
+For $\mathsf r=1$ no residual interval is added; the binary bound
+$2B_1+1$ remains valid after merging marks.
+
+Finite target-list projection preserves merged counts and decreases
+entropy. Recheck the small conditional hit probabilities for the
+merged events.
+
+At a fixed merged height the condition on $Y_t$ is
+$\lfloor(\mathsf tY_t+\kappa_{dt})/\mathsf r\rfloor=k$.
+Its half-open interval contains at most
+$h_*=\lceil\mathsf r/\mathsf t\rceil$ integers.
+The reference probability of this whole event is at most
+$h_*\eta_0$.
+Applying Lemma~\ref{lem:inc-antipin} to this event gives
+\begin{equation}\label{eq:arith-merged-antipin}
+ \frac{S_{2,\rm mer}}{I_\eta}
+ \le\sqrt{h_*\eta_0}
+ +\frac{3m_1\overline K_\eta}
+          {I_\eta\log(1/(h_*\eta_0))}
+ =o_\eta(1).
+\end{equation}
+The denominator is $\nu/2+O_g(1)$.
+The entropy and co-degree estimates also give
+$c_{\rm mer}\overline K_\eta=o_\eta(J_\eta)$.
+For an unmarked map a merged cell still requires one value.
+
+Apply the uniform local-data average from
+\eqref{eq:arith-source-label-density} just to the support
+indicator.
+Before deletion the mean number of active source incidences
+is $\delta I_\eta+o(I_\eta)$.
+The central-source argument loses only
+$O_g(M_\eta\lambda)+I_\eta e^{-c\lambda}$ hits, and the
+deletions and empty-list initial classes cost $o_\eta(I_\eta)$.
+The actual mean intensity of the merged cells is therefore
+\begin{equation}\label{eq:arith-merged-mean}
+ \frac1{J_\eta}\sum_a\mathbb E N_a\longrightarrow\delta.
+\end{equation}
+For either unmarked map all sources are active and the limit
+is one.
+
+The geometry and \eqref{eq:arith-merged-normalization}--\eqref{eq:arith-merged-mean}
+verify Theorem~\ref{thm:inc-array}(ii), giving mean void fraction
+at least $e^{-\delta}-o_\eta(1)$, without a collision upper bound
+or the Poisson conclusion.
+
+Restore the true sample, the discarded incidences, and the
+exterior sources as above.
+Each restored incidence changes at most one merged void
+indicator, with normalized cost
+$o_\eta(I_\eta/J_\eta)=o_\eta(1)$.
+The exterior-source estimate applies to the same margins
+and costs $o(1)$.
+For the true empty-height indicator $a(m)$ and
+$F(u)=u^{-1}\sum_{u<m\le2u}a(m)$,
+the atom and position estimates then give
+\[
+ \frac1{M_\eta}\sum_{d\in\mathcal D_\eta}F(DY/d)
+       \ge e^{-\delta}-o_\eta(1).
+\]
+The construction holds through all real $Y\to\infty$.
+On these already restricted words
+$|F(DY/d)-F(Y)|=O(\eta+1/Y)$.
+Take $Y\to\infty$ with $\eta$ fixed and then
+$\eta\downarrow0$ to obtain \eqref{eq:arith-merged-void}.
+The restriction could not be postponed until after an
+unrestricted one-sided average.
+
+If $V(x)$ counts empty heights up to $x$, then for every
+fixed integer $k\ge1$,
+\[
+ \frac{V(x)}x\ge\sum_{j=1}^k2^{-j}F(x/2^j).
+\]
+First take the lower limit as $x\to\infty$ at fixed $k$,
+and then let $k\to\infty$.
+This proves the lower natural density assertion and
+completes part~\textup{(iii)}.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:res-general}}
+\phantomsection\label{app:proof-finite-marks}
+\begin{proof}
+Both truncation estimates are needed: the local growth assumption
+allows $\mathbb E|W(T)|=\infty$.
+
+\subsubsection{The uniform logarithmic moment}
+Put
+\[
+ D_*(n)=1+\sum_{p\in S_0}v_p(n)
+                  +\sum_{\substack{p\notin S_0\\v_p(n)\ge2}}v_p(n).
+\]
+There is a fixed constant $C_4$ such that
+\begin{equation}\label{eq:res-type-square-moment}
+ \sup_{x\ge1}\frac1x\sum_{n\le x}D_*(n)^2\le C_4.
+\end{equation}
+Indeed
+\[
+ \sum_{p:\,v_p(n)\ge2}v_p(n)
+       \le2\sum_p\sum_{i\ge2}\ind_{\{p^i\mid n\}}.
+\]
+After squaring, count multiples using
+$\lfloor x/[p^i,q^j]\rfloor\le x/[p^i,q^j]$.
+For $p\ne q$ the resulting series factors into convergent
+series $\sum_p\sum_{i\ge2}p^{-i}$.
+For one prime,
+\[
+ \sum_{i,j\ge2}p^{-\max(i,j)}
+      =\sum_{k\ge2}(2k-3)p^{-k}
+      =\frac{p+1}{p(p-1)^2}=O(p^{-2}).
+\]
+The finitely many exceptional primes allow indices starting at
+one and still have convergent geometric double sums.
+This proves \eqref{eq:res-type-square-moment}.
+It also implies
+$\sum_T\pi_TD_*(T)^2\le C_4$, by taking density limits over
+finite sets of types and then increasing those finite sets.
+
+For every $n$, a denominator of $W_0(n)$ is a power of $a$
+with exponent at most $D_*(n)$, and
+\[
+ \log^+|W_0(n)|\le C_5D_*(n).
+\]
+For a nonzero $w\in\mathbb Z[1/B]$ and a nonnegative integer $b$
+such that $B^b w\in\mathbb Z$,
+the elementary geometric estimate
+\begin{equation}\label{eq:res-circle-orbit-sum}
+ \sum_{j\in\mathbb Z}\|B^jw\|_{\mathbb R/\mathbb Z}
+       \le C_B\bigl(1+b+\log^+|w|\bigr)
+\end{equation}
+holds because terms with $j\ge b$ vanish, those with
+$B^j|w|\le1$ have bounded geometric sum, and the remaining
+$O_B(1+b+\log^+|w|)$ terms are at most $1/2$.
+The sum vanishes for $w=0$. For fixed integer $h$ the same bound
+holds for $|e(hB^jw)-1|\le2\pi|h|\|B^jw\|$.
+
+\subsubsection{Finite encoding and finite-height convergence}
+Fix integers $P\ge2$ and $k\ge2$, with every prime of $S_0$
+at most $P$.
+At each prime $p\le P$ outside $S_0$ distinguish the categories
+$v=0\text{ or }1$, $v=2,\ldots,k$, and $v>k$.
+At each $p\in S_0$ distinguish $v=0,\ldots,k$ and $v>k$.
+Give every nontrivial category its own distinct coding prime,
+none dividing $c$; the category $v=0\text{ or }1$ outside
+$S_0$ has tag one.  The product of the tags is a positive
+unit mark $U^*_{P,k}(n)$ taking finitely many values.
+The auxiliary coefficients
+\[
+ a^{\omega(n)}U^*_{P,k}(n)
+\]
+are pure.  Their exponent is exactly $\mathsf t\omega(n)$.
+In particular the tags at exceptional valuation zero affect
+the raw unit mark, not the proxy exponent.
+
+Choose a fixed $R'$ with
+$B^{R'}>\max_n U^*_{P,k}(n)$.
+Unique factorization then recovers the entire finite dataset
+from the mark modulo $B^{R'}$.
+The pure hitting law therefore gives independent Poisson counts
+for every such dataset in every fixed finite family of proxy
+subcells, with the means obtained by aggregating
+\eqref{eq:res-proxy-rates}.
+No character of the original impure weight is used.
+
+Define $W_{P,k}(n)$ by retaining the factors in
+\eqref{eq:res-proxy-weight} at $p\le P$ with $v_p(n)\le k$,
+and replacing the remaining factors by one.
+At non-exceptional primes the factors at valuations zero or one are
+already one.  Let
+\[
+ g_{P,k}(n)=a^{\omega(n)}W_{P,k}(n),\qquad
+ \alpha_{P,k}=\sum_{n\ge1}g_{P,k}(n)B^{-n}.
+\]
+The integer $g_{P,k}(n)$ need not be pure; the auxiliary theorem
+decodes its finite dataset. At fixed $P,k$, the weights are bounded
+with common denominator $B^b$.
+Thus columns $j\le-b$ give integer jumps. For a fixed right cutoff
+$L$, put $m'=m-b$ and $j'=j+b$: the window $-b<j\le L$ becomes
+$1\le j'\le L+b$, and the starting phase becomes $\psi-b$.
+Choose $R'\ge L+b$ also large enough to distinguish all marks.
+The identity $(\psi-b)+j'=\psi+j$ preserves the model rates;
+translation of the dyadic interval costs $O_{b,\mathsf t'}(1/Y)$
+for bounded tests. These cutoffs are fixed before $Y\to\infty$.  The right weighted tail is
+$O_{P,k}(B^{-L}(1+(L+1)/Y))$, by the same prefix counting as in
+\eqref{eq:res-weighted-tail}, now with bounded weights.
+The finite-code circle law therefore follows from the pure
+hitting law.  The relevant Poisson law is exactly the model
+\eqref{eq:res-proxy-rates} with $W(T)$ replaced by $W_{P,k}(T)$.
+
+\subsubsection{Uniform arithmetic truncation on the circle}
+The two weights agree outside
+\[
+ \mathcal E_{P,k}
+ =\{n:\exists p>P,\ p^2\mid n\}
+       \ \cup\ \{n:\exists p\le P,\ p^{k+1}\mid n\}.
+\]
+Uniformly for every prefix length $x$,
+\begin{equation}\label{eq:res-bad-type-density}
+ \frac1x\#(\mathcal E_{P,k}\cap[1,x])
+ \le\varepsilon_{P,k}:=
+          \sum_{p>P}p^{-2}+\sum_{p\le P}p^{-k-1}.
+\end{equation}
+Let
+$w(n)=c^{\rho_0(n)}(W_0(n)-W_{P,k}(n))$.
+Both a common denominator exponent $b(n)$ for this difference
+and $\log^+|w(n)|$ are at most $C_6D_*(n)$, uniformly in the
+cutoffs.  All denominator factors are powers of the same $a$,
+and every retained numerator has size at most a fixed constant
+times $K^{D_*(n)}$.  Thus
+\eqref{eq:res-circle-orbit-sum} and Cauchy--Schwarz give
+\begin{equation}\label{eq:res-arithmetic-truncation}
+ \limsup_{Y\to\infty}\frac1Y\sum_{Y<m\le2Y}
+ \left|e(hB^m\alpha_B(g))-e(hB^m\alpha_{P,k})\right|
+       \le C_h\sqrt{\varepsilon_{P,k}}
+\end{equation}
+for fixed $h\in\mathbb Z$. Telescoping bounds it by
+$\sum_n|e(hB^{m-h_0(n)}w(n))-1|$.
+For $n\le4Y$, first sum over all integers $m$; translation by
+$h_0(n)$ disappears from \eqref{eq:res-circle-orbit-sum}, leaving
+the normalized bound
+\[
+ \frac{C_h}{Y}\sum_{\substack{n\le4Y\\n\in\mathcal E_{P,k}}}D_*(n)
+       \ll_h\sqrt{\varepsilon_{P,k}}
+\]
+by \eqref{eq:res-type-square-moment} and
+\eqref{eq:res-bad-type-density}.
+For $n>4Y$, both $g(n)$ and $g_{P,k}(n)$ are bounded by
+$C_7 n^{C_7}$ with constants independent of $P,k$.
+Their scaled tails
+$\sum_{n>4Y}C_7n^{C_7}B^{2Y-n}$ tend to zero uniformly in
+the cutoffs.  This proves \eqref{eq:res-arithmetic-truncation}.
+Restricting $m$ to a fixed phase costs only the fixed factor
+$\mathsf t'$.
+
+\subsubsection{The full law and its limiting passage}
+Use one independent Poisson family indexed by $(j,\rho,T)$
+for all finite cutoffs.  For a type $T$, let $b(T)$ be a
+nonnegative integer with $B^{b(T)}W(T)\in\mathbb Z$.
+We may choose $b(T)\le C_8D_*(T)$.
+Among the columns $j\le0$, only $-b(T)<j\le0$ can give
+noninteger jumps.  Their total expected number is at most
+\[
+ \mathsf t\sum_T\pi_T b(T)<\infty.
+\]
+Thus only finitely many such left-hand jumps occur almost
+surely.  On the right, the geometric estimate gives
+\[
+ \sum_{j\ge1}\sum_{\rho,T}\lambda_{j,\rho,T}^{(\psi)}
+       \min\{1,|c^\rho W(T)|B^{-j}\}
+ \ll\sum_T\pi_T(1+\log^+|W(T)|)<\infty.
+\]
+Almost surely only finitely many right-hand jumps exceed one in magnitude,
+and the rest sum absolutely. This constructs the circle law
+without $\mathbb E|W|<\infty$.
+
+For every integer $h$ its Fourier transform is
+\begin{equation}\label{eq:res-general-fourier}
+ \widehat{\widetilde\mu}_\psi(h)=
+ \exp\left(
+   \sum_{j\in\mathbb Z}\sum_{\rho,T}
+    \lambda_{j,\rho,T}^{(\psi)}
+       \bigl(e(hc^\rho W(T)B^{-j})-1\bigr)\right).
+\end{equation}
+The exponent is absolutely convergent by
+\eqref{eq:res-circle-orbit-sum} and
+$\sum_T\pi_TD_*(T)<\infty$.
+In particular its value at $h=1$ is nonzero.
+The same bound gives
+\[
+ \sum_{j,\rho,T}\lambda_{j,\rho,T}^{(\psi)}
+       \|c^\rho W(T)B^{-j}\|_{\mathbb R/\mathbb Z}<\infty.
+\]
+The realized circle distances therefore have finite sum almost surely,
+justifying regrouping on the circle without summing integer jumps
+in $\mathbb R$.
+
+The same coupling constructs the model with $W_{P,k}$.
+Its expected circle distance from the full model is at most
+\[
+ C_9\sum_{T\in\mathcal E_{P,k}}\pi_TD_*(T)
+       \le C_{10}\sqrt{\varepsilon_{P,k}},
+\]
+by the type versions of \eqref{eq:res-bad-type-density} and
+\eqref{eq:res-type-square-moment}. Thus the finite-code circle laws
+converge weakly to $\widetilde\mu_\psi$.
+
+Fix the finite cutoffs $P,k$ first. Their auxiliary coefficients
+are pure with only finitely many exceptional primes, so
+the pure hitting law applies through all real scales, either from
+Proposition~\ref{prop:res-collision-upper} or directly from
+\eqref{eq:res-general-all-scale-excess} in the conditional variant. Let $Y\to\infty$ with these
+cutoffs fixed. Then use \eqref{eq:res-arithmetic-truncation} and
+the model coupling above, and let the cutoffs increase so that
+$\varepsilon_{P,k}\to0$. Every Fourier coefficient converges to
+\eqref{eq:res-general-fourier}; trigonometric polynomial
+approximation on the compact circle gives the asserted weak
+convergence through all scales. The fixed auxiliary modulus may
+be arbitrarily large, since it is held fixed before taking the
+scale limit. Its character expansion requires the two-point
+estimate only at progression modulus one.
+
+\subsubsection{Atoms, words, and agreement with the pure law}
+Consider the type $T_0$ with no prime square outside $S_0$,
+all valuations at $S_0$ equal to zero, and
+$\xi(T_0)=1\bmod\mathsf t'$.  This type has positive
+density: the finitely many local restrictions are compatible
+with the residue class, and the product excluding the
+remaining prime squares is positive.
+Its weight is the nonzero integer
+$C_*:=\prod_{p\in S_0}H_p(0)$.
+The subcell $\rho=0$ occurs for this type whenever
+$j\equiv1-\psi\pmod{\mathsf t'}$.
+Taking the positive columns of that progression, its
+independent contribution is a nonzero real multiple of
+\[
+ \sum_{k\ge1}P_k(B^{\mathsf t'})^{-k},
+ \qquad P_k\ \hbox{independent Poisson}
+       \left(\frac{\mathsf t}{\mathsf r}\pi_{T_0}\right).
+\]
+The scaled-Poisson argument in the proof of
+Theorem~\ref{thm:res-digits} makes this component atomless;
+reduction modulo one and convolution with the remaining independent
+contribution preserve atomlessness.
+Thus $\widetilde\mu_\psi$ is atomless.
+Word frequencies and nonnormality now follow exactly as in
+Theorem~\ref{thm:res-digits}, using
+Corollary~\ref{cor:inc-logfrequency}, the reflection in
+Lemma~\ref{lem:res-digit-reflection}, and the nonzero Fourier
+coefficient.
+
+Every word has positive frequency. Indeed,
+Lemma~\ref{lem:res-full-support} applies to the Poisson family
+defining $\widetilde\mu_\psi$, by the summability displayed after
+\eqref{eq:res-general-fourier}. The cells $(j,0,T_0)$ with
+$j\equiv1-\psi\pmod{\mathsf t'}$ have the mean
+$(\mathsf t/\mathsf r)\pi_{T_0}>0$, and for all sufficiently large
+$j$ of this progression their jumps satisfy
+$0<|C_*|B^{-j}<|I|$ for a given open arc $I$. Hence
+$\widetilde\mu_\psi$ charges every open arc, and so does its
+reflection.
+
+Finally suppose that the original coefficients are pure.
+On every type of nonzero weight, put
+$\Delta(T)=\varkappa(n)-\mathsf t\omega(n)$.
+This is determined by $T$, and $W(T)=c^{\Delta(T)}U(T)$.
+For a proxy subcell define
+\[
+ q(T,\rho_0)=
+       \left\lfloor\frac{\rho_0+\Delta(T)}{\mathsf r}\right\rfloor,
+ \qquad
+ \rho=\rho_0+\Delta(T)-\mathsf r q(T,\rho_0),
+ \qquad j=j_0-q(T,\rho_0).
+\]
+This bijectively relabels the proxy subcells of the type and
+preserves the jump:
+\[
+ c^{\rho_0}W(T)B^{-j_0}=U(T)c^\rho B^{-j}.
+\]
+It also changes the phase condition into
+\[
+ \rho-\mathsf r(\psi+j)
+       \equiv\Delta(T)-\mathsf r\xi(T)\pmod{\mathsf t},
+\]
+which is precisely the pure source phase $\varkappa(n)-\mathsf rn$.
+Superposing types with the same unit and source phase
+therefore gives the means in \eqref{eq:res-circle-model}.
+The relabelled columns $j\le0$ are integral and disappear
+on the circle.  Zero types contribute nothing in either
+description.  This proves equality of the two laws and
+completes the proof.
+\end{proof}
+\subsubsection*{Details for the additive-shift extensions}
+\phantomsection\label{app:additive-shift-extensions}
+The following estimates complete the short proof of
+Corollary~\ref{cor:additive-shift-extensions}.
+
+We give the changes to the counting interface.
+For \textup{(i)}, truncate higher prime powers as in
+Lemma~\ref{lem:additive-shift-truncation}, retaining the original
+prime values. The wild-source error is still $\Delta$ there.
+The primes with $g\nmid w(p)$ have convergent reciprocal sum.
+If $\delta(P_1)$ denotes its tail above $P_1$, then, outside a set
+of upper density at most $\Delta+\delta(P_1)$, the residue
+$n+w(n)\pmod g$ is determined by $n$ and the capped valuations
+at $p\le P_1$. These are periodic; letting the cutoffs grow proves
+the existence of $\pi_b$.
+
+In the construction use $\xi=\psi(Y)$, $\nu=\log\xi$,
+$D=\lfloor e^{\sqrt\nu}\rfloor$, $N=DY$,
+$x_0=\lceil(8C'+8)\xi\rceil$ and
+$\ell=x_0+g\lfloor\xi^2/g\rfloor$, where $C'$ bounds the
+truncated prime-power values. Replace $\lambda$ by $\xi$ in
+\eqref{eq:arith-parameters} and denote its cap by
+$w_\nu=\lceil\nu^2\rceil$. The active window mean is
+$\mu_{\rm act}=\xi+O(\log\xi)$: removing its upper and lower
+ends costs at most $4\log\xi+O(\log\log\xi)$ by
+\eqref{prime:mertens}. Apply the coloured form of
+Lemma~\ref{lem:model} with colour $w(p)$ and set
+$Z_t^*=\sum_{i=1}^C iZ_{t,i}^*$. Use
+$V_t=\min(Cw_\nu,\sum_{p>N^{1/\xi^4}}w(p)\ind_{p\mid n+t})$
+and land $(d,j)$ at $j+Z_t^*+V_t+w^\flat(A_t/d)$.
+A colour of mean at least $\mu_{\rm act}/C$ gives
+$\sup_k\Pr(Z_t^*=k)\ll_C\xi^{-1/2}$ by conditioning on the
+other colours. Co-degree is at most $2\lceil C'B_1\rceil+1$;
+the entropy and deletion bounds are unchanged.
+Each phase has exactly $M_\eta(\ell-x_0)/g$ target cells and
+mean intensity tending, as the fixed cutoffs grow, to $g\pi_b$.
+The probability of a thin-prime phase error is at most
+$\delta(P_1)+o(1)$ per incidence; no union bound over all offsets
+is needed. The void and collision inequalities give the stated
+phase bounds, discarding wild incidences for the latter.
+Left exterior sources satisfy $w^\flat(m_d-r)>x_0+r$;
+\eqref{eq:arith-prime-moment} bounds their total probability by
+\[
+ O_{P_1,C'}\left(e^{\xi/2}
+       \sum_{r\ge0}(3/2)^{-(x_0+r)/C'}\right)=o(1).
+\]
+The position transfer, restricted-dilation block summation and
+truncation then proceed as in
+Corollary~\ref{cor:additive-shift-pairs}.
+When $w(p)=c$, the high-frequency arcs are
+$\theta=(j+v)/c$, and the low-frequency kernel is
+$\ind_{c\mid v_*}K(v_*/c)$ for
+$v_*=w^\flat(n+b)-w^\flat(n)+b$.
+Periodic approximation modulo $c$ gives target rates $c\pi_b$;
+Poisson summation gives ordered collision constant
+$c\sum_b\pi_b^2$. The counting interface and then truncation
+prove the phase-conditioned laws at every dyadic scale and
+their natural prefix distributions.
+
+For \textup{(ii)}, keep $\lambda=\log\log Y$ and use
+$x_0=\lceil(12\lambda)^\alpha\rceil$ and
+$\ell=\lfloor\lambda^{(3+\alpha)/2}\rfloor$.
+Then $x_0=o(\ell)$, $|\mathcal T|\le\lambda^3$ and the pair
+coupling error $O(\ell\lambda^{-4})$ is $o(1)$.
+Land incidence $(d,j)$ at
+$j+\lfloor(Y_t+\omega(A_t/d))^\alpha\rfloor$.
+The $d$-dependent part of $\omega(A_t/d)$ takes at most
+$\lfloor B_1\rfloor+1$ values; thus co-degree is at most
+$(\lfloor B_1\rfloor+1)^2$, still compatible with
+\eqref{eq:arith-entropy}. A landing cell has reference mass
+\[
+ O_\alpha\bigl(\lambda^{-\min(1/2,\alpha-1/2)}\bigr)=o(1):
+\]
+for $\alpha\ge1$ its inverse image contains at most one integer;
+for $\alpha<1$ and exponents at most $4\lambda$ it contains
+$O_\alpha(\lambda^{1-\alpha})$ integers, while larger exponents
+have an exponentially small Poisson tail. Lemma~\ref{lem:inc-antipin}
+applies. Exterior sources cost
+$O_\alpha((\log N)^{\alpha+1/2}(3/2)^{-12\lambda})=o(1)$.
+Central sources supply mean one. This proves all lower bounds.
+
+For the upper collision bound put
+$K_0=\lceil(3\alpha+4)\lambda\rceil$ at outer scale $X$.
+Pairs with an exponent above $K_0$ cost $o(1)$ by the same moment
+bound. For each $k,l\le K_0$ with
+$b_{kl}=\lfloor k^\alpha\rfloor-\lfloor l^\alpha\rfloor\ne0$,
+expand $\ind_{\omega(n)=k}\ind_{\omega(n+b_{kl})=l}$ by a
+two-dimensional Fourier integral. Splitting each frequency with
+$\eta(L_0\theta)$, $L_0=\lambda^{1/4}$, gives at every
+$\sqrt X\le u\le X$ the high-frequency error
+$O_\alpha(K_0^2e^{-a\sqrt\lambda})=o(1)$
+by Theorem~\ref{thm:AS}, interchanging the two
+functions when necessary. This step uses its arbitrary second
+function, not only \eqref{hyp:log-correlation}.
+Impose the cap event simultaneously on
+$\{0\}\cup\{b_{kl}\}$; its failure probability is
+$\beta_X=O_\alpha(\lambda^{-10})$.
+The two-site coupling and the kernel bounds give total
+low-frequency replacement error
+\[
+ O_\alpha\left(K_0^2L_0^{-2}\beta_X+w_\nu/L_0
+ +K_0^2w_\nu L_0^{-3}\lambda^{-4}
+ +K_0^2L_0^{-2}\lambda^{-4}\right)=o(1),
+ \qquad w_\nu=\lceil(\log\lambda)^2\rceil.
+\]
+For each $(k,l)$ first use the unconditional two-site coupling
+to replace the expected kernel and derivative envelopes by those
+of an independent Poisson pair with the common window mean;
+the displayed coupling errors are charged separately for each pair.
+Only then sum these model expectations over $k,l$, using lattice
+sums $O(1)$ and $O(L_0^{-1})$. This avoids a pointwise summation
+of the different variables $Z_{b_{kl}}$.
+For independent Poisson $Z_1,Z_2$ of the common window mean,
+the remaining ordered sum is
+\[
+ \left(\sum_{k=0}^{K_0}\mathbb E K(Z_1-k)\right)^2
+ -\sum_{\lfloor k^\alpha\rfloor=\lfloor l^\alpha\rfloor}
+       \mathbb E K(Z_1-k)\mathbb E K(Z_2-l)=1+o(1).
+\]
+Poisson summation and the Poisson and kernel tails evaluate
+the first term as $1+o(1)$. For clarity put
+$p_k=\mathbb E K(Z_1-k)$. The lattice bound and the maximal
+Poisson atom give
+\[
+ \sum_{k=0}^{K_0}|p_k|\ll1,\qquad
+ \max_{0\le k\le K_0}|p_k|\ll\lambda^{-1/2}.
+\]
+Indeed the first inequality follows by taking expectation in
+$\sum_k|K(Z_1-k)|\ll1$, and the second by convolving the
+Poisson mass function with the same absolute kernel sum.
+Each fiber of $k\mapsto\lfloor k^\alpha\rfloor$ up to $K_0$
+has size $O_\alpha(1+\lambda^{1-\alpha})$, by the mean value
+theorem. The absolute value of the omitted matching-fiber sum
+is therefore
+\[
+ O_\alpha\bigl((1+\lambda^{1-\alpha})\lambda^{-1/2}\bigr)
+       =o(1)\qquad(\alpha>1/2).
+\]
+The Fourier endpoint corrections cost
+$O_\alpha(K_0^2\lambda^\alpha/u)=o(1)$, since
+$|b_{kl}|=O_\alpha(\lambda^\alpha)$. Thus the ordered collision
+limit is one at every source scale. The full dilation mean,
+finite-window interface and Corollary~\ref{cor:inc-logfrequency}
+give the asserted dyadic and natural prefix Poisson laws.
+
+For \textup{(iii)}, translate $F$ so that $\min F=0$, put
+$M_F=1+\max F$, and truncate $w$ as above. Independently choose
+$r$ uniformly in $\{0,\ldots,M_F-1\}$ and group the cells in each
+restricted word into disjoint sets
+\[
+ \{(d,x_0+1+r+M_Fu+f):f\in F\},\qquad
+ 0\le u<\left\lfloor\frac{\ell-x_0-\max F}{M_F}\right\rfloor.
+\]
+For fixed $r$ the sets are disjoint. Their co-degree is at most
+$2\lceil C'B_1\rceil+2\max F+1$, and a hit has at most $|F|$
+possible inverse images. Averaging over $r$ gives mean intensity
+at most $|F|+o(1)$, since each original cell is used at most
+$|F|$ times. Theorem~\ref{thm:inc-array}(ii) gives $e^{-|F|}-o(1)$.
+The pairs $(r,u)$ enumerate consecutive starting positions;
+\eqref{eq:arith-positions} therefore transfers this bound to
+$m+F$. Each wild source changes at most $|F|$ such patterns.
+Let the cutoffs grow, and sum dyadic intervals for the lower
+natural density.
+
+

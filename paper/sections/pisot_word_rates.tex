@@ -1,0 +1,302 @@
+\subsection{A rate in Pisot bases}\label{app:pisot-rate}
+Theorem~\ref{thm:rate} has a counterpart for Parry word frequencies in
+nonintegral Pisot bases. Its entropy budget transfers to the torus
+sample of the proof of Theorem~\ref{thm:J}. Two lemmas take the place of
+Lemma~\ref{lem:mme}: digit words carry the entropy of torus itineraries
+up to a logarithm (Lemma~\ref{lem:itinerary-digits}), and the Parry
+measure is the image of a primitive finite Markov chain, hence Gibbs
+and $\psi$-mixing (Lemma~\ref{lem:parry-mixing}). The word step of
+Theorem~\ref{thm:rate} then runs with gapped blocks; the gaps cost a
+factor $(\log\nu)^{1/3}$.
+
+Throughout this subsection $\beta>1$ is a nonintegral Pisot number of
+degree $q\ge2$ with conjugates $\gamma_2,\ldots,\gamma_q$,
+$\rho_\Phi=\max_i|\gamma_i|$ and $h=\log_2\beta$. Let $\Phi$ be the
+companion matrix of its minimal polynomial and $v=\sum_zw(z)$ the
+integral trace vector, so that $e_u=w(\beta)$ as in the proof of
+Corollary~\ref{cor:pisot-lambert}; use $J,\Theta,\mathcal P_\theta^{(r)}$
+and $K_r$ of Appendix~\ref{app:pisot-verification}. Let $a\ge2$ be an
+integer and $g\in\mathcal M_a^*$. No independence hypothesis is needed:
+a relation $\beta^l=a^k$ with $k,l\ge1$ fails at a conjugate of modulus
+less than one. Put $\alpha=\sum_{n\ge1}g(n)\beta^{-n}$ and
+$x=\alpha w(\beta)$, and keep $\lambda,\nu,\ell$ and the exponents
+\eqref{eq:normality-exponent} of Theorem~\ref{thm:rate}.
+Fix $M_0\ge0$ with $t_0=\beta^{-M_0}|\alpha|\in[0,1)$, let
+$t_0=\sum_{k\ge1}d_k\beta^{-k}$ be its greedy expansion and
+$\tau_n=T_\beta^nt_0$. For $m\ge0$ the word
+$\mathbf d_r(m)=(d_{M_0+m+1},\ldots,d_{M_0+m+r})$ consists of the digits
+of $|\alpha|$ at the positions $m+1,\ldots,m+r$ after the radix point.
+Write $\pi^\beta_{Y,r}$ for its law when $m$ is uniform on $P_Y$, put
+$N^\beta_w(N)=\#\{0\le m<N:\mathbf d_r(m)=w\}$, let $\mu_{\beta,r}$ be the
+law of the first $r$ digits under $\mu_\beta$, and $\mu_\beta[w]=\mu_{\beta,r}(w)$.
+
+\begin{theorem}[Rate in Pisot bases]\label{thm:rate-pisot}
+There are constants $C,Y_0$, depending on $g$ and $\beta$, such that
+for every $Y\ge Y_0$
+\begin{equation}\label{eq:rate-pisot-dyadic}
+ \sup_{r\ge1}\max_w|\pi^\beta_{Y,r}(w)-\mu_\beta[w]|
+ \le C\nu^{-\gamma}(\log\nu)^{2/3},
+\end{equation}
+the maximum being over all words of length $r$ in the digits
+$0,\ldots,\lfloor\beta\rfloor$. For every integer $N\ge Y_0^2$, with
+$\nu_N=\log(A(N)-1)$,
+\begin{equation}\label{eq:rate-pisot-initial}
+ \sup_{r\ge1}\max_w\left|\frac{N^\beta_w(N)}N-\mu_\beta[w]\right|
+ \le C\nu_N^{-\gamma}(\log\nu_N)^{2/3}+5N^{-1/2}.
+\end{equation}
+The constants and the mass threshold are computable from the data of
+Theorem~\ref{thm:rate}, with $\beta$ in place of $B$, and from the
+minimal polynomial of $\beta$; $Y_0$ is effective in the same relative
+sense. If $g\in\mathcal M_a$, or if \eqref{class:active-mertens} holds,
+the error is
+\[
+ O_{g,\beta}\bigl((\log\log\log N)^{-\gamma}
+                    (\log\log\log\log N)^{2/3}\bigr).
+\]
+This applies to $E(\beta)=\sum_{n\ge1}\tau(n)\beta^{-n}$.
+\end{theorem}
+
+\begin{lemma}[Itineraries and digits]\label{lem:itinerary-digits}
+Put $C'_\beta=\beta^q/(\beta-1)^2+2(q-1)\beta/(1-\rho_\Phi)^3$. For every
+$\theta\in\Theta$, every $\ell\ge1$ and every law of $m\ge0$,
+\[
+ H\bigl(\mathcal P_\theta^{(\ell)}(\Phi^mx)\bigr)
+ \le H(\mathbf d_\ell(m))+q\log_2\bigl(2(q\ell+JC'_\beta+1)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $n=M_0+m$, $N_n=\sum_{k\le n}d_k\beta^{n-k}$ and
+$S_i(n)=\sum_{k\le n}d_k\gamma_i^{n-k}$, so that $\beta^nt_0=N_n+\tau_n$.
+For $k\ge0$ the trace $\beta^k+\sum_i\gamma_i^k$ is a rational integer,
+hence
+\[
+ \beta^{n+j}t_0\equiv\beta^j\tau_n-\sum_{i=2}^q\gamma_i^jS_i(n)\pmod1
+ \qquad(0\le j<q).
+\]
+As $\Phi w(\beta)=\beta w(\beta)$, the point $\Phi^{m+i}x$ has the
+coordinates $\pm\beta^{n+i+j}t_0$, $j<q$, with the sign of $\alpha$. Condition on $\mathbf d_\ell(m)=w$. For $0\le i<\ell$,
+\[
+ \tau_{n+i}=\sum_{k=1}^{\ell-i}w_{i+k}\beta^{-k}+\beta^{i-\ell}\tau_{n+\ell},
+ \qquad
+ S_{i'}(n+i)=\gamma_{i'}^iS_{i'}(n)+\sum_{k\le i}w_k\gamma_{i'}^{i-k}.
+\]
+So each coordinate $x_{ij}$ of $\Phi^{m+i}x$ is, modulo one, a number
+fixed by $w$ plus an affine function of
+$p=(\tau_{n+\ell},(S_{i'}(n))_{i'})$. This parameter ranges over the convex
+set $[0,1)\times\Omega\subset\mathbb R^q$, where $\Omega$ consists of the
+conjugate-symmetric vectors with $|S_{i'}|\le\beta/(1-|\gamma_{i'}|)$,
+since digits are less than $\beta$. There $x_{ij}$ varies by at most
+$\beta^{i+j-\ell}+2(q-1)\beta\rho_\Phi^{i+j}/(1-\rho_\Phi)$, so it meets at
+most $J$ times this plus one of the hyperplanes
+$\{x_{ij}\in\theta_j+J^{-1}\Z\}$. Summing over $i<\ell$ and $j<q$ gives at
+most $N'\le q\ell+JC'_\beta$ hyperplanes. Ignore constant coordinate functions, which create no cuts.
+The itinerary is constant on each relatively open face of the remaining
+hyperplane arrangement within the convex set.
+The recursion in the proof of Lemma~\ref{lem:cubes} bounds the number of
+faces by $\sum_{k\le q}2^k\binom{N'}k\le2^q(N'+1)^q$. Thus, given
+$\mathbf d_\ell(m)$, the itinerary takes at most this many values, and
+the chain rule proves the lemma.
+\end{proof}
+
+\begin{lemma}[The Parry measure as a Markov image]\label{lem:parry-mixing}
+There are effectively computable $c_\beta>0$, $C_\beta\ge1$ and
+$0<\vartheta_\beta<1$ with the following property. For every word $u$
+with $\mu_\beta[u]>0$, every integer $\mathsf g\ge0$ and every event
+$\mathcal C$ determined by the digits with indices at least
+$|u|+\mathsf g+1$,
+\[
+ c_\beta\beta^{-|u|}\le\mu_\beta[u]\le\frac{\beta^{-|u|}}{1-\beta^{-1}},
+ \qquad
+ \mu_\beta([u]\cap\mathcal C)
+ \le(1+C_\beta\vartheta_\beta^{\mathsf g})\,\mu_\beta[u]\,\mu_\beta(\mathcal C).
+\]
+Every word occurring in the greedy expansion of a point in $[0,1)$ has positive Parry measure.
+\end{lemma}
+
+\begin{proof}
+\emph{The orbit of $1$.} Let $s_k=T_\beta^k(1)$, $s_0=1$. Then
+$s_k=\beta^k-\sum_{i\le k}\varepsilon_i\beta^{k-i}\in\Z[\beta]\cap[0,1]$,
+where $\varepsilon_i\le\lfloor\beta\rfloor$ are the greedy digits of
+$1$, and its other conjugates have modulus at most
+$1+\beta/(1-\rho_\Phi)$. As $\Z[\beta]$ is a lattice under the
+embeddings, $\{s_k\}$ is finite; it is found by exact arithmetic in
+$\Z[\beta]$ up to the first repetition. This is the classical fact that
+Pisot numbers are Parry numbers \cite{Bert77,Sch80}.
+
+\emph{A Markov chain.} The points $0,1$, the $s_k$ and $c/\beta$,
+$1\le c\le\lfloor\beta\rfloor$, cut $[0,1)$ into half-open intervals
+$I_1,\ldots,I_{n_\beta}$. Each lies in one digit interval, and
+$T_\beta$ maps it affinely with slope $\beta$ onto an interval with
+endpoints in $\{0,1\}\cup\{s_k\}$, hence onto a union of intervals $I_j$.
+The density of Lemma~\ref{lem:parrymarkov} is constant on each $I_k$,
+say equal to $\varphi_k$. By induction, for an admissible index sequence
+the set $\{y\in I_{k_0}:T_\beta^iy\in I_{k_i},\ i\le n\}$ is an interval
+that $T_\beta^n$ maps affinely onto $I_{k_n}$; its measure is
+$\varphi_{k_0}\beta^{-n}|I_{k_n}|$. Hence, under $\mu_\beta$, the indices
+$X_i$ of the intervals containing $T_\beta^iy$ form a stationary Markov
+chain with $P_{kj}=|I_j|/(\beta|I_k|)$ for $I_j\subset T_\beta I_k$ and
+stationary law $\pi_k=\varphi_k|I_k|$, and the digit with index $i+1$ is
+a function of $X_i$.
+
+\emph{Gibbs bounds.} By induction on $|u|$, $T_\beta^{|u|}$ maps the
+cylinder of $u$ in $[0,1)$ affinely onto $[0,s)$ with
+$s\in\{1\}\cup\{s_k\}$; if the cylinder is nonempty, in particular if
+$u$ occurs in a greedy expansion, then $s>0$. The cylinder has length
+$\beta^{-|u|}s$, and the density bounds after
+Lemma~\ref{lem:parrymarkov} give both inequalities with
+$c_\beta=(1-\beta^{-1})\min(\{1\}\cup\{s_k:s_k>0\})$.
+
+\emph{Mixing.} Every $\pi_k$ is positive, so ergodicity in
+Lemma~\ref{lem:parrymarkov} makes the finite chain irreducible.
+The interval at $0$ maps onto a superset of itself, giving a self-loop;
+hence the chain is aperiodic. We give the finite-state Doeblin argument
+explicitly (compare \cite[Proposition~2]{Ros95}). Choose $m'$ with
+$P^{m'}>0$ entrywise, put
+$\epsilon=\frac12\min_{k,j}P^{m'}(k,j)/\pi_j$ and $\Pi(k,j)=\pi_j$. Then
+$R=(P^{m'}-\epsilon\Pi)/(1-\epsilon)$ is stochastic,
+$R\Pi=\Pi R=\Pi$, and for $n=m'l+n'$ with $0\le n'<m'$
+\[
+ P^n=\bigl(1-(1-\epsilon)^l\bigr)\Pi+(1-\epsilon)^lR^lP^{n'} .
+\]
+Hence $|P^n(k,j)/\pi_j-1|\le C_\beta\vartheta_\beta^n$ with
+$\vartheta_\beta=(1-\epsilon)^{1/m'}$ and
+$C_\beta=((1-\epsilon)\min_j\pi_j)^{-1}\ge1$. Given $X_0,\ldots,X_{|u|-1}$,
+the event $\mathcal C$ depends on the chain from time $|u|+\mathsf g$ on,
+so its conditional probability is
+$\sum_jP^{\mathsf g+1}(X_{|u|-1},j)\,\P(\mathcal C\mid X_{|u|+\mathsf g}=j)
+\le(1+C_\beta\vartheta_\beta^{\mathsf g})\mu_\beta(\mathcal C)$ by
+stationarity. Summing over the state paths that produce $u$ proves the
+mixing bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate-pisot}]
+\emph{The entropy budget.}
+Use the sample of the proof of Theorem~\ref{thm:J} for $(\Phi,v)$ and
+the coefficient $g$, with the two auxiliary choices of $D$ and $L_0$ of
+the proof of Theorem~\ref{thm:rate}, and with $\alpha_0=\log_a\beta$,
+which has finite type by \eqref{X:type}. In particular, put
+$H=\lceil4\lambda/(\eta_0c_\Phi)\rceil$ with
+$c_\Phi=\min(\log\beta,-\log\rho_\Phi)$. As $D=e^{o(\nu)}$ and the
+bilateral cut is $H=O_{\Phi,g}(\lambda)$, the offset set satisfies
+$|\mathcal T|\le D(\ell+2H+3)\le\min(\lambda^3,4M\ell)$,
+$\operatorname{diam}\mathcal T<\lambda^{12}$ and
+$\mathcal T\subset[-\sqrt N,\sqrt N]$ at large scales. Thus
+Lemmas~\ref{lem:model} and~\ref{lem:Frest} give the coupling error
+$4\lambda^{-4}$ and the normalized remainder cost $\varepsilon_W$ of
+the proof of Theorem~\ref{thm:rate}. The targets of
+Lemma~\ref{lem:targets} have lengths at most
+$C_T\beta^{-\ell}=C_Ta^{-\alpha_0\ell}$ and gaps at least $\gp_\Phi$,
+which is all that \eqref{X:atom} and Lemma~\ref{lem:coverage} use; so the
+logarithmic and coverage losses $\varepsilon_g,\varepsilon_c$ have the
+orders found there. By Lemma~\ref{lem:truncation}, the moment bound of
+Lemma~\ref{lem:active-mean} and the choice of $H$, the maximum $e_Y$ in
+\eqref{X:trunc}, including the geometric terms with $|j|>N$, is at most
+$e^{-3\lambda}$ at large scales. Hence the integrated recovery cost is
+at most $\varepsilon_RM\ell$ with
+$\varepsilon_R=h_2(J^{\eta_0}e_Y)+qJ^{\eta_0}e_Y\log_2J\le e^{-\lambda}$.
+Finally, the definition of $K_\ell$ in
+Appendix~\ref{app:pisot-verification}, with $C_A\ge1$, gives
+$h\le b_\ell=\ell^{-1}\log_2K_\ell=h+O_\Phi(\ell^{-1}\log\ell)$. Inserting these costs into the
+proof of Proposition~\ref{prop:frame}, as for \eqref{eq:rate-budget},
+gives
+\begin{equation}\label{eq:rate-pisot-budget}
+ \frac1M\sum_{d\in\cD}\left(b_\ell-\frac{\mathsf H_\ell(N/d)}\ell\right)
+ \le E_P\ll_{g,\beta}\nu^{-p}\log\nu,
+\end{equation}
+where $E_P=h(\varepsilon_g+\varepsilon_c)+b_\ell(4\lambda^{-4}+\eta_N)
++\varepsilon_W+\varepsilon_R+(b_\ell-h)+h/\nu+5/\ell$, as in the proof
+of Theorem~\ref{thm:rate}, plus the recovery and alphabet terms. Every summand on the left
+is nonnegative, since $\mathsf H_\ell\le\log_2K_\ell$.
+
+\emph{From itineraries to digits.}
+Let $0<\theta_1\le1/6$ and $Y\ge2/\theta_1$ ($\theta_1$ plays the role of
+$\theta$ there, which here denotes the torus parameter). As in the proof of
+Theorem~\ref{thm:rate}, \eqref{eq:rate-pisot-budget} gives $d\in\cD$
+with $Y'=N/d\in[Y,(1+\theta_1)Y]$ and
+$\mathsf H_\ell(Y')\ge\ell b_\ell-3\ell E_P/\theta_1\ge\ell h-3\ell E_P/\theta_1$.
+Let $\pi'$ be the law of $\mathbf d_\ell(m)$ for $m$ uniform on $P_{Y'}$.
+Lemma~\ref{lem:itinerary-digits}, integrated over $\theta$, and the
+Gibbs bound of Lemma~\ref{lem:parry-mixing} give
+\begin{align*}
+ D_2(\pi'\Vert\mu_{\beta,\ell})
+ &=-H(\pi')+\sum_w\pi'(w)\log_2\frac1{\mu_\beta[w]}
+ \le\frac{3\ell E_*}{\theta_1},\\
+ E_*&=E_P+\frac{q\log_2(2(q\ell+JC'_\beta+1))+\log_2(1/c_\beta)}\ell ,
+\end{align*}
+and still $E_*\ll\nu^{-p}\log\nu$, because $\ell\ge e^{2\nu}/2$.
+
+\emph{Gapped blocks.}
+Let $s,\mathsf g\ge1$ with $s+\mathsf g\le\ell/2$, put
+$\mathsf n=\lfloor\ell/(s+\mathsf g)\rfloor$, let $\pi^{(j)}$ be the law of
+the letters $j(s+\mathsf g)+1,\ldots,j(s+\mathsf g)+s$ of $\mathbf d_\ell(m)$
+under $\pi'$, and $\bar\pi=\mathsf n^{-1}\sum_{j<\mathsf n}\pi^{(j)}$.
+Summing the mixing bound over prefix completions permits conditioning
+on earlier gapped blocks. Iteration and shift invariance show that their
+joint law under $\mu_\beta$ is
+at most $K=(1+C_\beta\vartheta_\beta^{\mathsf g})^{\mathsf n-1}$ times
+$\mu_{\beta,s}^{\otimes\mathsf n}$. Relative entropy decreases under
+projection; $D(\pi\Vert\lambda)\le D(\pi\Vert\mu)+\log K$ whenever
+$\mu\le K\lambda$; and the divergence from a product law is at least
+the sum of the marginal divergences. With convexity and
+$1/\mathsf n\le2(s+\mathsf g)/\ell$ this gives
+\[
+ D_2(\bar\pi\Vert\mu_{\beta,s})
+ \le\frac1{\mathsf n}\sum_{j<\mathsf n}D_2(\pi^{(j)}\Vert\mu_{\beta,s})
+ \le\frac{6(s+\mathsf g)E_*}{\theta_1}
+ +\log_2(1+C_\beta\vartheta_\beta^{\mathsf g}).
+\]
+
+\emph{Words.}
+The law $\bar\pi$ is that of $\mathbf d_s(m+j(s+\mathsf g))$ for $m$
+uniform on $P_{Y'}$ and $j$ uniform below $\mathsf n$. The shifts are less
+than $\ell$, so $\bar\pi$ is within total variation $2\ell/Y$ of
+$\pi^\beta_{Y',s}$, which is within $3\theta_1$ of $\pi^\beta_{Y,s}$.
+Pinsker's inequality, $(\ln2/2)\log_2(1+z)\le z/2$ and
+$\theta_1=((s+\mathsf g)E_*)^{1/3}$ give
+\begin{equation}\label{eq:rate-pisot-tv}
+ \|\pi^\beta_{Y,s}-\mu_{\beta,s}\|_{\rm TV}
+ \le6\bigl((s+\mathsf g)E_*\bigr)^{1/3}+\frac{2\ell}Y
+ +\Bigl(\frac{C_\beta\vartheta_\beta^{\mathsf g}}2\Bigr)^{1/2};
+\end{equation}
+if $\theta_1>1/6$ the bound exceeds one. At large scales
+$Y\ge2/\theta_1$, since $E_*\ge1/\ell$ gives $\theta_1\ge\ell^{-1/3}\ge\lambda^{-2/3}$. Now take
+$\mathsf g=\lceil\log(C_\beta\nu)/\log(1/\vartheta_\beta)\rceil$ and
+$s=\lceil\log(\nu/(1-\beta^{-1}))/\log\beta\rceil$, both $O_\beta(\log\nu)$.
+Then the last term is at most $\nu^{-1/2}$, and every word of length $s$
+has Parry measure at most $1/\nu$. For $r\le s$ the laws
+$\pi^\beta_{Y,r}$ and $\mu_{\beta,r}$ are marginals of the two laws in
+\eqref{eq:rate-pisot-tv}, which therefore bounds
+$|\pi^\beta_{Y,r}(w)-\mu_\beta[w]|$. For $r>s$, both
+$\pi^\beta_{Y,r}(w)$ and $\mu_\beta[w]$ are at most the corresponding
+masses of the prefix of length $s$, hence at most $1/\nu$ plus the right
+side of \eqref{eq:rate-pisot-tv}. As $E_*\ll\nu^{-p}\log\nu$ and
+$\ell\le\lambda^2\le(\log\log Y+3)^2$, this proves
+\eqref{eq:rate-pisot-dyadic}.
+
+\emph{Initial intervals and effectiveness.}
+The dyadic decomposition in the proof of Theorem~\ref{thm:rate} applies
+verbatim, since $\nu^{-\gamma}(\log\nu)^{2/3}$ decreases once
+$\log\nu\ge2/(3\gamma)$; this gives \eqref{eq:rate-pisot-initial}, and
+the iterated logarithms follow as in Corollary~\ref{cor:rate-loglog}.
+Besides the inputs of Theorem~\ref{thm:rate}, the constants use
+$J,C_A,C_T,\gp_\Phi$ and $\sup_j\rho_\Phi^{-j}\|\Phi^jP_s\|$, all
+computable from $\Phi$; the constants of Lemma~\ref{lem:parry-mixing},
+computed from the finite orbit of $1$; and the constants in
+\eqref{X:type} for $\log_a\beta$, which are effective by \cite{BW}.
+\end{proof}
+
+\begin{remark}\label{rem:rate-pisot}
+The proof uses neither part of Lemma~\ref{lem:mme}. For
+$g\in\mathcal M_a^*$ it therefore gives the digit statement of
+Corollary~\ref{cor:pisot-lambert} directly from the frame, without the
+results of \cite{BM86,Mih12}. The factor $(\log\nu)^{1/3}$ beyond
+Theorem~\ref{thm:rate} comes from the gap $\mathsf g$ and the prefix
+length $s$, both of order $\log\nu$; for the uniform measure of an
+integer base no gap is needed. For a Galois field $K$ of degree $d$,
+$g_K\in\mathcal M_{d+1}^*$, and \eqref{eq:fields-prime-mass} gives
+\eqref{class:active-mertens} with $\kappa_0=1/d$; so the iterated
+logarithms in Theorem~\ref{thm:rate-pisot} also hold for $E_K(\beta)$.
+We claim no rate for several active values, and no rate for
+Theorem~\ref{thm:J} on the torus.
+\end{remark}

@@ -1,0 +1,357 @@
+\section{Partially active primes and ideal Lambert series}\label{app:partial-ideal}
+
+This appendix treats resonant coefficients whose active primes have
+Mertens density less than one. It proves Theorem~\ref{thm:res-partial}
+and Theorem~\ref{thm:fields}, and gives digit laws for ideal Lambert
+series in dependent bases, including the binary non-Galois case. Theorems~\ref{thm:main-binary}--\ref{thm:main-profile}
+do not depend on it.
+
+\subsection{Proof of Theorem~\ref{thm:res-partial}}\label{app:partial-proof}
+
+\begin{proof}
+The common arithmetic verification in Appendix~\ref{app:counting}
+uses the active set from the outset; its Poisson mean is
+$\kappa_0\lambda+O(\log\lambda)$, while the periodic source labels
+and target square sums are unchanged. This proves (i).
+The common collision proof in Appendix~\ref{app:correlations}
+uses Theorem~\ref{thm:AS} or Proposition~\ref{prop:half-import}(i)
+exactly at its high-frequency step. Its $O(\lambda^2)$ gaps cost
+$O(\lambda^2)o(\lambda^{-2})=o(1)$; the kernel lattice sum remains
+$\mathsf t/(\mathsf r q)$. This proves (ii) by the same circle
+transfer, with no exceptional scales.
+\end{proof}
+
+\subsection{Ideal factors and prime values}\label{app:galois-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fields}]
+The local factors give finitely many active values. To find their
+reciprocal-prime masses, take moments of the Frobenius fixed-point
+count on $X^j$ and read each moment from Dedekind zeta poles.
+The multiplicative criterion then leaves only the binary case.
+Put $d=[K:\mathbb Q]$ and let $r_K(n)$ count integral ideals of norm $n$. Unique ideal factorization
+and multiplicativity of the ideal norm
+\cite[Chapter~I, Theorem~3.3 and Proposition~6.1; Chapter~VII, Proposition~5.2]{Neuk} give a multiplicative function
+$r_K$ and the Euler product
+\[
+ \zeta_K(s)=\sum_{n\ge1}\frac{r_K(n)}{n^s}
+   =\prod_p\prod_{\mathfrak p\mid p}(1-p^{-f(\mathfrak p)s})^{-1}
+       \qquad(s>1),
+\]
+where $N\mathfrak p=p^{f(\mathfrak p)}$.
+Write $g_K=1*r_K$. At a rational prime $p$ there are at most $d$ prime
+ideals over $p$, and all their residue degrees are positive, by
+\cite[Chapter~I, Proposition~8.2]{Neuk}.
+Thus $g_K(p^v)$ counts nonnegative exponent vectors whose weighted sum
+is at most $v$, and
+\begin{equation}\label{galois:localbound}
+ 1\le g_K(p^v)\le\binom{v+d}{d}\le\min\{(d+1)^v,2^{v+d}\}
+       \qquad(v\ge0).
+\end{equation}
+The first exponential bound follows by induction from
+$\binom{v+d+1}{d}/\binom{v+d}{d}=(v+d+1)/(v+1)\le d+1$;
+the second follows from the binomial theorem. These bounds include
+ramified primes.
+They also give $g_K(n)\le n^{\log_2(d+1)}$, so geometric expansion and
+absolute convergence justify
+\begin{equation}\label{galois:lambert}
+ E_K(x)=\sum_{n\ge1}\frac{r_K(n)}{x^n-1}
+       =\sum_{n\ge1}\frac{g_K(n)}{x^n}.
+\end{equation}
+
+Let $S_K$ be the ramified rational primes and put
+$S_0=S_K$, $H_p(v)=g_K(p^v)$ there. At every $p\notin S_K$,
+Frobenius on $X$ has cycle lengths equal to the residue degrees, hence
+\[
+ g_K(p)=1+r_K(p)=1+\#X^{\operatorname{Frob}_p}.
+\]
+For a primitive integral generator this is the usual factorization
+rule \cite[Theorem~3.41, Remark~3.43, Corollary~8.22 and the proof of
+Theorem~8.23]{MilneANT}. It also holds at index primes: each local
+factor of $K\otimes\mathbb Q_p$ is unramified, its embeddings lie in
+the maximal unramified extension, and Frobenius cycles through them.
+Their compositum is unramified as well. This argument uses the field
+discriminant, not the discriminant of a chosen polynomial.
+
+Put $f_p=\#X^{\operatorname{Frob}_p}$ and
+$\kappa_f=|G|^{-1}\#\{\sigma:\#X^\sigma=f\}$. We claim
+\begin{equation}\label{eq:fields-prime-mass}
+ \sum_{\substack{p\le x,\ p\notin S_K\\f_p=f}}\frac1p
+ =\kappa_f\log\log x+O_K(1)\qquad(0\le f\le d).
+\end{equation}
+For $0\le j\le d$, decompose the diagonal $G$-set $X^j$ into
+orbits $G/H$, retaining repetitions; $X^0$ is a singleton.
+At an unramified prime,
+$f_p^j=\sum_H r_{L^H}(p)$. For every fixed number field $F$, its
+Euler product and simple zeta pole give
+\[
+ \sum_p r_F(p)p^{-s}=\log\zeta_F(s)+O_F(1)
+ =\log\frac1{s-1}+O_F(1)\qquad(s\downarrow1)
+\]
+\cite[Corollary~VI.2.12]{MilneCFT}.
+For $s=1+1/\log x$, the mass removed below $x$ and the tail above $x$
+are bounded over all primes:
+\[
+ \sum_{p\le x}\frac{1-p^{-1/\log x}}p
+ \le\frac1{\log x}\sum_{p\le x}\frac{\log p}p=O(1),\qquad
+ \sum_{p>x}p^{-1-1/\log x}
+ \ll\int_1^\infty\frac{e^{-u}}u\,du=O(1).
+\]
+These bounds also hold with bounded weights. Thus the $j$th moment
+of $f_p$, weighted by $1/p$, equals
+$b_j\log\log x+O_K(1)$, where orbit counting gives
+$b_j=|G|^{-1}\sum_{\sigma\in G}(\#X^\sigma)^j$.
+Apply this identity to
+$\prod_{0\le i\le d,\ i\ne f}(t-i)/(f-i)$, which is the indicator
+of $f$ on $\{0,\ldots,d\}$, to obtain
+\eqref{eq:fields-prime-mass}.
+
+The nonempty classes with $f>0$ now place $g_K$ in
+$\mathcal M^\sharp((f+1)_f)$ with $K_*=d+1$, and each has a
+positive limiting share of the active mass. Also $g_K(n)\ge1$, so
+$\delta(g_K)=1$. Theorem~\ref{thm:I} proves (i),
+Theorem~\ref{thm:zero} proves (ii) for $B\ge3$, and
+Corollary~\ref{cor:pisot-lambert} proves (iii).
+In the remaining case $B=2$, all active values are powers of two,
+and the identity element gives $d+1=2^m$. For a non-Galois field use
+Theorem~\ref{thm:fields-binary}; for a Galois field use
+Corollary~\ref{cor:galois-binary-degree-one} if $d=1$ and
+Corollary~\ref{cor:galois-binary} otherwise.
+\end{proof}
+
+For later use we record the Galois specialization.
+At an unramified prime $p$, the Galois property gives a common residue
+degree $f_p$ and a number $h_p$ of prime ideals satisfying $f_ph_p=d$
+\cite[Chapter~I, Propositions~8.4 and~9.1, pp.~49 and~54--55]{Neuk}.
+The local generating function for $r_K$ is $(1-X^{f_p})^{-h_p}$.
+Summing its coefficients through degree $v$ gives
+\[
+ g_K(p^v)=\binom{\lfloor v/f_p\rfloor+h_p}{h_p}.
+\]
+In particular, $g_K(p)=d+1$ if $p$ splits completely and $g_K(p)=1$
+otherwise. Let $\mathcal P_K$ consist of the unramified completely split
+primes.
+
+
+The same pole computation, now with only the split first-order terms,
+and the bounded comparison just proved give
+\begin{equation}\label{galois:abel}
+ \sum_{p\in\mathcal P_K}p^{-s}
+ =\frac1d\log\frac1{s-1}+O_K(1),
+\end{equation}
+\begin{equation}\label{galois:mertens}
+ \sum_{\substack{p\le x\\p\in\mathcal P_K}}\frac1p
+ =\frac1d\log\log x+O_K(1).
+\end{equation}
+\begin{remark}[Non-Galois fields]
+Theorem~\ref{thm:fields} gives the complete base classification for
+non-Galois fields as well; their binary case with only powers of two
+as active values is proved in Appendix~\ref{app:fields-binary}.
+\end{remark}
+
+\subsection{Binary laws}\label{app:galois-binary-laws}
+
+For the ideal Lambert series $E_K$ and its coefficients $g_K$,
+use the definitions in \eqref{galois:lambert}.
+
+\begin{corollary}[The degree-one Galois Lambert series in base two]
+\label{cor:galois-binary-degree-one}
+If $K/\mathbb Q$ is a Galois extension of degree one, then
+$K=\mathbb Q$ and
+\[
+ E_K(2)=E(2).
+\]
+It is not normal in base two. Its binary words have the positive
+natural frequencies and the zero-digit enclosure of
+Corollary~\ref{cor:bindigits}.
+\end{corollary}
+
+\begin{proof}
+The nonzero integral ideals of $\mathbb Z$ are $n\mathbb Z$,
+of norm $n$, including the unit ideal for $n=1$.
+Consequently $r_{\mathbb Q}(n)=1$ and
+$g_{\mathbb Q}=1*r_{\mathbb Q}=\tau$ in
+\eqref{galois:lambert}.  The defining ideal series is the
+Lambert series $E(2)$, and Corollary~\ref{cor:bindigits} applies.
+\end{proof}
+
+\begin{remark}[Galois series in base two]\label{rem:galois-binary-scope}
+For $d+1=2^s$, $s\ge2$, the active primes of the Galois series
+have harmonic density $1/d<1/2$ by \eqref{galois:mertens}.
+Corollary~\ref{cor:galois-binary} gives its binary digit law.
+\end{remark}
+
+\begin{corollary}[Binary Galois Lambert series]\label{cor:galois-binary}
+Let $K/\mathbb Q$ be Galois of degree $d=2^s-1$, $s\ge2$.
+Then $E_K(2)$ is not normal in base two. The scale and circle laws
+of Theorem~\ref{thm:res-digits} hold with $\varkappa=v_2(g_K)$, $U$ the odd
+part of $g_K$, and Poisson means
+$s\pi^\infty_{u,-(\psi+j)\bmod s}$. For each $\psi\bmod s$,
+every binary word $w$ has positive conditional natural frequency
+$\mu_\psi(I_w)$ at positions $m+1$ with $m\equiv\psi\pmod s$.
+Its overall natural frequency is $s^{-1}\sum_\psi\mu_\psi(I_w)$. Each $\mu_\psi$ is atomless and $\widehat\mu_\psi(1)\ne0$.
+
+On every scale at least $(e^{-1}-o(1))Y$ integers in $(Y,2Y]$ are
+missed by $n-v_2(g_K(n))$, independently of the two-point estimate.
+The circle and natural-frequency conclusions of
+Theorem~\ref{thm:res-digits} also apply to $E_K(2^{\mathsf r})$
+with $c=2$, $\mathsf t=s$ and any fixed $\mathsf r\ge1$.
+\end{corollary}
+\begin{proof}
+Outside the ramified primes, $g_K(p)$ is $2^s$ at completely split
+primes and $1$ elsewhere. By \eqref{galois:mertens} their active
+density is $1/d<1/2$. At every prime \eqref{galois:localbound} and
+$\binom{v+d}{d}\le(1+v)^d$ give $0\le e_p(v)\le sv$ and
+$1\le u_p(v)\le(1+v)^d$. Thus the data are partially active pure,
+with $\delta=1$. Apply Theorem~\ref{thm:res-partial}\textup{(i),(ii)}.
+
+Positivity of every $\mu_\psi(I_w)$ is
+Lemma~\ref{lem:res-full-support}; no reflection occurs, since
+$E_K(2)>0$.
+\end{proof}
+
+\begin{remark}\label{rem:res-partial-scope}
+The Galois argument uses the pole of $\zeta_K$ through
+\eqref{galois:mertens} and applies to nonabelian fields as well.
+At density $1/2$ the uniform correlation estimate can fail.
+Take the nonprincipal character $\chi\bmod4$,
+$\mathcal P_0=\{p:p\equiv3\bmod4\}$ and $\vartheta=1/2$.
+For $g_1=g_2=\chi$ the twist $(\chi,0)$ has bounded distance,
+and $\chi(n)\chi(n+4)=\ind_{\{n\ {\rm odd}\}}$.
+
+In fact, the conclusion of Proposition~\ref{prop:res-collision-upper}
+fails at $\kappa_0=1/2$ without its distance hypothesis. Take $B=c=2$, $\mathsf r=1$,
+$\mathsf t=\mathsf t'=2$, $S_0=\varnothing$,
+$\mathcal P_0=\{p:p\equiv3\pmod4\}$ and
+$g(n)=4^{\Omega_{\mathcal P_0}(n)}$. Thus $\varkappa(n)=2\Omega_{\mathcal P_0}(n)$,
+$U\equiv1$, $\delta=1$, $\lambda_{0,1}(h)=1$ and $\Gamma_1=1/2$.
+For even $n$, $\mathsf h(n)=n-2\Omega_{\mathcal P_0}(n)$ is even;
+for odd $n$, $n\equiv(-1)^{\Omega_{\mathcal P_0}(n)}
+\equiv1+2\Omega_{\mathcal P_0}(n)\pmod4$, so
+$\mathsf h(n)\equiv1\pmod4$. Hence no source has a height
+$\equiv3\pmod4$, and $N_{j,0,1}(m)=0$ whenever $m+j\equiv3\pmod4$.
+Theorem~\ref{thm:res-partial}\textup{(i)} still supplies
+Proposition~\ref{prop:arith-interface}\textup{(ii)} at $\kappa_0=1/2$.
+Since $U\equiv1$, the excess $\operatorname{Ex}_R$ is the same for every $R$.
+If $\limsup_k\operatorname{Ex}_1(Y_k)\le0$ along some $Y_k\to\infty$,
+that proposition at $R=4$ would give four independent
+$\operatorname{Pois}(1)$ limits for $(N_{j,0,1}(m))_{1\le j\le4}$, and
+therefore
+\[
+ \frac1{Y_k}\#\{Y_k<m\le2Y_k:N_{j,0,1}(m)\ge1\ (1\le j\le4)\}
+ \longrightarrow(1-e^{-1})^4>0.
+\]
+The count is identically zero because every four consecutive integers
+contain a residue $3\pmod4$. Thus
+$\liminf_{Y\to\infty}\operatorname{Ex}_1(Y)>0$.
+What replaces the Poisson law in the character case, or for noncharacter
+data for which the quantitative distance condition repeatedly fails?
+\end{remark}
+
+\subsection{Half density and pure resonances}\label{app:galois-half}
+
+The coefficients $g_K$ are the specialization $\sigma_{K,0}$ of
+Banerjee and Kumar's number-field divisor function \cite{BK21};
+their work gives transformation formulas for these Lambert series.
+The binary laws are Corollaries~\ref{cor:galois-binary-degree-one}
+and~\ref{cor:galois-binary}. The following results add the quadratic
+case in powers of three and the other locally pure resonances.
+
+\begin{corollary}[Quadratic Galois Lambert series]\label{cor:galois-ternary}
+Let $K$ be a quadratic field of discriminant $D$, and let
+$B=3^{\mathsf r}$, $\mathsf r\ge1$. Put
+$\varkappa=v_3(g_K)$, $U=g_K/3^{\varkappa}$ and $\pi_u^\infty=d\{n:U(n)=u\}$.
+The marked hitting laws hold on every dyadic scale, and the circle
+law is the law $\mu$ of $\{T\}$, where
+\[
+ T=\sum_{j\ge1}B^{-j}\sum_{\rho=0}^{\mathsf r-1}\sum_u
+ u3^\rho P_{j,\rho,u},\qquad
+ P_{j,\rho,u}\sim\operatorname{Pois}(\pi_u^\infty/\mathsf r)
+ \quad\text{independently}.
+\]
+Here $u$ ranges over positive integers coprime to three.
+The law is atomless, $\widehat\mu(1)\ne0$, and every base-$B$ word
+$w$ in $E_K(B)$ has positive natural frequency $\mu(I_w)$.
+For $K=\mathbb Q(i)$, $0.51471917<\pi_1^\infty<0.51471918$.
+\end{corollary}
+\begin{proof}
+The split-prime sign is the negative of a quadratic character;
+it stays far from every real character and hence satisfies the
+distance criterion in Appendix~\ref{app:AS}.
+At split, inert and ramified primes, respectively,
+$g_K(p^v)=\binom{v+2}{2},\lfloor v/2\rfloor+1,v+1$.
+These are positive, at most $3^v$ and at most $(1+v)^2$.
+Extracting the full power of three verifies
+Definition~\ref{def:res-pure}, with ramified primes in $S_0$,
+$\mathsf t=\mathsf t'=1$, $\delta=1$, and active density $1/2$
+by \eqref{galois:mertens}.
+
+Let $\chi_D$ be the primitive quadratic character of $K$. Put
+$y_0=\exp((\log X)^{1/4})$, $z=\exp((\log X)^{2/5})$ and
+$J=(y_0,z]$.
+For real $\xi\bmod q$, $q\le Q_X$, every $p\in J$ avoids $Dq$,
+and its mismatch indicator is $(1+\chi_D(p)\xi(p))/2$.
+If $\xi$ is induced by $\chi_D$, this is one. Otherwise
+$\chi_D\xi$ is nonprincipal modulo $\operatorname{lcm}(|D|,q)$,
+which is at most $|D|(\log y)^{4/125}\le\log y$ for
+$y\ge\exp((\log X)^{1/4})$, eventually.
+Siegel--Walfisz \cite[Exercise~64]{TaoSW14}, summed over the
+reduced classes with a sufficiently large logarithmic saving,
+gives $\sum_{p\le y}\chi_D(p)\xi(p)\log p\ll_D y/(\log y)^2$.
+Partial summation bounds the reciprocal character sum on $J$
+by $O_D(1)$, uniformly in $q,\xi$. Thus
+\[
+ \Delta_A(X)\ge\tfrac12\sum_{p\in J}\frac1p-O_D(1)
+              =3\lambda/40-O_D(1).
+\]
+Proposition~\ref{prop:half-import}(ii) and
+Theorem~\ref{thm:res-partial} give the laws, with the displayed
+rates by \eqref{eq:res-circle-model}. Squarefree integers coprime
+to $D$ give $\pi_1^\infty>0$. Positivity of every word frequency
+is Lemma~\ref{lem:res-full-support}.
+
+For $\mathbb Q(i)$ the allowed valuations for mark one are
+$3^k-1$ at $2$, $0,1$ at split odd primes, and
+$2(3^k-1),2(3^k-1)+1$ at inert primes, $k\ge0$.
+Indeed the two coprime factors of $\binom{v+2}{2}$ exceed one
+for $v\ge2$, so their product cannot be a power of three.
+CRT and a square-divisor tail bound therefore give
+\begin{equation}\label{eq:gaussian-unit-mass}
+ \pi_1^\infty=\frac4{\pi^2}
+ \left(\sum_{k\ge0}2^{-(3^k-1)}\right)
+ \prod_{p\equiv3\ (4)}\left(\sum_{k\ge0}p^{-2(3^k-1)}\right).
+\end{equation}
+The logarithm of the product tail above $P$ is at most $2/(3P^3)$;
+the local tails beyond exponents $80$ at $2$ and $16$ at odd
+primes are at most $2^{-241}$ and $p^{-52}/(1-1/p)$.
+The accompanying \texttt{certify\_character\_mass.py} evaluates these
+rational bounds at $P=5000$, enclosing $\pi$ by Machin's formula,
+and proves the displayed decimal interval.
+\end{proof}
+
+\begin{corollary}[Pure Galois Lambert series]\label{cor:galois-pure-resonance}
+Let $K/\mathbb Q$ be finite Galois of degree $d$, with
+$d+1=c^{\mathsf t}$ and $B=c^{\mathsf r}$,
+$c\ge2$, $\mathsf t,\mathsf r\ge1$.
+Suppose every local value of $g_K$ has the $c$-pure factorization
+of Definition~\ref{def:res-pure}, with first prime values
+\eqref{eq:partial-data}. Then $E_K(B)$ has the circle laws
+\eqref{eq:res-circle-model} on every dyadic scale and every word
+has positive natural frequency in each position phase.
+In particular this holds in every dependent base when $d+1$
+is a prime power.
+\end{corollary}
+\begin{proof}
+The active density is $1/d$ by \eqref{galois:mertens}. For $d=1$
+and $d\ge3$ use Theorem~\ref{thm:res-partial}; for $d=2$ use
+Corollary~\ref{cor:galois-ternary}.
+When $d+1=p_0^{\mathsf t}$, every dependent integer base is
+$p_0^{\mathsf r}$; extract the full $p_0$-part of each local value.
+The bounds $1\le g_K(p^v)\le(d+1)^v$ and
+$g_K(p^v)\le\binom{v+d}{d}\le(1+v)^d$ from
+\eqref{galois:localbound} verify purity also at ramified primes.
+
+Positivity of every word frequency in each position phase is
+Lemma~\ref{lem:res-full-support}.
+\end{proof}
+
+\input{sections/number_fields}

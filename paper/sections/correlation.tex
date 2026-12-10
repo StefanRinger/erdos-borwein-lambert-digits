@@ -1,0 +1,849 @@
+\section{Correlation estimates and natural-frequency criteria}\label{app:correlations}
+
+
+\subsection{Prime distance in the fully active case}
+\phantomsection\label{app:proof-prime-distance}
+
+Specialize the distance argument of Appendix~\ref{app:AS} to the
+fully active case as follows.
+Fix $A\ge1$, put $\lambda=\log\log X$, and suppose that $g_1$ is
+$1$-bounded and multiplicative, with
+$g_1(p)=e(\vartheta)$ for $\lambda^A<p\le X^2$ and
+$\|\vartheta\|\ge\tfrac12\lambda^{-1/4}$.
+
+\begin{proof}
+Conjugating the first estimate of Lemma~\ref{as:twists} gives,
+uniformly for $q\le(\log X)^{1/125}$, $|t|\le X^2$, and either
+nonprincipal $\chi\bmod q$ or $|t|\ge10\lambda$,
+\begin{equation}\label{eq:full-active-prime-block}
+ \sum_{\exp((\log X)^{3/4})<p\le X}\frac{\chi(p)p^{it}}p=O(1).
+\end{equation}
+For principal characters of intermediate height use the second
+block of that lemma. For the remaining principal twists,
+$|t|<(\log X)^{-1/2}$, the block
+$((\log X)^{1/125},\exp((\log X)^{1/4})]$ has reciprocal mass
+$\lambda/4-O(\log\lambda)$ and
+$|p^{it}-1|\le e^{-\lambda/4}$. Thus the same three cases of
+Lemma~\ref{as:half-cutoff}, with every prime active, give
+\begin{equation}\label{eq:full-active-prime-distance}
+ M(g_1;X^2,(\log X)^{1/125})\ge c_1\sqrt\lambda
+\end{equation}
+for an absolute $c_1>0$; that lemma permits $c_1=1/8$.
+The threshold depends only on $A$. The values at the smaller
+primes and at higher prime powers remain arbitrary.
+
+For completeness, put $L=\exp((c_1/48)\sqrt\lambda)$.
+Eventually $(2L)^5\le(\log X)^{1/125}$ and
+$L^{A_0}\le(\log X)/3$. Restricting the twist range therefore
+gives $M(g_1;X^2,(2L)^5)\ge24\log L$.
+Proposition~\ref{prop:AS-distance} applies with either ordering
+of $g_1$ and any $1$-bounded multiplicative second factor.
+Translate by $\min(h_1,h_2)$ and subtract prefixes as in the
+proof of Theorem~\ref{thm:AS}. With $a=(c_1/48)\min(1/400,\tau/4)>0$, both the progression modulus
+$W$ and the positive gap are at most $L^{1/100}$ whenever
+$W,|h_i|\le e^{a\sqrt\lambda}$. The normalized errors are
+\[
+ \ll W L^{-\tau}+W(|\min(h_1,h_2)|+1)/u
+ \ll e^{-a\sqrt\lambda},\qquad \sqrt X\le u\le X.
+\]
+This proves the fully active form of \eqref{eq:as-correlation},
+for prefixes and dyadic intervals and every residue class.
+No exceptional scales or additional local assumptions occur.
+\end{proof}
+
+\subsection{The active-prime parameter}
+
+\begin{proposition}[Partially active prime distance]\label{prop:partial-import}
+Fix $A\ge1$, assume $\kappa_0\ne1/2$, and put $\lambda=\log\log X$.
+Let $g_1,g_2$ be $1$-bounded multiplicative functions. Suppose that
+$g_1(p)=e(\vartheta\ind_{\{p\in\mathcal P_0\}})$ for
+$\lambda^A<p\le X^2$, where
+$\|\vartheta\|\ge\tfrac12\lambda^{-1/4}$.
+For $X$ sufficiently large in terms of $A,\kappa_0$ and the error
+bound in \eqref{class:active-mertens},
+\begin{equation}\label{eq:partial-distance}
+ M(g_1;X^2,(\log X)^{1/125})\ge
+ \begin{cases}
+  \tfrac12\kappa_0\sqrt\lambda,
+       &\|\vartheta\|\ge\lambda^{-1/4},\\
+  \tfrac18\kappa_0\sqrt\lambda,
+       &\|\vartheta\|\ge\tfrac12\lambda^{-1/4}.
+ \end{cases}
+\end{equation}
+Estimate \eqref{eq:as-correlation} holds in the range and with the
+conventions of Theorem~\ref{thm:AS}, with $a,C$
+depending only on $\kappa_0$.
+\end{proposition}
+
+\begin{proof}
+Fix a twist in the infimum and put $T(p)=\overline{\chi(p)}p^{-it}$.
+Write $m(S)=\sum_{p\in S}1/p$ for primes $S\subset(\lambda^A,X^2]$.
+Comparing $g_1$ with each of $1,e(\vartheta)$ gives
+\begin{equation}\label{eq:partial-block}
+ \sum_{p\in S}\frac{1-\operatorname{Re}(g_1(p)T(p))}{p}
+ \ge m(S)-\left|\sum_{p\in S}\frac{T(p)}p\right|
+       -2\min\{m(S\cap\mathcal P_0),m(S\setminus\mathcal P_0)\}.
+\end{equation}
+For a prime interval $(y,z]$, the mass terms on the right give
+$|1-2\kappa_0|(\log\log z-\log\log y)+O(1)$ by
+\eqref{class:active-mertens} and \eqref{prime:mertens}.
+For nonprincipal $\chi$ or $|t|\ge10\lambda$ use
+\eqref{eq:full-active-prime-block} on $(\exp((\log X)^{3/4}),X]$.
+For principal $\chi$ and $(\log X)^{-1/2}\le |t|<10\lambda$ use
+the second case of the same proof on
+$(\exp((\log X)^{1/2}),X^2]$. Both twist sums are $O(1)$, giving
+at least $|1-2\kappa_0|\lambda/4-O(1)$.
+
+For the remaining principal twists use only active primes between
+$(\log X)^{1/125}$ and $\exp((\log X)^{1/4})$.
+They exceed $q$ and $\lambda^A$, have mass
+$\kappa_0\lambda/4+O(\log\lambda)$, and satisfy
+$|p^{-it}-1|\le e^{-\lambda/4}$. Since
+$1-\cos(2\pi\vartheta)\ge8\|\vartheta\|^2$, each contributes at
+least $4\|\vartheta\|^2/p$ for large $X$. At the original cutoff this gives
+$\kappa_0\sqrt\lambda/2$ for large $X$; at the half cutoff it
+gives $\kappa_0\sqrt\lambda/8$. The other two cases dominate
+both quantities once $X$ is sufficiently large, because
+$\kappa_0\ne1/2$. This proves \eqref{eq:partial-distance}.
+Since $\kappa_0\ne1/2$, Theorem~\ref{thm:AS} gives both forms of
+\eqref{eq:as-correlation} uniformly in the stated range.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{prop:res-collision-upper}}
+\phantomsection\label{app:proof-collisions}
+\begin{proof}
+Low frequencies need only $\kappa_0>0$; high frequencies use the
+correlation estimate specified below. Constants may depend on the fixed
+local data, $\kappa_0,\mathsf r,\mathsf t,R$. Fix $X$; all estimates
+are uniform for $\sqrt X\le u\le X$. Put
+\[
+ \lambda=\log\log X,\quad \nu=\log\lambda,\quad
+ H=\lceil\lambda^2\rceil,\quad L_0=\lambda^{1/4},\quad
+ P=\lceil\lambda^{12}\rceil,\quad w=\lceil\nu^2\rceil .
+\]
+Taking $X=u$ at the end gives convergence through all real source scales.
+Fix a unit class $\gamma$ and put
+$f_\gamma(n)=1_{U(n)\ne0,\ U(n)\equiv\gamma\pmod{B^R}}$.
+We use the normalized arithmetic average
+\[
+ \langle F\rangle_u=\frac1u\sum_{u<n\le2u}F(n).
+\]
+Retain its mass $1+O(1/u)$ when conditioning.
+
+\subsubsection{Large gaps and source endpoints}
+The equality of two subcells is equivalent to
+$\varkappa(n+b)-\varkappa(n)=\mathsf r b$.  If $b>H$ and both sources lie in
+$(u,2u]$, then $\varkappa(n+b)\ge\mathsf r H$ because $\varkappa\ge0$.
+Also $\varkappa(n)\le A_0+C\Omega(n)=O(\log u)$ throughout this interval,
+so each source has only $O(\log u)$ possible partners.
+The moment estimate \eqref{eq:arith-prime-moment}, with any fixed
+$1<z<2$, gives uniformly for $\sqrt X\le u\le X$
+\[
+ \frac{\#\{u<n\le2u:\varkappa(n)\ge\mathsf r H\}}u
+ \ll \exp(O(\lambda)-cH)
+\]
+for some $c>0$.  The additional factor $\log u$ is absorbed by
+$\exp(O(\lambda))$.  Thus all gaps larger than $H$ contribute
+$O(\exp(O(\lambda)-cH))=o(1)$.
+
+Counting both signs of the remaining gap gives twice the unordered
+count.  Removing the condition $u<n+b\le2u$ changes the normalized
+sum by at most
+$u^{-1}\sum_{0<|b|\le H}O(|b|)=O(H^2/u)$.  Consequently
+\begin{equation}\label{eq:res-pair-fourier}
+ 2C_\gamma(u)=
+ \sum_{0<|b|\le H}
+ \left\langle f_\gamma(n)f_\gamma(n+b)
+    \int_{\mathbb R/\mathbb Z}
+       e\bigl(\theta(\varkappa(n+b)-\varkappa(n)-\mathsf r b)\bigr)\,d\theta
+ \right\rangle_u+o(1),
+\end{equation}
+where this endpoint error is uniform in the indicated range of $u$.
+All shifted sources are positive there for sufficiently large $X$.
+
+\subsubsection{High frequencies and nonnormalized local factors}
+Choose an even $C^\infty$ function $\eta$, with $0\le\eta\le1$,
+equal to one on $[-1,1]$ and supported on $[-2,2]$.
+Partition the frequency circle by
+\[
+ \theta=(j+v)/\mathsf t,
+ \qquad 0\le j<\mathsf t,\quad -1/2\le v<1/2,
+ \qquad d\theta=dv/\mathsf t.
+\]
+The high-frequency factor $1-\eta(L_0v)$ is supported where
+$\|\mathsf t\theta\|\ge L_0^{-1}=\lambda^{-1/4}$.
+
+The character expansion of $f_\gamma$ has absolute coefficient
+sum one.  For a character $\chi$ of the units modulo $B^R$,
+extended by zero at a zero mark, set
+\[
+ F_{\chi,\theta}(n)=\chi(U(n))e(\theta \varkappa(n)).
+\]
+When some $H_p(0)\ne1$, this function need not be normalized
+multiplicative.  Its value at one has modulus one, however, and
+\[
+ \widetilde F_{\chi,\theta}(n)
+   =\frac{F_{\chi,\theta}(n)}{F_{\chi,\theta}(1)}
+\]
+is a $1$-bounded multiplicative function.  Indeed its local factor
+at $p^v$ is
+\[
+ \frac{\chi(u_p(v))e(\theta e_p(v))}
+      {\chi(u_p(0))e(\theta e_p(0))}.
+\]
+The denominator has modulus one, and the numerator may vanish.
+For $p\notin S_0$ the prime value is
+$e(\mathsf t\theta\ind_{p\in\mathcal P_0})$.
+Normalization disappears under absolute values and affects only
+these tests, leaving heights, marks and phases unchanged.
+
+For $\kappa_0\ne1/2$, Theorem~\ref{thm:AS} applies to each
+character pair with modulus $1$ and shifts $0,b$; for $\kappa_0=1/2$
+use Proposition~\ref{prop:half-import}(i). The exceptional primes
+are eventually below $\lambda$, and all higher-prime-power values
+are allowed. Since $|b|\le H=\lceil\lambda^2\rceil$, either estimate
+bounds the normalized correlation by $o(\lambda^{-2})$, uniformly
+for $\sqrt X\le u\le X$. In the first case the stronger bound is
+$O(e^{-a\sqrt\lambda})$.
+The character coefficients have absolute sum one, and the
+$\mathsf t$ frequency intervals, with Jacobian $1/\mathsf t$,
+have total measure one. Hence
+\begin{equation}\label{eq:res-high-bound}
+ \sup_{\sqrt X\le u\le X}|\mathrm{High}_\gamma(u)|
+ \le O(H)o(\lambda^{-2})=o(1).
+\end{equation}
+The gap phase has modulus one. The small-prime model modulus below
+is not the progression modulus in this estimate.
+
+\subsubsection{The low-frequency kernel}
+Define
+\begin{equation}\label{eq:res-kernel}
+ K(x)=\int_{-1/2}^{1/2}\eta(L_0v)e(vx)\,dv
+     =L_0^{-1}\widehat\eta(x/L_0),
+ \qquad
+ \widehat\eta(\xi)=\int_{\mathbb R}\eta(s)e(-s\xi)\,ds .
+\end{equation}
+The equality uses evenness of $\eta$.  Changing variables and
+integrating by parts give, for every fixed $A>0$,
+\begin{equation}\label{eq:res-kernel-bounds}
+ |K(x)|\ll_A L_0^{-1}(1+|x|/L_0)^{-A},\qquad
+ |K'(x)|\ll_A L_0^{-2}(1+|x|/L_0)^{-A}.
+\end{equation}
+For an integer $v_*$, summing over the $\mathsf t$ arcs gives
+\[
+ \frac1{\mathsf t}\sum_{j=0}^{\mathsf t-1}
+   \int\eta(L_0v)e((j+v)v_*/\mathsf t)\,dv
+ =1_{\mathsf t\mid v_*}K(v_*/\mathsf t).
+\]
+Here $v_*=\varkappa(n+b)-\varkappa(n)-\mathsf r b$, and the divisibility
+condition is exactly $\phi(n+b)=\phi(n)$.
+
+\subsubsection{A global cap and the conditional two-site model}
+For each $p\le P$ put
+\[
+ k_p=\left\lceil\frac{30\log\lambda}{\log p}\right\rceil,
+ \qquad Q=\prod_{p\le P}p^{k_p},\qquad
+ T_u=u^{1/\lambda^4}.
+\]
+Eventually $S_0\subset[1,P]$ and $\mathsf t\mid Q$.
+Furthermore $\log Q=O(\lambda^{12}\log\lambda)=o(\log u)$,
+so $Q\le u^{1/8}$ uniformly for $\sqrt X\le u\le X$.
+For $|b|\le H$ define
+\[
+ Z_b=\sum_{\substack{P<p\le T_u\\p\in\mathcal P_0}}1_{p\mid n+b},\qquad
+ V_b=\min\{\Omega_{\{p>T_u\}\cap\mathcal P_0}(n+b),w\}.
+\]
+The empty-window convention is immaterial, since $T_u>P$
+eventually in the scale limit.
+
+Let $a_p(m)=\min\{v_p(m),k_p\}$ for $p\le P$; these capped
+valuations are determined by $m\bmod Q$.  Form the raw small-prime
+exponent and mark from $e_p(a_p(m)),u_p(a_p(m))$, including the
+factors at valuation zero for $p\in S_0$.  If
+$\sum_{p\le P}a_p(m)>w$, replace both recorded values by zero;
+otherwise keep them.  Denote the resulting functions by
+$\kappa_Q(m),U_Q(m)$.  They are periodic modulo $Q$ and satisfy
+$0\le\kappa_Q\le A_0+Cw$.  A recorded zero mark represents
+absence from the support.
+
+The following event is imposed simultaneously for all $|b|\le H$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+ \item no prime $p>P$ has $p^2\mid n+b$;
+ \item no prime $p\le P$ has $p^{k_p}\mid n+b$;
+ \item $\Omega_{\{p\le P\}\cup\{p>T_u\}}(n+b)\le w$.
+\end{enumerate}
+Its complement has normalized arithmetic mass
+\begin{equation}\label{eq:res-global-bad}
+ \beta_X=O(\lambda^{-9})
+\end{equation}
+uniformly in $u$.  To verify this, for one shift the first two
+failure probabilities are
+$O(P^{-1}+u^{-1/2})$ and
+$O(P(\lambda^{-30}+u^{-1}))$, by counting multiples.
+The reciprocal sum of the primes outside $(P,T_u]$, up to $3u$,
+is $O(\nu)$ by \eqref{prime:mertens}.  The moment estimate
+\eqref{eq:arith-prime-moment} therefore bounds the third
+probability by $\exp(-c\nu^2+O(\nu))$.
+A union bound over $O(H)$ shifts proves
+\eqref{eq:res-global-bad}; the powers of $u^{-1}$ are negligible
+uniformly in this range.
+
+On this event every local factor outside $P$ has valuation at
+most one.  Hence, including zero-valued small factors,
+\begin{equation}\label{eq:res-capped-decomposition}
+ U(n+b)=U_Q(n+b),\qquad
+ \varkappa(n+b)=\mathsf t(Z_b+V_b)+\kappa_Q(n+b).
+\end{equation}
+On this event, the residue modulo $Q$ determines the support and phase
+$(\kappa_Q(n+b)-\mathsf r(n+b))\bmod\mathsf t$.
+Use this event to compare bounded averages, without conditioning
+the Poisson coupling.
+
+Apply Lemma~\ref{lem:model} on each residue class modulo $Q$,
+with $N=u$, $\xi=\lambda$, the two offsets $0,b$, and the prime
+subset $(P,T_u]\cap\mathcal P_0$. All its quantitative hypotheses hold:
+$\lambda\le2\log\log u$, $|b|\le H<\lambda^{12}$, and the
+selected primes are coprime to $Q$.  The lemma allows prime
+subsets, so a prime at the rounded lower endpoint is omitted if
+necessary.  Uniformly in the residue, the two counts couple to
+independent Poisson variables of the same mean
+\[
+ \mu_u=\sum_{\substack{P<p\le T_u\\p\in\mathcal P_0}}\frac1p
+       =\kappa_0\lambda+O(\nu)
+\]
+with disagreement probability $O(\lambda^{-4})$.
+Their common difference law $J_u$, used separately for each gap,
+is independent of the nonzero $b$ and residue class at fixed $u$.
+It has $\mathbb EJ_u=0$ and $\mathbb EJ_u^2=2\mu_u$.
+
+\subsubsection{Summing the remainder before periodic approximation}
+Put $\alpha_0=\mathsf r/\mathsf t$ and
+\[
+ \psi_u(b)=\mathbb E K(J_u-\alpha_0b).
+\]
+Write $F^Q_{\gamma,\phi}(m)$ for the indicator of the recorded
+mark $\gamma$ and recorded phase $\phi$, and define
+\[
+ G_Q(n,b)=\sum_{\phi\bmod\mathsf t}
+                F^Q_{\gamma,\phi}(n)F^Q_{\gamma,\phi}(n+b),
+ \qquad A_Q(b;u)=\langle G_Q(n,b)\rangle_u .
+\]
+The functions $F^Q_{\gamma,\phi}$ and $G_Q$ take values in $[0,1]$,
+and $G_Q$ is fixed on each residue class modulo $Q$.
+
+The low-frequency argument, on the event above, is
+\[
+ \frac{\varkappa(n+b)-\varkappa(n)-\mathsf r b}{\mathsf t}
+   =(Z_b-Z_0)-\alpha_0b+\delta_b,
+ \qquad
+ \delta_b=V_b-V_0+
+       \frac{\kappa_Q(n+b)-\kappa_Q(n)}{\mathsf t}=O(w).
+\]
+The capped expression defining $\delta_b$ is bounded in this way
+everywhere.  As $w=o(L_0)$, \eqref{eq:res-kernel-bounds} gives
+\[
+ |K(x+\delta_b)-K(x)|
+ \ll \frac{w}{L_0^2}(1+|x|/L_0)^{-2}.
+\]
+For every real $J$,
+\begin{equation}\label{eq:res-grid-bounds}
+ \sum_{b\in\mathbb Z}(1+|J-\alpha_0b|/L_0)^{-2}\ll L_0,
+ \qquad
+ \sum_{b\in\mathbb Z}|K(J-\alpha_0b)|\ll1,
+\end{equation}
+with constants depending on the fixed ratio $\alpha_0$.
+Transfer the bounded first envelope to the two-site model for
+each gap and then sum it.  The cost of replacing the exponent
+argument is at most
+\[
+ O\left(\frac w{L_0}
+       +\frac{wH\lambda^{-4}}{L_0^2}
+       +\frac{H\beta_X}{L_0}\right)=o(1).
+\]
+The last term uses $\|K\|_\infty=O(L_0^{-1})$ on the global bad event.
+Coupling the remaining kernel on each $Q$-class gives the same mean
+$\psi_u(b)$ and total error $O(H\lambda^{-4}/L_0)$.
+We have proved, uniformly in $u$,
+\begin{equation}\label{eq:res-low-weighted}
+ \mathrm{Low}_\gamma(u)
+       =\sum_{0<|b|\le H}\psi_u(b)A_Q(b;u)+o(1),
+ \qquad
+ \sum_b|\psi_u(b)|\ll1.
+\end{equation}
+No independence between a Poisson count and the large-prime
+remainder has been used.
+
+Replacing recorded data in $A_Q$ by true data costs $O(\beta_X)$
+in \eqref{eq:res-low-weighted}, by \eqref{eq:res-global-bad} and
+the absolute weight bound.
+For $\varepsilon>0$, Lemma~\ref{lem:res-local-densities}
+provides periodic indicators $F^q_{\gamma,\phi}$ of fixed period
+$q$, which may be taken divisible by $\mathsf t$, approximating
+the true support, mark and phase simultaneously.  Their mismatch
+set has cardinality at most $\varepsilon x$ in every prefix
+$[1,x]$, after choosing the fixed prime and valuation cutoffs.
+Since $n$ and $n+b$ belong to $[1,3u]$, the one-site prefix bound
+and a union bound give a two-site error at most $6\varepsilon$
+in the normalized average, uniformly for $|b|\le H$.
+Counting a periodic function over $(u,2u]$ then gives
+\[
+ A_Q(b;u)=A_q(b)+O(\beta_X+\varepsilon+q/u),
+ \qquad
+ A_q(b)=\frac1q\sum_{a\bmod q}\sum_{\phi\bmod\mathsf t}
+                F^q_{\gamma,\phi}(a)F^q_{\gamma,\phi}(a+b).
+\]
+The summed error is $O(\beta_X+\varepsilon+q/u)$, without a factor
+$H\varepsilon$; fix $q$ before $X\to\infty$.
+
+The omitted term $b=0$ has size $O(L_0^{-1})$.
+On $|J_u|\le\alpha_0H/2$, the decay of $K$ shows that the
+absolute tail over $|b|>H$ is $O(L_0/H)$.  On the complementary
+event use \eqref{eq:res-grid-bounds} and Chebyshev's inequality.
+Consequently
+\begin{equation}\label{eq:res-kernel-gap-tail}
+ \sum_{|b|>H}|\psi_u(b)|
+ \ll \frac{\mu_u}{H^2}+\frac{L_0}{H}=o(1).
+\end{equation}
+This justifies extending the weighted sum to every integer $b$.
+
+\subsubsection{Poisson summation and the factor $\mathsf t/\mathsf r$}
+The Fourier transform of $K$, with the convention in
+\eqref{eq:res-kernel}, is $\widehat K(\xi)=\eta(L_0\xi)$.
+Set $\beta=\alpha_0q=\mathsf rq/\mathsf t$.
+For every real $v_0$, Poisson summation gives
+\[
+ \sum_{k\in\mathbb Z}K(v_0-\beta k)
+ =\frac1\beta\sum_{m\in\mathbb Z}
+      e(mv_0/\beta)\eta(L_0m/\beta)
+ =\frac1\beta=\frac{\mathsf t}{\mathsf rq}
+ \qquad(L_0>2\beta).
+\]
+This condition eventually holds for the fixed period $q$.
+Taking expectation with $v_0=J_u-\alpha_0b_0$ therefore yields
+\[
+ \sum_{b\equiv b_0\pmod q}\psi_u(b)
+       =\frac{\mathsf t}{\mathsf rq}.
+\]
+It follows exactly that
+\begin{align*}
+ \sum_{b\in\mathbb Z}\psi_u(b)A_q(b)
+ &=\frac{\mathsf t}{\mathsf r q^2}
+      \sum_{a,b\bmod q}\sum_{\phi\bmod\mathsf t}
+             F^q_{\gamma,\phi}(a)F^q_{\gamma,\phi}(a+b)\\
+ &=\frac{\mathsf t}{\mathsf r}
+      \sum_{\phi\bmod\mathsf t}
+        \left(\frac1q\sum_{a\bmod q}F^q_{\gamma,\phi}(a)\right)^2.
+\end{align*}
+The period means approach $\pi_{\gamma,\phi}$ as the fixed
+approximation error tends to zero.  First let $X\to\infty$,
+with that approximation fixed, and then let
+$\varepsilon\downarrow0$.  Equations
+\eqref{eq:res-low-weighted}--\eqref{eq:res-kernel-gap-tail}
+give
+\[
+ \mathrm{Low}_\gamma(u)
+       =\frac{\mathsf t}{\mathsf r}
+          \sum_{\phi\bmod\mathsf t}\pi_{\gamma,\phi}^2+o(1)
+       =2\Gamma_\gamma+o(1)
+\]
+uniformly for $\sqrt X\le u\le X$.
+Combining this with the large-gap and endpoint bounds and the
+pointwise high-frequency estimate \eqref{eq:res-high-bound}
+proves \eqref{eq:res-collision-integrated}, by taking $X=u$.
+The number of mark classes is finite for fixed $R$.
+
+\subsubsection{Full dilation means at every output scale}
+Let $G_R$ be as in \eqref{eq:res-collision-integrated} and put
+\[
+ F_R(Y)=\frac1{M(D(Y))}\sum_{D(Y)/2<d\le D(Y)}
+                         G_R(D(Y)Y/d).
+\]
+For every summand $Y\le D(Y)Y/d<2Y$, and the weights sum to one.
+Consequently
+\[
+ 0\le\operatorname{Ex}_R(Y)\le F_R(Y)
+       \le\sup_{v\ge Y}G_R(v)\longrightarrow0.
+\]
+Thus \eqref{eq:res-absolute-excess} holds at every real scale and
+\eqref{eq:res-good-scale-measure} for every fixed dataset,
+resolution and auxiliary truncation, without regularity of $D(Y)$.
+
+\subsubsection{The unmarked additive maps}
+For the class $0\le f(p^v)\le Cv$, $f(p)=1$, the minus map is
+already the pure choice $\varkappa=f,U=1,\mathsf r=\mathsf t=1$.
+For the plus map its collision equation is
+$f(n+b)-f(n)+b=0$. Replace $-b$ by $+b$ above. A large positive
+gap forces $f(n)>H$, and hence $\Omega(n)>H/C$, so the same
+moment estimate controls it. High frequencies use the multiplicative
+tests $e(\theta f(n))$, whose prime values are $e(\theta)$.
+The capped small-prime exponent satisfies $0\le\kappa_Q\le Cw$,
+and the comparison event gives
+$f(n+b)-f(n)+b=Z_b-Z_0+b+\delta_b$, $|\delta_b|=O_C(w)$.
+The kernel and coupling errors below \eqref{eq:res-grid-bounds}
+are therefore multiplied only by a fixed constant. The remaining
+sum is $\sum_{0<|b|\le H}\E K(J_u+b)=1+o(1)$ by
+\eqref{eq:res-kernel-gap-tail} and Poisson summation
+$\sum_{b\in\mathbb Z}K(J+b)=1$ for $L_0>2$.
+Thus the unordered limit is $1/2$ on every source scale, and its
+full dilation mean has the same limit. The signs remain separate
+arithmetic laws.
+\end{proof}
+
+\subsection*{Proof of Corollary~\ref{cor:single-gap}}
+\phantomsection\label{app:proof-single-gap}
+
+Fix the data, $b\ge1$ and $m$; all constants below may depend on them.
+For a large scale $u$ take $X=u$ and define
+$\lambda,\nu,L_0,P,w,k_p,Q,T_u,Z_h,V_h,\kappa_Q$, the kernel $K$ and
+the law $J_u$ as in the proof of
+Proposition~\ref{prop:res-collision-upper}, now with
+$\lambda=\log\log u$ and only for the two shifts $h\in\{0,b\}$.
+Put $\mu=\mu_u$,
+\[
+ p_j=\P(J_u=j),\qquad v_*(n)=\varkappa(n+b)-\varkappa(n)-m,
+\]
+and, for integers $W\ge1$ and $s$,
+\[
+ N(u;s,W)=\frac1u\#\{u<n\le2u:\ n\equiv s\ (\mathrm{mod}\ W),\
+   v_*(n)=0\}.
+\]
+
+\paragraph{The Skellam law.}
+With $\varphi(\theta)=\exp(-2\mu(1-\cos2\pi\theta))$ one has
+$p_j=\int_{-1/2}^{1/2}\varphi(\theta)\cos(2\pi j\theta)\,d\theta$.
+Since $1-\cos2\pi\theta\ge8\theta^2$ on $[-1/2,1/2]$,
+\[
+ 0\le p_0-p_j\ll j^2\mu^{-3/2},\qquad
+ p_0=e^{-2\mu}I_0(2\mu)=\frac{1+O(\mu^{-1})}{\sqrt{4\pi\mu}} .
+\]
+For large $u$ we have $L_0>4$, so $\widehat K(\xi)=\eta(L_0\xi)$.
+Poisson summation gives $\sum_{j\in\Z}K(j)=\eta(0)=1$.
+Since \eqref{eq:res-kernel-bounds} gives
+$\sum_{j\in\Z}j^2|K(j)|\ll L_0^2$, the bound for $p_0-p_j$ yields
+\begin{equation}\label{eq:sg-kernel-main}
+ \E K(J_u)=p_0-\sum_jK(j)(p_0-p_j)
+ =p_0+O(L_0^2\mu^{-3/2})=p_0\bigl(1+O(\lambda^{-1/2})\bigr),
+\end{equation}
+and, since $p_j\le p_0$,
+\begin{equation}\label{eq:sg-envelope}
+ \E\bigl(1+|J_u|/L_0\bigr)^{-2}\le p_0\sum_j(1+|j|/L_0)^{-2}
+ \le(2L_0+1)\,p_0 .
+\end{equation}
+Finally $\mu_u=\lambda+O(\nu)$, so
+$p_0=(4\pi\lambda)^{-1/2}(1+O(\nu/\lambda))$.
+
+\begin{lemma}\label{lem:sg-progressions}
+Uniformly for $W\mid Q$ with $W\le\lambda^{25}$ and for all residues
+$s$,
+\[
+ W\,N(u;s,W)=p_0\,D(s,W)+O\bigl(p_0\,\nu^2\lambda^{-1/4}\bigr),
+\]
+where
+\[
+ D(s,W)=\frac WQ\#\{a\bmod Q:\ a\equiv s\ (\mathrm{mod}\ W),\
+   \mathsf t\mid\kappa_Q(a+b)-\kappa_Q(a)-m\}\in[0,1].
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\ind_{v_*=0}=\int_0^1e(\theta v_*)\,d\theta$ and split the
+circle as in the proof of Proposition~\ref{prop:res-collision-upper}:
+\[
+ \ind_{v_*=0}=\ind_{\mathsf t\mid v_*}K(v_*/\mathsf t)
+ +\frac1{\mathsf t}\sum_{j=0}^{\mathsf t-1}\int_{-1/2}^{1/2}
+  \bigl(1-\eta(L_0v)\bigr)e\bigl((j+v)v_*/\mathsf t\bigr)\,dv .
+\]
+
+\emph{High frequencies.}
+Put $g_\theta(n)=e(\theta(\varkappa(n)-\varkappa(1)))$. This is a $1$-bounded
+multiplicative function with $g_\theta(p)=e(\mathsf t\theta)$
+outside $S_0$. Eventually $S_0\subset[1,\lambda]$.
+For $\theta=(j+v)/\mathsf t$ with $1-\eta(L_0v)\ne0$ we have
+$\|\mathsf t\theta\|=|v|\ge\lambda^{-1/4}$.
+At $X=u$ apply Theorem~\ref{thm:AS}
+(see Appendix~\ref{app:AS}) to $g_\theta(n+b)$ and
+$\overline{g_\theta(n)}$ on $n\equiv s\pmod W$.
+The bound for the sum normalized by $W/u$ is $Ce^{-a\sqrt\lambda}$,
+uniformly for $W\le\lambda^{25}$ and in $\theta$.
+The factor $e(-\theta m)$ has modulus one, so integration costs
+$O(e^{-a\sqrt\lambda})$ in $W N(u;s,W)$.
+
+\emph{The good event for two sites.}
+Impose conditions (i)--(iii) of the proof of
+Proposition~\ref{prop:res-collision-upper} for $h\in\{0,b\}$ only.
+Within the progression, condition~(i) fails with normalized mass
+$O(P^{-1}+Wu^{-1/2})$, since every prime above $P$ is coprime to $W$.
+For~(ii), write $e=v_p(W)$, so $e=0$ when $p\nmid W$.
+Since $p^{k_p}\ge\lambda^{30}>W$, we have $e<k_p$.
+For each $h\in\{0,b\}$ the congruence $p^{k_p}\mid n+h$
+requires $p^e\mid s+h$. When this holds there is one class modulo
+$Wp^{k_p-e}$, of normalized mass $p^{e-k_p}+O(W/u)$.
+Using $\sum_{p\mid W}p^{v_p(W)}\le W$ and summing over both sites,
+we obtain $O((P+W)\lambda^{-30}+PW/u)=O(\lambda^{-5})$.
+For~(iii) the full-interval bound $\exp(-c\nu^2+O(\nu))$ loses at most
+the factor $W\le\lambda^{25}$. Hence the bad mass in the progression
+is $\beta_W\ll\lambda^{-5}$.
+
+\emph{Low frequencies.}
+On the good event \eqref{eq:res-capped-decomposition} gives
+$\ind_{\mathsf t\mid v_*}=\ind_{\mathsf t\mid\kappa_Q(n+b)-\kappa_Q(n)-m}$
+and $v_*/\mathsf t=Z_b-Z_0+\delta$, where
+\[
+ \delta=V_b-V_0+\frac{\kappa_Q(n+b)-\kappa_Q(n)-m}{\mathsf t}.
+\]
+This recorded expression is defined everywhere and satisfies
+$|\delta|\le C_1w$, since $0\le V_h\le w$ and
+$0\le\kappa_Q\le A_0+Cw$. Replacing the true low part by the recorded
+one on the bad event costs $O(\beta_W\|K\|_\infty)=O(\lambda^{-5}L_0^{-1})$.
+As $w=o(L_0)$, \eqref{eq:res-kernel-bounds} gives
+\[
+ |K(Z_b-Z_0+\delta)-K(Z_b-Z_0)|
+ \ll\frac{w}{L_0^2}\bigl(1+|Z_b-Z_0|/L_0\bigr)^{-2}.
+\]
+Split the progression into the $Q/W$ classes $a\bmod Q$ with
+$a\equiv s\pmod W$; each contains $u/Q+O(1)$ integers of $(u,2u]$.
+On each class, Lemma~\ref{lem:model} with $N=u$, $\xi=\lambda$,
+$\mathcal T=\{0,b\}$ and the primes in $(P,T_u]$ couples $(Z_0,Z_b)$ to
+independent Poisson variables of mean $\mu_u$, with error
+$4\lambda^{-4}$ uniformly in $a$. The recorded indicator is constant
+on the class. By \eqref{eq:sg-envelope} the shift by $\delta$ costs
+\[
+ \ll\frac w{L_0^2}\bigl((2L_0+1)p_0+\lambda^{-4}\bigr)
+ \ll\frac{w}{L_0}\,p_0 ,
+\]
+and on each class the kernel has mean $\E K(J_u)+O(\lambda^{-4}L_0^{-1})$.
+Summing over the classes with weights $W/Q+O(W/u)$ and using
+\eqref{eq:sg-kernel-main},
+\[
+ W N(u;s,W)=p_0D(s,W)
+ +O\Bigl(\frac{w}{L_0}p_0+\lambda^{-1/2}p_0
+   +\frac{\lambda^{-4}}{L_0}+e^{-a\sqrt\lambda}+\frac Qu\Bigr).
+\]
+Since $p_0\asymp\lambda^{-1/2}$, $w\ll\nu^2$, $L_0=\lambda^{1/4}$ and
+$Q\le u^{1/8}$, each error is $O(p_0\nu^2\lambda^{-1/4})$.
+\end{proof}
+
+\paragraph{Truncated marks.}
+Fix $y\ge\max S_0$ and $k\ge1$. Put $W_0=\prod_{p\le y}p^{k+1}$ and
+\[
+ U_{y,k}(n)=\prod_{p\in S_0}u_p\bigl(\min\{v_p(n),k\}\bigr)
+ \prod_{\substack{p\le y,\ p\notin S_0\\ p\mid n}}
+   u_p\bigl(\min\{v_p(n),k\}\bigr),
+\]
+a function of $n\bmod W_0$. Let $\mathcal M$ be the set of $n$ such
+that $p^{k+1}\mid n$ for some $p\le y$ or $p^2\mid n$ for some $p>y$.
+Outside $\mathcal M$ one has $U(n)=U_{y,k}(n)$, because
+$u_p(0)=u_p(1)=1$ for $p\notin S_0$. In every prefix $[1,z]$ the set
+$\mathcal M$ has at most $\varepsilon z$ elements, where
+\[
+ \varepsilon=\varepsilon(y,k)=\sum_{p\le y}p^{-k-1}+\sum_{p>y}p^{-2}.
+\]
+Let $\mathcal G$ be the set of classes $s\bmod W_0$ with
+$(U_{y,k}(s),U_{y,k}(s+b))\in\mathcal S$, and put
+\[
+ N_{\mathcal S}(u)=\frac1u\#\{u<n\le2u:\ (U(n),U(n+b))\in\mathcal S,\
+   v_*(n)=0\}.
+\]
+Then
+\begin{equation}\label{eq:sg-mark-split}
+ \Bigl|N_{\mathcal S}(u)-\sum_{s\in\mathcal G}N(u;s,W_0)\Bigr|
+ \le\sum_{h\in\{0,b\}}
+   \frac1u\#\{u<n\le2u:\ n+h\in\mathcal M,\ v_*(n)=0\}.
+\end{equation}
+
+\paragraph{The main classes.}
+Eventually $W_0\mid Q$ and $W_0\le\lambda^{25}$. By
+Lemma~\ref{lem:sg-progressions},
+\[
+ \sum_{s\in\mathcal G}N(u;s,W_0)
+ =p_0\,\frac1Q\#\{a\bmod Q:\ a\bmod W_0\in\mathcal G,\
+   \mathsf t\mid\kappa_Q(a+b)-\kappa_Q(a)-m\}
+ +O(p_0\nu^2\lambda^{-1/4}).
+\]
+The count on the right is periodic modulo $Q$, so it equals its
+average over $(u,2u]$ up to $O(Q/u)$. On the good event the recorded
+phase difference agrees with $\varkappa(n+b)-\varkappa(n)$ modulo $\mathsf t$, by
+\eqref{eq:res-capped-decomposition}, and the bad mass is
+$O(\lambda^{-5})$. The phase $\varkappa\bmod\mathsf t$ is a local function as
+in Lemma~\ref{lem:res-local-densities}: after a fixed prime and
+valuation truncation it is periodic outside a set with at most
+$\varepsilon'z$ elements in every prefix $[1,z]$, and
+$\varepsilon'\to0$ as the truncation is removed. Hence the normalized
+count tends to
+\[
+ \kappa_{y,k}=d\{n:\ (U_{y,k}(n),U_{y,k}(n+b))\in\mathcal S,\
+   \varkappa(n+b)\equiv \varkappa(n)+m\pmod{\mathsf t}\},
+\]
+and this density exists. The sets defining $\kappa_{y,k}$ and $\kappa$
+differ only on $\mathcal M\cup(\mathcal M-b)$. So the upper and lower
+densities of the set defining $\kappa$ lie within $2\varepsilon(y,k)$
+of $\kappa_{y,k}$. Since $\inf_{y,k}\varepsilon(y,k)=0$, the density
+$\kappa$ exists and $|\kappa_{y,k}-\kappa|\le2\varepsilon(y,k)$.
+
+\paragraph{The mismatch set.}
+Fix $h\in\{0,b\}$. If $p\le y$ and $p^{k+1}\mid n+h$, or if
+$y<p\le P$ and $p^2\mid n+h$, then $n$ lies in one residue class
+modulo $W=p^{k+1}$ or $W=p^2$. Both moduli eventually divide $Q$,
+since $k_p\ge3$ for $p\le P$ and $k_p>k$ for fixed $p$ and large $u$,
+and both are at most $\lambda^{25}$. Lemma~\ref{lem:sg-progressions}
+and $D\le1$ give
+$N(u;-h,W)\le W^{-1}p_0\bigl(1+O(\nu^2\lambda^{-1/4})\bigr)$.
+Primes $p>P$ contribute at most
+$\sum_{P<p\le\sqrt{3u}}(p^{-2}+u^{-1})\ll P^{-1}+u^{-1/2}$. Summing,
+\[
+ \frac1u\#\{u<n\le2u:\ n+h\in\mathcal M,\ v_*(n)=0\}
+ \le p_0\bigl(1+O(\nu^2\lambda^{-1/4})\bigr)\varepsilon(y,k)
+   +O(\lambda^{-12}).
+\]
+Since $\lambda^{-12}/p_0\to0$, each normalized mismatch has limit
+superior at most $\varepsilon(y,k)$. Remove $y,k$ after the scale limit.
+
+\paragraph{One scale.}
+By \eqref{eq:sg-mark-split} and the two preceding paragraphs,
+\[
+ \limsup_{u\to\infty}\Bigl|\frac{N_{\mathcal S}(u)}{p_0}-\kappa\Bigr|
+ \le4\varepsilon(y,k)
+\]
+for all admissible $y,k$, where $p_0=p_0(u)$. Since
+$\inf_{y,k}\varepsilon(y,k)=0$ and
+$p_0(u)=(1+o(1))(4\pi\log\log u)^{-1/2}$,
+\[
+ N_{\mathcal S}(u)=\frac{\kappa+o(1)}{2\sqrt{\pi\log\log u}}
+ \qquad(u\to\infty\ \text{through all real values}).
+\]
+
+\paragraph{Dyadic summation.}
+Put $\Lambda=\log\log x$, $J=\lceil2\log_2\Lambda\rceil$ and
+$u_j=x2^{-j}$. Uniformly for $1\le j\le J$,
+\[
+ \log\log u_j=\Lambda+\log(1-j\log 2/\log x)
+             =\Lambda+O(\log\Lambda/\log x).
+\]
+Since $u_J>x/(2\Lambda^2)\to\infty$, the one-scale error is uniform.
+The intervals tile $(u_J,x]$ and the omitted prefix contains at most
+$x/\Lambda^2$ integers. Summing $u_jN_{\mathcal S}(u_j)$ gives
+\eqref{eq:single-gap}.
+
+\paragraph{The examples.}
+For $\omega$ and $\Omega$ take $c=2$, $\mathsf t=1$, $S_0=\emptyset$,
+and $e_p(v)=1$ or $e_p(v)=v$ for $v\ge1$. Then $U=1$, and with
+$\mathcal S=\Z^2$, $m=0$ one has $\kappa=1$. No marks are needed: with
+$W=1$ in Lemma~\ref{lem:sg-progressions} one has $D(0,1)=1$, so
+$N_{\Z^2}(u)=p_0(1+O(\nu^2\lambda^{-1/4}))$ with
+$p_0=(4\pi\lambda)^{-1/2}(1+O(\nu/\lambda))$. The dyadic summation
+keeps this relative error.
+
+For $\tau$ take $c=2$, $\mathsf t=1$, $S_0=\emptyset$,
+$e_p(v)=v_2(v+1)$ and $u_p(v)=(v+1)2^{-e_p(v)}$. These data are
+$c$-pure, since $v_2(v+1)\le v$ and $u_p(v)\le v+1$, and
+$\varkappa(n)=v_2(\tau(n))$, $U(n)=U_\tau(n)$. For $r=2^ka/a'$ take $b=1$,
+$m=k$ and $\mathcal S=\{(u_1,u_2):a'u_2=au_1\}$; then
+$\tau(n+1)=r\tau(n)$ exactly when $\varkappa(n+1)-\varkappa(n)=k$ and
+$(U(n),U(n+1))\in\mathcal S$. The congruence condition is empty for
+$\mathsf t=1$, so $\kappa=d\{n:a'U_\tau(n+1)=aU_\tau(n)\}$. The case
+$r=1$ is $\tau(n)=\tau(n+1)$.
+
+To identify the constant by local data, let the pairs
+$(V_p,V'_p)$ be independent over primes, with
+\[
+ \begin{gathered}
+ \P((V_p,V'_p)=(0,0))=1-2/p,\\
+ \P((V_p,V'_p)=(j,0))=\P((V_p,V'_p)=(0,j))
+       =(1-1/p)p^{-j}\quad(j\ge1).
+ \end{gathered}
+\]
+Put
+\[
+ c_p=\frac{\log(1+V'_p)-\log(1+V_p)}{\log2}
+          \pmod1.
+\]
+If both valuations are at most one then $c_p=0$, so
+$\P(c_p\ne0)\le2/p^2$. Thus only finitely many $c_p$ are nonzero
+almost surely, and $\sum_pc_p$ is well-defined on $\mathbb R/\mathbb Z$.
+For fixed $y,K$, cap both valuations at $K$ for $p\le y$.
+The Chinese remainder theorem gives the product of the capped
+$(V_p,V'_p)$ laws in natural density. Removing the cap costs at most
+$2\sum_{p\le y}p^{-K-1}$ in both arithmetic upper density and model
+probability. Letting $K\to\infty$ identifies the density of
+\[
+ \sum_{p\le y}\frac{\log(1+v_p(n+1))-\log(1+v_p(n))}{\log 2}
+            \equiv\frac{\log(a/a')}{\log 2}\pmod 1
+\]
+with $\P(\sum_{p\le y}c_p=\log(a/a')/\log 2\bmod 1)$.
+A prime $p>y$ can change this phase only when $p^2$ divides $n$
+or $n+1$. The upper density of this exception is at most
+$2\sum_{p>y}p^{-2}$, and the same bound holds for the model by
+$\P(c_p\ne0)\le2/p^2$. The full phase test says exactly that
+$a'U_\tau(n+1)=aU_\tau(n)$. Letting $y\to\infty$ gives
+\[
+ \kappa=c_{\tau,a/a'}
+ =\P\left(\sum_pc_p=\frac{\log(a/a')}{\log2}\pmod1\right),
+ \qquad c_{\tau,1}=c_\tau.
+\]
+
+Choose distinct odd primes $q_1,q_2$. Prescribe
+$(v_{q_1}(n),v_{q_1}(n+1))=(0,a-1)$ and
+$(v_{q_2}(n),v_{q_2}(n+1))=(a'-1,0)$. Both local masses are
+positive, including the mass $1-2/q_i$ when the prescribed pair
+is $(0,0)$. At every other prime $p$ require both valuations to
+be at most one. This has local density $1-2/p^2$, including $1/2$
+at $p=2$. By the Chinese remainder theorem and the square-divisor
+tail bound above, the simultaneous conditions have density equal
+to the product of the two prescribed masses and
+$\prod_{p\ne q_1,q_2}(1-2/p^2)>0$. On this set $U_\tau(n)=a'$
+and $U_\tau(n+1)=a$. Hence $c_{\tau,a/a'}>0$. \qed
+
+\subsection*{Supplementary arguments for the collision and shift criteria}
+\phantomsection\label{app:log-correlation-contract}
+
+\paragraph{Derivation of the correlation hypothesis.}
+For $\kappa_0\ne1/2$, Theorem~\ref{thm:AS} gives the prefix
+bound $O(e^{-a\sqrt\lambda})=o(\lambda^{-2})$ with arbitrary
+second factor. For half activity, Proposition~\ref{prop:half-import}(i)
+gives the required $o(\lambda^{-2})$ under its distance hypothesis.
+In either case extend the prescribed prime values from $2Z$ to
+$Z^2$ before applying the result: no argument of the target prefix
+exceeds $2Z$ for large $Z$. The paired-prime version
+\eqref{hyp:log-correlation} is a restriction of either estimate;
+elsewhere it remains a sufficient hypothesis; we do not show
+that the active density alone implies it.
+
+\paragraph{Sufficiency for the one-frequency collision calculation.}
+Fix the outer scale $X$ and the parameters used in the proof of
+Proposition~\ref{prop:res-collision-upper}. For a given
+$\sqrt X\le u\le X$, subtract the prefix estimates at
+$Z=u$ and $Z=2u$. Increasing the fixed exceptional-prime
+exponent from $A$ to $A+1$, if necessary, absorbs the bounded
+difference between $\log\log Z$ and $\lambda$.
+The first prime phase on the high arcs is
+$\pm\mathsf t\theta$, the second is its negative, and its
+integer distance is at least $\lambda^{-1/4}$.
+For both prefixes this exceeds
+$\tfrac12\lambda_Z^{-1/4}$ for large $X$. The relevant gaps
+satisfy $|b|\le H=\lceil\lambda^2\rceil
+\le\lceil2\lambda_Z^2\rceil$.
+The first prime prescription extends to $2Z$: the original
+range extends to $X^2$, and $2Z\le4X\le X^2$ eventually.
+The normalized dyadic correlation is therefore
+$o(\lambda^{-2})$ for each gap, uniformly in frequency and
+characters. For $b<0$, change variable to $n+b$, interchange
+the functions and reverse the first prime phase. Restoring
+both original endpoints costs $O(H/u)$ per gap.
+After summing over the $O(H)$ gaps, the total high-frequency
+cost is
+\[
+ o(H\lambda^{-2})+O(H^2/u)=o(1).
+\]
+All low-frequency estimates remain the pointwise estimates
+already proved. Thus \eqref{hyp:log-correlation} alone suffices
+for the one-frequency pure collision law, its partially active
+version, and every fixed finite encoding. The argument for
+$f=w^\flat$ in Theorem~\ref{thm:additive-shift}(ii) is identical,
+with first prime phase $\theta$ and second phase $-\theta$.
+The full dilation bound then gives the natural hitting and
+circle laws. The two-frequency nonlinear-shift argument uses
+Theorem~\ref{thm:AS} with an arbitrary second factor and is not inferred
+from this weaker hypothesis.
+
+
+\phantomsection\label{par:infinite-collision-criterion}

@@ -1,0 +1,485 @@
+\section{Representations and equal values}\label{sec:representations}
+\label{subsec:additive-shifts}
+
+Before digit transfer, the counting theorem gives Poisson statistics
+for $n+w(n)$ (Theorem~\ref{thm:main-missing}, proved below).
+Truncation allows arbitrary nonnegative higher-prime-power values;
+pair asymptotics also require the upper-collision calculation.
+
+For a function $w$ on the positive integers put
+$H_w(m)=\#\{n\ge1:n+w(n)=m\}$; thus $H_\omega=H_+$, and put $V(x)=\#\{m\le x:H_+(m)=0\}$.
+
+\begin{theorem}[Nonvalues and representations of $n+w(n)$]
+\label{thm:additive-shift}\label{thm:omega-unconditional}
+\label{cor:omega-densities}
+Let $w:\mathbb N\to\mathbb Z_{\ge0}$ be additive with $w(p)=1$ for
+every prime $p$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item As $Y\to\infty$ through all real scales,
+\begin{equation}\label{eq:additive-shift-void}
+ \frac1Y\#\{Y<m\le2Y:H_w(m)=0\}\ge e^{-1}-o(1).
+\end{equation}
+Consequently the nonvalues of $n+w(n)$ have lower natural density at
+least $e^{-1}$.  There is $c=c(w)>0$ such that
+$\#\{m\le x:H_w(m)\ge2\}\ge cx$ for every sufficiently large $x$.
+The proof of these assertions does not use the two-point estimate.
+\item For every fixed integer $k\ge0$,
+\begin{equation}\label{eq:additive-shift-log-density}
+ \lim_{X\to\infty}\frac1X
+ \#\{1\le m\le X:H_w(m)=k\}=\frac{e^{-1}}{k!}.
+\end{equation}
+The same probabilities hold for uniform sampling on $(Y,2Y]$
+through every real scale. More generally, for any fixed distinct
+integer offsets the corresponding multiplicities converge jointly
+to independent $\operatorname{Pois}(1)$ variables, both in dyadic
+intervals and under natural prefix sampling. The proof of this part
+uses the two-point estimate (Theorem~\ref{thm:AS}).
+\end{enumerate}
+The error terms and thresholds may depend on $w$.
+In particular the natural densities for zero, one and at least two
+representations are $e^{-1}$, $e^{-1}$ and $1-2e^{-1}$;
+the represented heights have density $1-e^{-1}$.
+The case $w=\omega$ has all these conclusions.
+\end{theorem}
+
+
+Figure~\ref{fig:representation-histogram} counts every source of each
+sampled target exactly; no convergence rate for these histograms is proved.
+\begin{figure}[htbp]
+\centering
+\input{figures/hits}
+\caption{The distribution of $H_\omega(m)$ for $N<m\le2N$, compared
+with its $\operatorname{Pois}(1)$ limit. The last bin includes all
+multiplicities at least six. Integer counts, plotting data and the
+sieve that reproduces them are supplied in \texttt{figures/plot\_hits.py}
+and \texttt{figures/hits.csv}.}
+\label{fig:representation-histogram}
+\end{figure}
+
+\begin{lemma}[Truncation at higher prime powers]
+\label{lem:additive-shift-truncation}
+Let $w$ be as in Theorem~\ref{thm:additive-shift}, let $P_1\ge2$ and
+$k_1\ge1$ be integers, and let $w^\flat$ be the additive function
+with $w^\flat(p^v)=w(p^{\min(v,k_1)})$ for $p\le P_1$ and
+$w^\flat(p^v)=1$ for $p>P_1$.  Then $w^\flat(p)=1$ at all primes and
+$0\le w^\flat(p^v)\le C$, where
+$C=\max\{1,w(p^j):p\le P_1,\ j\le k_1\}$.  Moreover, with
+$\Delta=\sum_{p>P_1}p^{-2}+\sum_{p\le P_1}p^{-k_1-1}$ and for all
+real $Y,x\ge1$,
+\begin{align}
+ \#\{Y<m\le2Y:H_w(m)=0\}
+ &\ge\#\{Y<m\le2Y:H_{w^\flat}(m)=0\}-2Y\Delta,
+ \label{eq:additive-shift-truncation}\\
+ \#\{m\le x:H_w(m)\ne H_{w^\flat}(m)\}&\le2x\Delta.
+ \label{eq:additive-shift-counts}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Call $n$ \emph{wild} if $p^2\mid n$ for some $p>P_1$ or
+$p^{k_1+1}\mid n$ for some $p\le P_1$; at most $x\Delta$ sources
+up to $x$ are wild. The maps agree elsewhere, and each source is
+at most its image. A void lost in $(Y,2Y]$ uses a distinct wild
+source up to $2Y$; each wild source up to $x$ changes at most two
+target counts. This gives both inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:additive-shift}]\label{app:proof-additive-shifts}
+To handle unbounded higher-prime-power values, truncate at fixed
+cutoffs, transfer bounded count tests, then remove the cutoffs.
+A positive-density source subset gives multiple representations
+without a second-moment assumption on the full $w$.
+
+\emph{Bounded local values.}
+For nonnegative additive $f$ with $f(p)=1$ and $f(p^v)\le Cv$,
+Proposition~\ref{prop:arith-interface}(iii) gives the void bound;
+the fully active pair limit $1/2$ from
+Proposition~\ref{prop:res-collision-upper} gives all finite Poisson
+windows by part (ii). Appendix~\ref{app:counting} verifies the model
+$x_{dj}=j+Y_t+f(A_t/d)$, central-source first moment, co-degree
+$2\lceil CB_1\rceil+1$ and exterior-source bound.
+Corollary~\ref{cor:inc-logfrequency} gives prefix laws.
+
+\emph{Truncation and the void bound.}
+Apply this result to $w^\flat$ and \eqref{eq:additive-shift-truncation},
+the lower limit of the left side of \eqref{eq:additive-shift-void}
+is at least $e^{-1}-2\Delta$ for all cutoffs.  Let $P_1\to\infty$
+and then $k_1\to\infty$.  Dyadic summation gives the lower natural density, as in
+Corollary~\ref{cor:inc-logfrequency}.
+
+\emph{Multiple representations.}
+Let $T$ consist of the squarefree integers and of the integers $4r$
+with $r$ odd and squarefree.  These disjoint sets have densities
+$6/\pi^2$ and $1/\pi^2$.  On the first $w=\omega$, and on the second
+$w=\omega+a$ with $a=w(4)-1\ge-1$.  Let $H_T(m)$ count the sources of
+$m$ in $T$.  Then $H_T(m)\le H_+(m)+H_+(m-a)$, where $H_+$ vanishes at
+nonpositive arguments.  Every source of a target $m\le y$ is at most $y$.
+Thus \cite[Theorem~3.1]{EPS87III} gives
+$\sum_{m\le y}H_+(m)^2\le y+2\#\{n<n'\le y:n+\omega(n)=n'+\omega(n')\}=O(y)$,
+and therefore
+$\sum_{m\le x}H_T(m)^2=O(x)$.  As $w(n)\le\log_2n+|a|$ on $T$, we
+have $\sum_{m\le x}H_T(m)=(7/\pi^2+o(1))x$, while at most
+$(1-e^{-1}+o(1))x$ integers $m\le x$ are represented at all, by the void bound.  Hence
+$\sum_{m\le x}(H_T(m)-1)_+\ge(7/\pi^2-1+e^{-1}-o(1))x$, and
+$7/\pi^2>1-e^{-1}$.  Cauchy--Schwarz and the second moment give
+$\#\{m\le x:H_T(m)\ge2\}\gg x$, and $H_w\ge H_T$.
+
+\emph{The full count law.}
+For fixed finite $F\subset\mathbb Z$, \eqref{eq:additive-shift-counts}
+bounds mismatches $H_w(m+r)\ne H_{w^\flat}(m+r)$, $1\le m\le X$,
+by $2(X+\max_{r\in F}|r|)\Delta+O_F(1)$ for each $r\in F$;
+nonpositive targets cost $O_F(1)$. A union bound gives limiting
+mismatch probability $O_F(\Delta)$ for prefix or dyadic sampling.
+Bounded count-vector tests therefore differ by $O_F(\Delta)$ times
+their supremum norm. Apply the fixed-cutoff result, then let
+$\Delta\to0$. This gives the joint laws and multiplicity densities,
+without a second-moment assertion for unrestricted prime-power values.
+\end{proof}
+
+\begin{remark}[Scope]\label{rem:additive-shift-scope}
+The constant $e^{-1}$ in
+\eqref{eq:additive-shift-void} cannot be improved, by
+\eqref{eq:additive-shift-log-density} with $k=0$.  The conclusion
+fails without any control of negative values: if $p_i$ is the $i$th
+prime and $w$ is the additive function with $w(p_i^2)=i-p_i^2$ and
+$w(p^v)=1$ at all other prime powers, then every positive integer
+$i=p_i^2+w(p_i^2)$ is a value of $n+w(n)$.
+
+The normalization $w(p)=1$ is also necessary for the Poisson law
+\eqref{eq:additive-shift-log-density}. Let
+$M=2^2\cdot3^2\cdot5^2\cdot7^2=44100$ and
+\[
+ c_2=11025,\qquad c_3=34300,\qquad c_5=15876,\qquad c_7=27000.
+\]
+Define a nonnegative additive function by $w(q^v)=c_q$ for
+$q\in\{2,3,5,7\}$, $v\ge2$, and $w(p^v)=M$ at all other prime powers;
+in particular $w(p)=M$ for every prime. Directly,
+$c_r\equiv\ind_{\{q=r\}}\pmod{q^2}$ for $q,r\in\{2,3,5,7\}$,
+so $w(n)\equiv\ind_{\{q^2\mid n\}}\pmod{q^2}$.
+Consequently $q^2\nmid n+w(n)$ for every $n$ and each of these four
+primes. By the Chinese remainder theorem the periodic union of the
+multiples of $4,9,25,49$ lies in $\{m:H_w(m)=0\}$ and has density
+\[
+ 1-\frac34\frac89\frac{24}{25}\frac{48}{49}
+ =\frac{457}{1225}>\frac{60}{163}>e^{-1},
+\]
+where $e>\sum_{k=0}^51/k!=163/60$ and
+$457\cdot163=74491>73500=60\cdot1225$.
+This contradicts \eqref{eq:additive-shift-log-density} at $k=0$,
+but does not contradict the lower bound
+\eqref{eq:additive-shift-void}.
+\end{remark}
+
+\begin{corollary}[Repeated values]\label{cor:additive-shift-pairs}
+Let $w$ be as in Theorem~\ref{thm:additive-shift}.  Then
+\begin{equation}\label{eq:additive-shift-collisions}
+ \#\{n\le x:\ n'+w(n')=n+w(n)\text{ for some }n'<n\}
+ \ge(e^{-1}-o(1))x .
+\end{equation}
+The number $G_w(N)$ of ordered pairs of distinct sources
+$n,n'\le N$ with $n+w(n)=n'+w(n')$ satisfies
+$G_w(N)\ge(1-o(1))N$. Both lower bounds are independent of the
+two-point estimate and of the Erd\H{o}s--Pomerance--S\'ark\"ozy
+pair upper bound.
+By the two-point estimate, the number in
+\eqref{eq:additive-shift-collisions} is in fact
+$(e^{-1}+o(1))x$ through all real values of $x$.
+\end{corollary}
+
+\begin{proof}
+Keep the notation of Lemma~\ref{lem:additive-shift-truncation} and
+its proof.  A source $n\le x$ that is not wild has
+$w(n)=w^\flat(n)\le CP_1+\log_2x$.  Hence at most
+$CP_1+\log_2x+1+x\Delta$ sources $n\le x$ have $n+w(n)>x$, and since
+the cutoffs are arbitrary, $\sum_{m\le x}H_w(m)=x-o(x)$.  Among the
+sources of a represented $m\le x$ exactly one is the least.  If
+$R(x)$ is the number of represented $m\le x$, the others number
+$\sum_{m\le x}H_w(m)-R(x)=\lfloor x\rfloor-R(x)-o(x)$.  This is at
+least $(e^{-1}-o(1))x$ by
+Theorem~\ref{thm:additive-shift}\textup{(i)}, and each of them is
+counted in \eqref{eq:additive-shift-collisions}.
+
+Fix the cutoffs of Lemma~\ref{lem:additive-shift-truncation}
+and use the cell, modulus and list notation from Appendix~\ref{app:counting}.
+In the construction of Proposition~\ref{prop:arith-interface} for the
+map $n\mapsto n+f(n)$ with $f=w^\flat$, discard each list entry $(d,j)$
+for which $A_t/d$ is wild. This is decided by $s$. For large scales
+the forbidden powers at primes $p\le P$ divide $Q/d$, so their
+divisibility tests on $A_t/d$ agree with those on $m_d+j$.
+Uniformity modulo $Q/d$ gives a discarded probability at most
+$\Delta$ per position. Shortening lists preserves the geometry,
+entropy and small-atom bounds.
+
+Use the restricted words above, with $I_\eta=M_\eta L'$ and
+$J_\eta=M_\eta(\ell-x_0)\sim I_\eta$. By the central-source estimate in its arithmetic verification, boundaries, deletions, empty-list classes
+and Poisson tails cost $o(I_\eta)$ for fixed $\eta$. Hence
+$\sum_a\mathbb E N_a\ge(1-\Delta-o(1))I_\eta$.
+Equation~\eqref{eq:inc-collision-lower} gives at least
+$((1-\Delta)^2-o(1))I_\eta$ expected ordered model pairs.
+On the full comparison event used in \eqref{eq:arith-pair-coupling-error},
+their sources are tame and collide for $n+w(n)$ since $w=f$ there.
+The wordwise transfer uses the partner bound $O_C(\log u)$ for $f$
+in the same verification. Thus the restricted mean of the unordered tame-pair
+counts per unit source length is at least $(1-\Delta)^2/2-o(1)$.
+The same block summation and then $\eta\downarrow0$ give
+$\liminf G_w(N)/N\ge(1-\Delta)^2$. Let $\Delta\to0$.
+
+For the equality, fix $f=w^\flat$ and let $R_f^*(x)$ count distinct
+images of $n\le x$. The bound $0\le f(n)\ll_{P_1,k_1}\log(2n)$
+and the void law give $R_f^*(x)=(1-e^{-1}+o(1))x$, since only
+$O_{P_1,k_1}(\log(2x))$ sources cross $x$. Replacing one image
+changes the distinct-image count by at most one, so
+$|R_w^*(x)-R_f^*(x)|\le\Delta x$.
+Let $x\to\infty$, then $\Delta\to0$. Each image has exactly one
+least source; the count in \eqref{eq:additive-shift-collisions}
+is therefore $\lfloor x\rfloor-R_w^*(x)=(e^{-1}+o(1))x$.
+\end{proof}
+
+\begin{corollary}[Bounded prime values, nonlinear shifts, and nonvalue patterns]
+\label{cor:additive-shift-extensions}
+Write $H_w(m)=\#\{n\ge1:n+w(n)=m\}$ and let $G_w(N)$ count
+ordered pairs of distinct sources $n,n'\le N$ with equal images.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Let $w:\mathbb N\to\mathbb Z_{\ge0}$ be additive, with
+$0\le w(p)\le C$ for a fixed integer $C\ge1$, and suppose
+$\psi(Y):=\sum_{p\le Y,\,w(p)\ne0}p^{-1}\to\infty$. Put
+\[
+ g=\gcd\{b\in\{1,\ldots,C\}:\sum_{p:\,w(p)=b}p^{-1}=\infty\}.
+\]
+The densities $\pi_b=d\{n:n+w(n)\equiv b\pmod g\}$ exist and
+sum to one. For each $b\bmod g$, through all real scales,
+\[
+ \frac gY\#\{Y<m\le2Y:m\equiv b\pmod g,\ H_w(m)=0\}
+       \ge e^{-g\pi_b}-o(1).
+\]
+Thus nonvalues have lower natural density at least
+$g^{-1}\sum_b e^{-g\pi_b}\ge e^{-1}$, the number of sources
+$n\le x$ sharing their image with a smaller source is at least
+$(g^{-1}\sum_b e^{-g\pi_b}-o(1))x$, and
+$\liminf G_w(N)/N\ge g\sum_b\pi_b^2\ge1$.
+If $w(p)=c\ge2$ for every prime, then $g=c$ and, with
+Theorem~\ref{thm:AS}, for every fixed $k\ge0$,
+\[
+ \lim_{X\to\infty}\frac cX
+ \#\{1\le m\le X:m\equiv b\ (c),\ H_w(m)=k\}
+       =\frac{(c\pi_b)^k e^{-c\pi_b}}{k!}.
+\]
+The unrestricted natural law is the equal mixture of these
+$c$ Poisson laws. The same laws hold on every dyadic scale.
+
+\item Fix $1/2<\alpha<3$ and put
+$w_\alpha(n)=\lfloor\omega(n)^\alpha\rfloor$. Through all real
+scales,
+\[
+ \frac1Y\#\{Y<m\le2Y:H_{w_\alpha}(m)=0\}\ge e^{-1}-o(1).
+\]
+The nonvalues and repeated sources have the same lower-density
+bounds $e^{-1}$ as in part~\textup{(i)}, and
+$\liminf G_{w_\alpha}(N)/N\ge1$.
+With Theorem~\ref{thm:AS}, through all real scales
+and for each fixed $R$, the vector
+$(H_{w_\alpha}(m+1),\ldots,H_{w_\alpha}(m+R))$, for uniform
+$m\in(Y,2Y]$, tends to $\operatorname{Pois}(1)^{\otimes R}$.
+The same joint law holds under natural prefix sampling.
+Consequently the natural frequency of $H_{w_\alpha}(m)=k$
+is $e^{-1}/k!$ for every fixed $k\ge0$.
+
+\item Let $w$ satisfy the hypotheses of
+Theorem~\ref{thm:additive-shift}, and let
+$F\subset\mathbb Z_{\ge0}$ be a fixed nonempty finite set. Then
+\[
+ \frac1Y\#\{Y<m\le2Y:H_w(m+f)=0\ \hbox{for all }f\in F\}
+       \ge e^{-|F|}-o(1)
+\]
+through all real scales, and the same lower bound holds for the
+lower natural density. By the two-point estimate, the
+displayed proportion tends to $e^{-|F|}$ on every dyadic scale,
+and the corresponding set has natural density $e^{-|F|}$.
+The lower bounds in all three parts are independent of the
+two-point estimate and of \cite{EPS87III}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For \textup{(i)}, retain the prime values in the truncation of
+Lemma~\ref{lem:additive-shift-truncation}. The primes with
+$g\nmid w(p)$ have convergent reciprocal sum, giving the
+periodic approximations for $\pi_b$. Apply the coloured model at
+scale $\xi=\psi(Y)$ to the cells in each residue class modulo $g$;
+their limiting rates are $g\pi_b$. The void and collision
+inequalities, restricted-dilation summation and removal of the
+truncation give the lower bounds. For constant prime value $c$,
+Theorem~\ref{thm:AS} and Poisson summation on the
+$c$ frequency arcs give the phase-conditioned Poisson laws.
+
+For \textup{(ii)}, use
+$x_0=\lceil(12\lambda)^\alpha\rceil$ and
+$\ell=\lfloor\lambda^{(3+\alpha)/2}\rfloor$ with
+$\lambda=\log\log Y$. A landing cell has reference mass
+$O_\alpha(\lambda^{-\min(1/2,\alpha-1/2)})=o(1)$,
+so the counting interface gives the lower bounds. A
+two-dimensional Fourier expansion gives the ordered collision
+constant one and hence the Poisson laws. This last step uses
+the arbitrary second function in
+Theorem~\ref{thm:AS}, beyond
+\eqref{hyp:log-correlation}.
+
+For \textup{(iii)}, group cells into disjoint translates of $F$
+after adjoining a uniform residue shift modulo $1+\max F$.
+The averaged group intensity is at most $|F|+o(1)$;
+Theorem~\ref{thm:inc-array}(ii) applies. Each wild source affects
+at most $|F|$ patterns. For the equality,
+use the joint Poisson law in Theorem~\ref{thm:additive-shift}(ii)
+on the fixed offsets in $F$; its all-zero probability is $e^{-|F|}$.
+The parameter, boundary and kernel estimates for these three steps are given in
+\hyperref[app:additive-shift-extensions]{Appendix~\ref*{app:counting}}.
+\end{proof}
+
+For $G_w(N)$, Kucheriaviy \cite[Theorem~3]{Kuch23} gives a lower
+bound of the order of the number of nonvalues up to $N$ when
+$w(n)\ll n^\varepsilon$ for a fixed $0<\varepsilon<1$.
+
+Let $N_1(x)$ count sources $n\le x$ sharing their $h_+$-value with
+another positive integer, and $N_2(x)$ pairs $n<m\le x$ with equal
+$h_+$-values. Erd\H{o}s, S\'ark\"ozy and Pomerance conjectured linear
+asymptotics \cite[p.~332]{EPS85I}; their ordered count is
+$\lfloor x\rfloor+2N_2(x)$. Part~III states the conjecture for
+$N_2(x)$ and notes that represented heights of upper density below
+one imply $N_2(x)\gg x$ \cite[p.~5]{EPS87III}.
+Theorem~\ref{thm:additive-shift}(i) gives that density bound;
+Proposition~\ref{prop:arith-interface}(i) directly gives
+$\liminf N_2(x)/x\ge1/2$.
+
+\begin{corollary}[The Erd\H{o}s--S\'ark\"ozy--Pomerance asymptotics]
+\label{cor:eps-almost-all}
+Without the two-point estimate, $N_1(x)\ge(e^{-1}-o(1))x$ and
+$(\tfrac12-o(1))x\le N_2(x)\ll x$ as $x\to\infty$.
+By the two-point estimate, as $x\to\infty$ through
+all real values,
+\[
+ N_1(x)=(1-e^{-1}+o(1))x,\qquad
+ N_2(x)=\bigl(\tfrac12+o(1)\bigr)x,
+\]
+and $\#\{m\le x:H_+(m)=k\}=(e^{-1}/k!+o(1))x$ for every fixed
+integer $k\ge0$. The bound $\limsup_{x\to\infty}N_2(x)/x\le1/2$
+alone also suffices for these three asymptotics.
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:additive-shift-collisions} gives the bound for
+$N_1$. For $N_2$ the lower bound follows from
+Proposition~\ref{prop:arith-interface}(i) with the plus sign,
+and the upper bound without the two-point estimate is
+\cite[Theorem~3.1]{EPS87III}.
+
+By the two-point estimate, Proposition~\ref{prop:res-collision-upper}
+gives $C_+(u)=1/2+o(1)$ at every scale. A crossing pair
+$n\le u<m\le2u$ satisfies
+$m-n=\omega(n)-\omega(m)\le\log u/\log2$.
+There are $O(\log^2(2u))$ such pairs, and therefore
+\[
+ N_2(2u)-N_2(u)=uC_+(u)+O(\log^2(2u)).
+\]
+Summing over $u=x/2^j$ down to a fixed scale gives $N_2(x)=O(x)$,
+with crossing error $O(\log^3(2x))$. The final $J$ blocks have total
+length $x(1-2^{-J})$; the remaining prefix costs $O(x2^{-J})$.
+Divide by $x$, let $x\to\infty$, then $J\to\infty$, to obtain
+$N_2(x)\sim x/2$ without taking a moment of a weak limit.
+
+The fixed multiplicity counts follow from Theorem~\ref{thm:binhit}
+and Corollary~\ref{cor:inc-logfrequency}. Every height at most $x$
+has all its sources at most $x$, and only $O(\log x)$ sources
+$n\le x$ have height above $x$. Consequently
+\[
+ N_1(x)=\lfloor x\rfloor-\#\{m\le x:H_+(m)=1\}+O(\log x),
+\]
+which gives the stated constant. The number of represented
+heights has the same constant $1-e^{-1}$ by the void probability,
+but it is a different count.
+
+Under the cumulative upper criterion alone,
+$N_2(x)\sim x/2$ follows from
+Proposition~\ref{prop:arith-interface}(i).
+Corollary~\ref{cor:res-natural-conditional} gives the natural
+preimage frequencies, and the preceding identity gives the
+asymptotic for $N_1$.
+\end{proof}
+
+By the two-point estimate, the ordered pair constants
+through all scales are $1$ for distinct sources and $2$ with the
+diagonal included.
+
+Independently of the two-point estimate, the boundary estimate above gives
+$N_1(x)=V(x)+\#\{m\le x:H_+(m)\ge2\}+O(\log x)$.
+Thus Theorem~\ref{thm:omega-unconditional} gives
+$N_1(x)\ge(e^{-1}+c-o(1))x$ for some $c>0$, using
+\cite[Theorem~3.1]{EPS87III} for the multiple heights.
+
+
+\paragraph{A single gap on every scale.}
+For this corollary we use the fully active case of
+Theorem~\ref{thm:AS}, proved in Appendix~\ref{app:AS}.
+We record the specialization needed below. Fix an
+integer $b\ge1$ and put $\lambda=\log\log u$. Let $g_1,g_2$ be
+$1$-bounded multiplicative functions with
+$g_1(p)=e(\vartheta)$ for $\lambda<p\le u^2$ and
+$\|\vartheta\|_{\mathbb R/\mathbb Z}\ge\lambda^{-1/4}$.
+There are absolute constants $a,C>0$ such that, for all sufficiently
+large $u$ (depending on $b$), all integers $1\le W\le\lambda^{25}$
+and every residue $s\bmod W$,
+\[
+ \left|\frac Wu\sum_{\substack{u<n\le2u\\n\equiv s\pmod W}}
+           g_1(n+b)g_2(n)\right|\le C e^{-a\sqrt\lambda}.
+\]
+Indeed, in Theorem~\ref{thm:AS} take $X=u$, all primes active and $A=1$.
+Both $W$ and $b$ are eventually in its allowed range.
+The two-site model from the proof of
+Proposition~\ref{prop:res-collision-upper} will be used at this fixed gap.
+
+\begin{corollary}[Equal values at a fixed gap on every scale]
+\label{cor:single-gap}
+Fix $c$-pure data as in Definition~\ref{def:res-pure}, with exponent
+$\varkappa$ and mark $U$, an integer $b\ge1$, an integer $m$ and a set
+$\mathcal S\subset\Z^2$. The density
+\[
+ \kappa=d\{n:\ (U(n),U(n+b))\in\mathcal S,\
+          \varkappa(n+b)\equiv \varkappa(n)+m \pmod{\mathsf t}\}
+\]
+exists. As $x\to\infty$ through all real values,
+\begin{equation}\label{eq:single-gap}
+ \#\{n\le x:\ (U(n),U(n+b))\in\mathcal S,\ \varkappa(n+b)-\varkappa(n)=m\}
+ =\frac{\kappa+o(1)}{2\sqrt{\pi\log\log x}}\,x .
+\end{equation}
+In particular, for every fixed $b\ge1$,
+\[
+ \#\{n\le x:\omega(n)=\omega(n+b)\}\sim
+ \#\{n\le x:\Omega(n)=\Omega(n+b)\}\sim
+ \frac{x}{2\sqrt{\pi\log\log x}},
+\]
+with relative error $O\bigl((\log\log\log x)^2(\log\log x)^{-1/4}\bigr)$
+in both cases, and
+\[
+ \#\{n\le x:\tau(n)=\tau(n+1)\}\sim\frac{c_\tau\,x}{2\sqrt{\pi\log\log x}},
+\]
+where $U_\tau(n)$ is the odd part of $\tau(n)$ and
+$c_\tau=d\{n:U_\tau(n+1)=U_\tau(n)\}>0$.
+More generally, let $r=2^k a/a'$ with $k\in\Z$ and coprime odd
+integers $a,a'\ge1$.
+Then
+\[
+ \#\{n\le x:\tau(n+1)=r\,\tau(n)\}
+ \sim\frac{c_{\tau,a/a'}\,x}{2\sqrt{\pi\log\log x}},
+ \qquad
+ c_{\tau,a/a'}=d\{n:a'U_\tau(n+1)=aU_\tau(n)\}>0 .
+\]
+This constant depends only on the odd part $a/a'$ of $r$, with
+$c_{\tau,1}=c_\tau$.
+\end{corollary}
+
+Appendix~\ref{app:proof-single-gap} uses Fourier inversion:
+Theorem~\ref{thm:AS} controls high frequencies in progressions of
+modulus at most $(\log\log u)^{25}$; Lemma~\ref{lem:model} and the
+local law for two Poisson variables' difference give the low-frequency
+main term. Prime and valuation cutoffs for exact marks are fixed
+while $u\to\infty$, then removed.
+

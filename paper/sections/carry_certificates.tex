@@ -1,0 +1,340 @@
+
+\section{Certificates for the binary carry laws}\label{app:certificates}
+
+This appendix proves the numerical bounds in
+Corollary~\ref{cor:bindigits} and the phase separation for $d_4$.
+All finite probability calculations below use integers and rational
+numbers. The scripts and their results are available at
+\url{https://github.com/StefanRinger/erdos-borwein-lambert-digits}.
+They implement the stated recurrences: \path{certify_zero_digit.py} treats
+the two zero-digit probabilities, and \path{certify_elementary_bounds.py}
+checks the rational constants for phase separation.
+
+\subsection{The zero-digit probabilities}
+
+\begin{proposition}[Certified zero-digit probabilities]
+\label{prop:zero-digit-certificates}
+For the two laws in Corollary~\ref{cor:bindigits}, let
+$p_0=\mu([0,1/2))$. Then
+\[
+ \begin{array}{ll}
+ E(2):&0.50754291\le p_0\le0.50754579,\\
+ Q_2:&0.5140071734829\le p_0\le0.5140071734830.
+ \end{array}
+\]
+In particular, the first lower bound is strictly greater than $1/2$.
+\end{proposition}
+
+\begin{proof}
+Write $T=\sum_{j\ge1}Y_j2^{-j}$ for the real series underlying
+either circle law. Its independent columns have the rate-one
+compound-Poisson jump law $U$ of Corollary~\ref{cor:bindigits};
+for $Q_2$, $U=1$. Put $C=\lfloor T\rfloor$. The identity
+$T\stackrel d=(Y+T')/2$, with $Y$ independent of $T'$, shows that
+the carry law is stationary for
+$c\mapsto\lfloor(c+Y)/2\rfloor$. The first fractional bit is
+$(\lfloor T'\rfloor+Y)\bmod2$. Every jump is odd, so
+$\mathbb E(-1)^Y=e^{-2}$ and
+\begin{equation}\label{eq:certificate-parity}
+ p_0=\frac12+e^{-2}\left(\mathbb P(C\text{ even})-\frac12\right).
+\end{equation}
+
+Here is a finite rational certificate for the divisor law. Let
+$M=2^{100}$, $K=511$, and let $[x]_M=\lfloor Mx\rfloor/M$.
+Compute lower jump masses $p_u^-$, $1\le u\le K$, as follows.
+At each prime $p\le2048$, valuations zero and one together have
+mass $1-p^{-2}$ and mark one. A valuation $v\ge2$ has mass
+$(p-1)p^{-v-1}$ and mark $\operatorname{odd}(v+1)$.
+Round these masses down to the grid $M^{-1}$; stop once a
+valuation mass rounds to zero. Multiply the local distributions,
+rounding each resulting coefficient down and discarding products
+larger than $K$.
+For $2048<p\le4{,}000{,}000$, retain only the masses
+\[
+ a_p=[1-p^{-2}]_M,\qquad b_p=[(p-1)p^{-3}]_M
+\]
+at marks one and three. Multiply the polynomials $a_p+b_pz$,
+retaining degrees $0,\ldots,5$ and rounding each coefficient down
+after every multiplication. A degree $k$ represents the mark
+$3^k$. Multiply this polynomial into the small-prime law with the
+same rounding and cutoff. Finally multiply each mass by
+$1-1/4{,}000{,}000$ and round down once more. This last factor is
+valid because
+\[
+ \mathbb P(V_p\le1\text{ for all }p>L)
+ \ge1-\sum_{p>L}p^{-2}\ge1-L^{-1}.
+\]
+All discarded masses remain missing; there is no renormalization.
+Every operation has nonnegative coefficients, so the resulting
+$p_u^-$ are coefficientwise lower bounds for the full jump law.
+
+Put $a_m(x)=\sum_{j=0}^m(-x)^j/j!$ and compute lower column
+masses by
+\[
+ q_0^-=[a_{49}(1)]_M,\qquad
+ q_n^-=\left[\frac1n\sum_{u=1}^n u p_u^-q_{n-u}^-\right]_M
+ \quad(1\le n\le K).
+\]
+The compound-Poisson generating function is
+$\exp(-1+\sum_up_uz^u)$, hence the recurrence is positive and
+$q_n^-\le\mathbb P(Y=n)$. In particular the constant $-1$
+in the exponent is unchanged when jump mass is discarded.
+Starting with $r_0(0)=1$ and $r_0(c)=0$ for $c>0$, perform
+56 updates
+\[
+ r_{i+1}(c')=
+ \left[\sum_{\substack{0\le c,y\le K\\
+                     \lfloor(c+y)/2\rfloor=c'}}
+                   r_i(c)q_y^-\right]_M.
+\]
+These are lower masses for the zero-start carry. Let
+$E_- =\sum_{c\text{ even}}r_{56}(c)$ and
+$O_- =\sum_{c\text{ odd}}r_{56}(c)$. The integer recurrences give
+\begin{align*}
+ M E_-&=704478455041235416698122425953,\\
+ M O_-&=563146471818847047029768186050.
+\end{align*}
+Thus $1-E_--O_-$ accounts for all omitted primes, valuations,
+mark products, column values and rounding losses in the finite
+calculation.
+
+To bound the stationary boundary error, the local sequence
+$1,1,3,4,5,\ldots$ majorizes $\operatorname{odd}(v+1)$ and has
+geometric expectation
+$1+2/p^2+1/[p^2(p-1)]$. Consequently
+\[
+ \mathbb E C\le\mathbb E T=\mathbb E U
+ \le\exp\left(3\sum_{n\ge2}n^{-2}\right)
+ \le e^{97/48}<\frac{363}{47}<8.
+\]
+Here the sum is at most
+$1/4+1/9+1/16+\int_4^\infty x^{-2}\,dx=97/144$;
+the exponential bound follows from $e<11/4$ and
+$e^{1/48}\le48/47$.
+Couple a stationary carry and the zero-start carry using the
+same true columns. A gap $d$ becomes at most $\lceil d/2\rceil$
+at every update. Except on an event of probability at most
+$8/2^{24}$, the gap after 24 updates is at most one. A unit
+gap survives one further update only for a specified parity
+of the next independent column, with probability at most
+$q=(1+e^{-2})/2<4/7$. Therefore
+\[
+ \varepsilon_{56}=8\,2^{-24}+(4/7)^{32},\qquad
+ E_--\varepsilon_{56}\le\mathbb P(C\text{ even})
+ \le1-O_-+\varepsilon_{56}.
+\]
+Finally $a_{49}(2)<e^{-2}<a_{49}(2)+2^{50}/50!$.
+Insert both endpoints of this interval and both endpoints of
+the carry-bias interval into \eqref{eq:certificate-parity} and
+take the minimum and maximum. Exact rational comparison gives
+the asserted divisor interval, rounded outwards to $10^{-8}$.
+
+For $U=1$ the following smaller exact calculation gives the
+narrower stated interval. Set
+\[
+ a=a_{41}(1)<e^{-1},\quad D=41!\,32!,\quad
+ w_k=(41!a)\frac{32!}{k!}\quad(0\le k\le32).
+\]
+The $w_k$ are integers and $w_k/D$ are lower Poisson masses.
+Begin with the integer mass vector $v^{(0)}_c=\ind_{c=0}$,
+$0\le c\le32$, and apply 59 updates
+\[
+ v^{(i+1)}_{c'}=
+ \sum_{\substack{0\le c,k\le32\\\lfloor(c+k)/2\rfloor=c'}}
+             v^{(i)}_c w_k.
+\]
+Define the integer
+$Z_0=\sum_{c+k\text{ even}}v^{(59)}_cw_k$ and put
+\[
+ L_{60}=Z_0/D^{60},\qquad
+ \Delta_{60}=1-\left(\sum_{k=0}^{32}w_k/D\right)^{60}.
+\]
+The zero-start probability for 60 columns is between
+$L_{60}$ and $L_{60}+\Delta_{60}$. For a coupled gap $2h$
+the next gap equals $h$; for a gap $2h+1$ its conditional
+mean is at most $h+q\le q(2h+1)$. Since $\mathbb EC\le1$
+and $q<57/100$, the stationary error after 59 carry updates
+is at most $q^{59}<4(57/100)^{60}=\varepsilon_{60}$.
+The 60th column is the final bit test. Thus
+\[
+ L_{60}-\varepsilon_{60}\le p_0
+ \le L_{60}+\Delta_{60}+\varepsilon_{60}.
+\]
+Exact integer comparison of these two rational endpoints with
+$5140071734829/10^{13}$ and $5140071734830/10^{13}$ gives the
+unmarked interval. These certificates concern the limiting
+laws; the natural-frequency arithmetic interpretation follows from
+Corollary~\ref{cor:bindigits}.
+\end{proof}
+
+\subsection{A phase difference that survives all carries}
+
+\begin{proposition}[The two phases of $d_4$]
+\label{prop:carry-phase-d4}
+For the coefficient $d_4$ in base two, the circle laws
+$\mu_0$ and $\mu_1$ of \eqref{eq:res-circle-model} satisfy
+\begin{equation}\label{eq:d4-finite-separation}
+ \frac1{2^{20}}\sum_{k=0}^{2^{20}-1}(-1)^k
+ \log\frac{|\widehat\mu_0(k)|}{|\widehat\mu_1(k)|}>\frac15.
+\end{equation}
+In particular, they are different, and at least one finite
+binary word has different natural frequencies on the two
+starting-position parities of $\sum_{n\ge1}d_4(n)2^{-n}$.
+\end{proposition}
+
+\begin{proof}
+Write $f(v)=\binom{v+3}{3}=2^{e(v)}u(v)$ with $u(v)$ odd,
+and put $s(v)=(-1)^{e(v)}$. Then $s(0)=s(1)=1$ and $s(2)=-1$.
+Let $\pi_{u,a}$ be the natural density of exact mark $u$ and
+source phase $a=\varkappa(n)-n\pmod2$, and put $\pi_a=\sum_u\pi_{u,a}$.
+Lemma~\ref{lem:res-local-densities} gives these densities.
+Independent geometric prime valuations give
+\[
+ \pi_0-\pi_1=C_2\prod_{p>2}C_p,
+ \quad
+ C_2=-\sum_{\substack{v\ge1\\s(v)=-1}}2^{-v}\le-\frac14,
+ \quad
+ C_p=(1-p^{-1})\sum_{v\ge0}s(v)p^{-v}\ge1-\frac2{p^2}.
+\]
+The factor at two includes the sign of $(-1)^n$: it is negative
+at valuation zero and positive at every higher valuation.
+Finite prime and valuation cutoffs justify the product, and
+the omitted square probabilities are summable. Since
+\[
+ \sum_{p>2}p^{-2}\le\sum_{j\ge1}(2j+1)^{-2}
+ \le\frac19+\int_1^\infty(2x+1)^{-2}\,dx=\frac5{18},
+\]
+the inequality $\prod_i(1-x_i)\ge1-\sum_ix_i$ yields
+$\prod_{p>2}C_p\ge4/9$ and hence $\pi_0-\pi_1\le-1/9$.
+
+An explicit mark moment controls the remaining Fourier tail.
+For $x=1/p$ the local expected mark is at most
+\[
+ A(x)=(1-x)^{-3}-3x(1-x)
+     =1+9x^2+10x^3+15x^4+\cdots.
+\]
+Here $A(1/2)=29/4$, while the nonnegative coefficients show
+$A(x)\le1+(123/8)x^2$ for $0\le x\le1/3$.
+Independence and monotone convergence therefore imply
+\[
+ \mathbb EU\le\frac{29}4
+       \exp\left(\frac{123}8\sum_{p>2}p^{-2}\right)
+ \le\frac{29}4 e^{205/48}<\frac{29}4\,3^5<1762.
+\]
+
+Put $F_\psi(k)=\widehat\mu_\psi(k)$. By
+\eqref{eq:res-fourier}, all these coefficients are nonzero and
+\[
+ \log|F_\psi(k)|
+ =2\sum_{j\ge1}\sum_{u\text{ odd}}
+   \pi_{u,\psi+j\bmod2}
+       \left(\cos(2\pi ku/2^j)-1\right).
+\]
+The exponent is absolutely convergent by the mark moment.
+For $R\ge1$ define
+$A_{\psi,R}=2^{-R}\sum_{0\le k<2^R}(-1)^k\log|F_\psi(k)|$.
+For odd $u$, the alternating average of
+$\cos(2\pi ku/2^j)$ equals one at $j=1$ and zero for
+$2\le j\le R$, by the finite geometric-sum identity.
+For $j>R$, pairing $k=2l$ and $k=2l+1$ bounds its modulus by
+$\tfrac12|1-e(u/2^j)|\le\pi u2^{-j}$.
+The constant terms cancel, giving
+\[
+ |A_{\psi,R}-2\pi_{\psi+1\bmod2}|
+ \le2\pi\,\mathbb EU\,2^{-R}.
+\]
+At $R=20$ this implies
+\[
+ A_{0,20}-A_{1,20}\ge\frac29-4\pi\,\mathbb EU\,2^{-20}
+ >\frac29-\frac1{45}=\frac15,
+\]
+because $\pi<22/7$ and $45\cdot88\cdot1762<7\cdot2^{20}$.
+This proves \eqref{eq:d4-finite-separation} for the complete
+circle laws, after all carries. Dyadic cylinder intervals
+determine a Borel probability measure, so some finite word
+has different probabilities under the two laws.
+Theorem~\ref{thm:res-digits} identifies them with the indicated
+natural frequencies. The argument does not identify the word, and we
+do not prove a rate of convergence of the arithmetic frequencies.
+\end{proof}
+
+\subsection*{Proof of Corollary~\ref{cor:res-plus-lambert}}
+\phantomsection\label{app:proof-plus-lambert}
+\begin{proof}
+Absolute convergence of the geometric expansions gives
+\[
+ L_+(2)=\sum_{m\ge1}g_+(m)2^{-m},\qquad
+ g_+(2^vq)=(1-v)\tau(q)\quad(q\text{ odd}).
+\]
+Indeed the coefficient is the number of odd divisors of $m$
+minus the number of its even divisors.
+Use $\mathsf r=\mathsf t=1$, $S_0=\{2\}$,
+$H_2(v)=1-v$, and $G_p(v)=v+1$ at odd primes.
+These are pure local factors.  Their exponents are the
+two-adic valuations of the nonzero factors, and their unit
+marks are the signed odd parts; the factor at $v=1$ is zero.
+Their support density is
+$\delta=\mathbb P(v_2(n)\ne1)=3/4$.
+
+More explicitly, let $V_p$ be independent with
+$\mathbb P(V_p=v)=(1-1/p)p^{-v}$ and put
+\[
+ U_+=\operatorname{odd}(1-V_2)
+             \prod_{p>2}\operatorname{odd}(V_p+1),
+ \qquad \operatorname{odd}(0):=0,
+\]
+where the odd part retains its sign.
+Only finitely many factors outside $p=2$ differ from one
+almost surely.  The column variable $S_j$ has compound
+Poisson rates $\mathbb P(U_+=u)$ for nonzero odd integers
+$u$, and the law is
+$\{\sum_{j\ge1}S_j2^{-j}\}$.
+The total nonzero jump rate is $3/4$.
+All nonzero jumps are odd, so
+\[
+ \mathbb P(S_j\equiv0\pmod2)=\frac{1+e^{-3/2}}2,
+ \qquad
+ \mathbb P(S_j\equiv1\pmod2)=\frac{1-e^{-3/2}}2.
+\]
+Both are positive and smaller than one.  Conditioning on
+the tail and exposing the low residues in reverse order
+therefore gives, for every word $w$ of length $L$,
+\[
+ \left(\frac{1-e^{-3/2}}2\right)^L
+ \le\mu(I_w)\le
+ \left(\frac{1+e^{-3/2}}2\right)^L .
+\]
+The argument is unchanged by negative jumps: integer
+congruences determine the residues after every carry.
+Theorem~\ref{thm:res-digits} proves the asserted arithmetic
+word frequencies and nonnormality.
+\end{proof}
+
+\subsection*{Proof of Corollary~\ref{cor:bailey-crandall}}
+\phantomsection\label{app:proof-bailey-crandall}
+\begin{proof}
+Their Theorem~5.5 states equivalence with $2$-normality of $E(2)$.
+To identify the empirical law, put
+\[
+ R_d=\sum_{j>d}(2^j-1)^{-1},\qquad
+ t_d=1-(2^d-1)R_d.
+\]
+For $j=d+r$, $r\ge1$, termwise comparison gives
+\[
+ (1-2^{-d})2^{-r}
+ <\frac{2^d-1}{2^{d+r}-1}<2^{-r}.
+\]
+Thus $0<t_d<2^{-d}$ and
+$x_d=\{2^dE(2)-E(2)-1+t_d\}$.
+For a continuous circle test function $F$, uniform continuity gives
+$|F(x_d)-F(\{2^dE(2)-E(2)\})|\to0$. Its Ces\`aro mean therefore
+tends to zero. The natural digit law gives the stated rotation. The first four summands
+of $E(2)$ give $E(2)>3/2$, while
+$(2^n-1)^{-1}\le2^{1-n}$, strictly for $n>1$, gives $E(2)<2$.
+The rotated half interval is consequently precisely
+$[2-E(2),5/2-E(2))\subset(0,1)$, with no wrap at zero.
+Atomlessness transfers the limit to its indicator.
+Its probability exceeds its length, so equidistribution
+fails.
+\end{proof}
+

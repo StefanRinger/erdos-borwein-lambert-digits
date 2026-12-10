@@ -1,0 +1,9 @@
+{
+  "prime_cutoff": 5000,
+  "inert_primes_retained": 339,
+  "lower_rounded_outward": "0.514719175679408100",
+  "upper_rounded_outward": "0.514719175682153270",
+  "product_log_tail_bound": "1/187500000000",
+  "certified_claim": "0.51471917 < pi_1_infinity < 0.51471918",
+  "exact_rational_comparison_passed": true
+}

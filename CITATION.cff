@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or their formalization."
+title: "The Erdős–Borwein constant and the digits of Lambert series"
+authors:
+  - family-names: Ringer
+    given-names: Stefan
+repository-code: "https://github.com/StefanRinger/erdos-borwein-lambert-digits"
+url: "https://github.com/StefanRinger/erdos-borwein-lambert-digits"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "The Erdős–Borwein constant and the digits of Lambert series"
+  authors:
+    - family-names: Ringer
+      given-names: Stefan
+  year: 2026
+  url: "https://github.com/StefanRinger/erdos-borwein-lambert-digits"
+  notes: "Manuscript with an accompanying Lean 4 formalization."

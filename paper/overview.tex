@@ -1,0 +1,887 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,microtype,url}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Erd\H{o}s--Borwein constant and the digits of Lambert series: an overview},pdfauthor={Stefan Ringer},pdfcreator={}}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\externaldocument[L-]{erdos_borwein_lambert_digits}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\title[Overview: the Erd\H{o}s--Borwein constant and Lambert series]{The Erd\H{o}s--Borwein constant\\and the digits of Lambert series: an overview}
+\author[Stefan Ringer]{Stefan Ringer}
+\thanks{This paper was prepared with substantial assistance from the AI systems Claude Fable 5.2 (Anthropic), GPT 6.2 Astra (OpenAI) and Gemini 4 Neon (Google DeepMind), which drafted most of the text and proofs and the Lean formalization under the author's direction. The author takes full responsibility for the content. The proofs are accompanied by a Lean formalization; see Appendix~\ref{L-app:formalization} of the complete paper.}
+\date{}
+\begin{document}
+\begin{abstract}
+Every binary word in the Erd\H{o}s--Borwein constant $E(2)$ has
+positive natural frequency, but zero has frequency above $1/2$.
+This disproves the equidistribution assertion in Bailey--Crandall's
+Conjecture~5.3. For every Pisot $\beta>1$,
+$E(\beta)=\sum_{n\ge1}(\beta^n-1)^{-1}$ is normal in base $\beta$
+exactly when $\beta$ is not a power of two. In the golden base
+$\phi=(1+\sqrt5)/2$, both $\sum_{n\ge1}1/F_n$ and $\sum_p1/F_p$
+are normal. The prime sum is therefore irrational.
+We prove a Poisson$(1)$ law for representations as $n+\omega(n)$ and
+the repeated-value asymptotics conjectured by
+Erd\H{o}s--Pomerance--S\'ark\"ozy. A common Poisson model gives the digit
+law by carrying and the representation law without carries. Both
+laws use a quantitative two-point estimate. All theorems, propositions and
+corollaries in the main text of the full paper are formally verified
+in Lean~4.
+\end{abstract}
+\maketitle
+\section*{1. Introduction and notation}
+The Erd\H{o}s--Borwein constant $E(2)$ is not simply normal in base two,
+whereas $\sum_{n\ge1}1/F_n$
+is normal in base $\phi=(1+\sqrt5)/2$
+(Theorem~\ref{thm:main-binary}, Corollary~\ref{L-cor:golden}).
+$E(10)=\sum_{n\ge1}(10^n-1)^{-1}$ is normal in base ten
+and $\sum_p(2^p-1)^{-1}$ is normal in base two
+(Corollary~\ref{L-cor:pisot-lambert-complete}, Theorem~\ref{L-thm:addpisot}).
+The Fibonacci and Lucas sums $\sum_p1/F_p$ and $\sum_p1/L_p$ over
+prime indices are normal in base $\phi$ and hence irrational
+(Corollary~\ref{L-cor:prime-index}).
+For an integer base $B\ge2$ and an arithmetic coefficient $g$, put
+$\alpha_B(g)=\sum_{n\ge1}g(n)B^{-n}$. The coefficients need not be
+digits: carries must be included in any digit-frequency calculation.
+The central example is
+\[
+ E(2)=\sum_{n\ge1}\frac1{2^n-1}=\alpha_2(\tau),
+\]
+where $\tau(n)$ is the number of divisors of $n$. Every binary word
+has a positive natural frequency in $E(2)$, and the frequency of zero
+is strictly greater than $1/2$. This disproves the equidistribution
+assertion in Conjecture~5.3 of Bailey--Crandall \cite{BC}.
+Their separate general dynamical Hypothesis~3.1 is unaffected.
+
+Counting representations and equal-value pairs gives the linear
+repeated-value
+asymptotics for $n+\omega(n)$ conjectured by
+Erd\H{o}s--Pomerance--S\'ark\"ozy, with explicit constants
+(Corollary~\ref{L-cor:eps-almost-all}). For every fixed integer $b\ge1$,
+Corollary~\ref{L-cor:single-gap} gives, as $x\to\infty$ through all
+real values,
+\[
+ \#\{n\le x:\omega(n)=\omega(n+b)\}\sim\frac{x}{2\sqrt{\pi\log\log x}}.
+\]
+
+Theorems A--E below are the five main theorems of the long paper:
+the binary digit law; missing values and Poisson representation
+counts; the integer-base multiplicative dichotomy; Pisot-base
+normality; and a profile criterion for prime-factor counts.
+Most proofs model counts of intermediate prime divisors at nearby
+integers by independent Poisson variables. For example, if
+$\tau(n)=2^v u$ with $u$ odd, then
+$\tau(n)2^{-n}=u2^{-(n-v)}$. The $n$th term thus contributes $u$
+to column $n-v$ before carrying. Carrying the column sums gives the
+digit law of Theorem~\ref{thm:main-binary}. Without carries, related
+counts give Theorem~\ref{thm:main-missing}. Both exact laws also use
+the two-point estimate. Sufficient scatter in the coefficients or
+their mantissas gives normality by an entropy argument.
+For the multiplicative class of Theorem~\ref{thm:main-multiplicative},
+normality is equivalent to multiplicative independence of the
+prime value $a$ and the integer base $B$.
+All stated natural frequencies use uniform sampling on
+$\{1,\ldots,X\}$. Their fixed-window versions also hold on
+$(Y,2Y]$ as $Y\to\infty$ through every real scale. In a Pisot base,
+normality means genericity of the full greedy expansion for the
+Parry measure. For a negative series value, digits mean those of its
+absolute value.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\omega(n),\Omega(n)$ & Number of prime factors, without/with multiplicity\\
+$d_k(n)$ & Ordered factorizations into $k$ positive integers; $d_2=\tau$\\
+$d(A)$ & Natural density of a set of integers, when it exists\\
+$e(t)$ & $\exp(2\pi it)$\\
+$\{x\}$ & Fractional part of $x$\\
+$\operatorname{Pois}(v)$ & Poisson law of mean $v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Earlier work gives infinitely many occurrences of $11$ in $E(2)$
+\cite[Theorem~1]{Ca26}, and a quantitative lower bound for occurrences
+of every word \cite[Theorem~1]{CS26}. Here the conclusion is
+$A_w(X)=p_wX+o(X)$, with $p_w>0$, an identified law and certified
+bias. Tao--Ter\"av\"ainen \cite[Theorem~1.7]{TT} give equal-value
+asymptotics for prime-factor counts on scales of logarithmic density
+one; the long paper's fixed-gap conclusions hold at every scale.
+The two-point correlation estimate and its exact relation to more recent
+work are stated on page~\pageref{summary:AS}.
+
+Theorem letters A--E agree with the full paper. Other results from
+that paper are cited by their numbers there. It contains the complete
+proofs and numerical certificates.
+
+\section*{2. Main result A: the binary digit law}
+\noindent\emph{Long version: Theorem A, \texttt{thm:main-binary}.}
+\begin{maintheorem}[The binary digit law of $E(2)$]
+\label{thm:main-binary}
+The Erd\H{o}s--Borwein constant is not simply normal in base two.
+Every fixed binary word has a positive natural frequency,
+equal to its cylinder probability under the atomless
+compound-Poisson law of Corollary~\ref{L-cor:bindigits}.
+For the digit zero this probability $p_0$ satisfies
+\[
+ 0.50754291\le p_0\le0.50754579.
+\]
+The same conclusions hold for $\alpha_2(2^\omega)$ with its
+unmarked Poisson law, whose zero-digit frequency lies in
+$[0.5140071734829,0.5140071734830]$.
+The corresponding frequencies on $(Y,2Y]$ have the same limits
+as $Y\to\infty$ through all real scales.
+\end{maintheorem}
+The complete law explains both the positive frequency of every word
+and the failure of normality. The correlation estimate in
+Appendix~\ref{L-app:AS} supplies the matching upper collision bound
+at every scale; the counting theorem of Section~4 then gives independent
+Poisson windows of arithmetic heights. After carries, these windows
+converge to an atomless circle law. Atomlessness permits passage to
+digit-cylinder intervals, including their endpoints.
+
+\medskip\noindent\textbf{The two column laws.}
+For a binary word $w=w_1\cdots w_s$, let
+\[
+ k(w)=\sum_{i=1}^s w_i2^{s-i},\qquad
+ I_w=[k(w)2^{-s},(k(w)+1)2^{-s}).
+\]
+The limiting measure in Corollary~\ref{L-cor:bindigits} is
+\[
+ \mu=\mathcal L\left(\left\{\sum_{j\ge1}S_j2^{-j}\right\}\right),
+ \qquad p_w=\mu(I_w).
+\]
+For $E(2)$, independent column variables have the marked form
+\[
+ S_j=\sum_{\substack{u\ge1\\u\text{ odd}}}uP_{j,u},\qquad
+ P_{j,u}\sim\operatorname{Pois}(\pi_u^\infty),\qquad
+ \pi_u^\infty=d\{n:\operatorname{odd}(\tau(n))=u\},
+\]
+with all $P_{j,u}$ independent. Here $\operatorname{odd}(v)$ is the
+largest odd divisor of the positive integer $v$.
+For $\alpha_2(2^\omega)$ the columns are instead independent
+$S_j\sim\operatorname{Pois}(1)$. The differing marks change the
+carry process and yield the two different zero probabilities.
+The infinite mark law is retained; finite truncations carry explicit
+error bounds.
+
+\medskip\noindent\textbf{Certification and consequences.}
+Appendix~\ref{L-app:certificates} gives rational carry bounds for the
+displayed intervals. The accompanying
+\texttt{certify\_zero\_digit.py} reproduces these enclosures.
+They are probabilities in the limiting models, proved to equal the
+arithmetic natural frequencies. No effective rate of convergence
+or first-occurrence bound is proved; numerically, the windows computed
+up to $2^{34}$ do not reveal the sign of $p_0-1/2$
+(Remark~\ref{L-rem:log-positive-occurrence}).
+
+Corollary~\ref{L-cor:bailey-crandall} identifies the empirical
+law of the Bailey--Crandall sequence as a rotation of $\mu$, and
+exhibits a half-length interval whose limiting frequency is $p_0$.
+The positive cylinder probabilities also imply that sequence is
+dense; this property, $2$-density of $E(2)$ in the terminology of
+\cite{BC}, was obtained earlier in \cite{CS26}. The conclusions
+concern the infinite expansion, not a finite sample of digits.
+
+\medskip\noindent\textbf{Problem 257.}
+Erd\H{o}s Problem~257 asks whether $X_A=\sum_{a\in A}(2^a-1)^{-1}$
+is irrational for every infinite set $A$ of positive integers; it
+remains open. If $A$ is infinite and $X_A$ is rational, then both $\sum_{a\in A}1/a$ and
+$\sum_{n\notin A}1/n$ diverge (Remark~\ref{L-rem:erdos257}). The
+first half was stated by Erd\H{o}s \cite{E68}; Cook gives a complete proof
+\cite{Cook26}. It holds in every integer base without the two-point
+estimate. The second half follows from Theorem~\ref{thm:main-binary}:
+if $\sum_{n\notin A}1/n<\infty$ then
+$X_A=E(2)-\sum_{n\notin A}(2^n-1)^{-1}$ is irrational by
+Corollary~\ref{L-cor:cothin}: a rational value would make its binary
+orbit almost periodic in mean, which the mixing and atomless law
+$\mu$ excludes; Remark~\ref{L-rem:bindigits-entropy} also gives an
+entropy proof. Remark~\ref{L-rem:erdos257} also gives irrationality for every infinite
+$A$ such that each prime $p$ divides at most $K_p$ elements and
+$\sum_pK_p/p^2<\infty$, in particular for pairwise coprime $A$.
+
+More generally, let $\beta>1$ be any Pisot number and $c_a\in\mathbb Z$.
+If for some $0<\eta\le1$
+\[
+ \sup_{X\ge1}\frac1X\sum_{n\le X}
+ \left(\sum_{a\mid n,\,a>R}|c_a|\right)^\eta\longrightarrow0,
+\]
+then $\sum_a c_a/(\beta^a-1)$ belongs to $\mathbb Q(\beta)$ exactly
+when $c$ has finite support, and is never normal in base $\beta$
+(Theorem~\ref{L-thm:pisot-large-divisors}). Thin coefficients give the
+case $\eta=1$. The proof compares divisor patterns on both sides of
+an observation time in the integral trace relation; its complete
+sieve application gives, for every integer $s$,
+\[
+ \sum_{p+s\ge1}\frac1{\beta^{p+s}-1}\notin\mathbb Q(\beta),\qquad
+ \sum_{p+s\ge1}\frac1{F_{p+s}}\notin\mathbb Q(\sqrt5).
+\]
+Both sums are normal in their respective bases exactly when $s=0$
+(Corollary~\ref{L-cor:pisot-prime-shifts}). For $1<\beta<2$, however,
+every sufficiently small positive real is an infinite Lambert subsum;
+measure and dimension do not decide Problem~257 for $\beta\ge2$
+(Remark~\ref{L-rem:erdos257-values}).
+
+\section*{3. Main result B: missing values and representations}
+\noindent\emph{Long version: Theorem B, \texttt{thm:main-missing}.}
+For a function $w$ on the positive integers, put
+$H_w(m)=\#\{n\ge1:n+w(n)=m\}$.
+\begin{maintheorem}[Missing values and representations]
+\label{thm:main-missing}
+Let $w$ be a nonnegative integer-valued additive function with
+$w(p)=1$ for every prime $p$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $Y\to\infty$,
+\[
+ \#\{Y<m\le2Y:H_w(m)=0\}\ge(e^{-1}-o(1))Y.
+\]
+Consequently the nonvalues of $n+w(n)$ have lower natural density
+at least $e^{-1}$. For some $c=c(w)>0$ and every sufficiently large
+$x$, at least $cx$ integers $m\le x$ have two or more
+representations. The proof of these assertions does not use the
+two-point correlation estimate (Theorem~\ref{L-thm:AS}).
+\item For every fixed integer $k\ge0$,
+\[
+ \lim_{X\to\infty}\frac1X
+  \#\{1\le m\le X:H_w(m)=k\}
+       =\frac{e^{-1}}{k!}.
+\]
+The same limits hold on every dyadic scale. In particular the natural
+densities for no representation,
+one representation, and at least two representations are
+$e^{-1}$, $e^{-1}$, and $1-2e^{-1}$, respectively. The proof of this
+part uses the two-point correlation estimate, which is proved in
+Appendix~\ref{L-app:AS}.
+\end{enumerate}
+The error terms and thresholds may depend on $w$.
+\end{maintheorem}
+Theorem~\ref{L-thm:additive-shift} proves more: for any fixed distinct
+integer offsets $j_1,\ldots,j_s$, the vector
+$(H_w(m+j_1),\ldots,H_w(m+j_s))$ converges to independent
+$\operatorname{Pois}(1)$ variables, under both prefix and dyadic
+sampling. A single arithmetic interface handles bounded
+prime-power values; fixed truncations and bounded tests then allow
+arbitrary nonnegative higher-prime-power values. The order is to
+choose the truncation, let the scale grow, and then remove the
+truncation.
+
+\medskip\noindent\textbf{Cumulative pairs are a separate conclusion.}
+For $h_+(n)=n+\omega(n)$, let $N_1(x)$ count sources $n\le x$
+sharing their image with another positive integer, and let $N_2(x)$
+count unordered pairs $n<m\le x$ with $h_+(n)=h_+(m)$. Then
+\[
+ N_1(x)=(1-e^{-1}+o(1))x,\qquad
+ N_2(x)=\bigl(\tfrac12+o(1)\bigr)x
+\]
+through every real scale
+(Corollary~\ref{L-cor:eps-almost-all}). The proof sums pointwise
+pair estimates and bounds pairs crossing a dyadic boundary.
+Weak convergence of representation counts alone would not justify
+their unbounded second moments.
+
+For the general $w$ above,
+Corollary~\ref{L-cor:additive-shift-pairs} gives at least
+$(1/2-o(1))x$ colliding unordered source pairs without the
+two-point estimate. No general pair upper bound is obtained by
+truncating unrestricted prime-power values. The multiple-target
+lower bound in part (i) instead uses a fixed positive-density
+source subset and the existing pair bound for $n+\omega(n)$
+\cite[Theorem~3.1]{EPS87III}.
+
+\section*{4. The mechanism}
+\noindent\textbf{Arithmetic heights.}
+A resonant coefficient $g(n)=c^{\varkappa(n)}U(n)$ in base $B=c^{\mathsf r}$
+has the exact decomposition
+\[
+ g(n)B^{-n}=U(n)c^{\rho(n)}B^{-\mathsf h(n)},\qquad
+ \mathsf h(n)=n-\left\lfloor \varkappa(n)/\mathsf r\right\rfloor,
+ \quad \rho(n)=\varkappa(n)\bmod\mathsf r.
+\]
+The number of sources landing at each height, split into marks and
+phase classes, is the basic observable. Additive shifts use the same
+counting theorem with unmarked landing maps $n\pm f(n)$ in the
+bounded local class, followed by the separate truncation for $n+w(n)$.
+
+\medskip\noindent\textbf{One counting theorem, three conclusions.}
+Conditional on small-prime residues, intermediate prime counts admit
+an independent Poisson model. The information carried by the
+remaining arithmetic data has a small entropy budget on the sites
+read by many sampled windows. An entropy inequality controls the
+predictable intensities of a stopped cell process. The theorem in
+Appendix~\ref{L-app:counting} keeps three conclusions distinct:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item a lower collision bound, from first moments and the entropy
+budget;
+\item a lower bound for voids, that is, targets with no source,
+without an upper pair estimate;
+\item independent Poisson windows, once the matching upper
+collision estimate is also available.
+\end{enumerate}
+The geometric co-degree bounds how often two cells can share a
+random site. Arithmetic first moments, square sums and boundary
+terms are checked once for the shared interface. The two-point
+estimate supplies the upper collision estimate through every scale.
+
+\medskip\noindent\textbf{From heights to digits.}
+For pure coefficients, integer marks give an explicit
+compound-Poisson circle law. A weighted-tail estimate removes the
+finite column window, and atomlessness transfers circle convergence
+to word probabilities. General fully active local factors are
+encoded by finitely many auxiliary marks. Their approximation uses
+small-probability exceptional types and the logarithmic size of
+weights; an unproved first-moment bound for arbitrary weights is
+not needed. Signs are transferred by reflection of the circle law.
+
+For a bounded test, sum the last $J$ dyadic intervals of a prefix,
+first keeping $J$ fixed as $X\to\infty$. The omitted initial part
+has relative size $O(2^{-J})$. Letting $J\to\infty$ gives natural
+prefix frequencies. The cumulative pair count is handled separately
+because its observable is unbounded.
+
+\medskip\noindent\textbf{The normality branch.}
+Multiplicatively independent bases use independent prime counts and
+local separation of possible coefficient values. An entropy bound
+transfers the small-atom estimate to digit names. For Pisot bases,
+the orbit is represented on a torus and passed to the full greedy
+expansion and its Parry measure. Common geometric-tail and periodic
+approximation lemmas treat the remaining transfers; the proofs also
+cover nonunit Pisot bases.
+
+\medskip\noindent\textbf{Proof locations in the long paper.}
+Appendix~\ref{L-app:imports} collects the tools;
+Appendix~\ref{L-app:counting} proves the counting theorem and
+arithmetic transfers; Appendix~\ref{L-app:correlations} proves the
+pair and fixed-gap estimates; Appendix~\ref{L-app:certificates} gives
+the carry certificates; Appendix~\ref{L-app:AS} proves the two-point
+correlation estimate and the half-density criterion;
+Appendix~\ref{L-app:normality} contains the longer entropy, exchange,
+zero-block and Pisot proofs; and Appendix~\ref{L-app:partial-ideal}
+treats partially active primes and the ideal Lambert series.
+
+\section*{5. The two-point correlation estimate}\label{summary:AS}
+\noindent\textbf{The estimate (long version, Theorem~\ref{L-thm:AS}).}
+Write $\lambda=\log\log X$. Fix $A\ge1$ and a set of primes
+$\mathcal P_0$ with
+\[
+ \sum_{\substack{p\le y\\p\in\mathcal P_0}}\frac1p
+   =\kappa\log\log y+O(B_0)\quad(y\ge3),\qquad
+ 0<\kappa\le1,\quad \kappa\ne\tfrac12.
+\]
+Let $g_1,g_2$ be $1$-bounded multiplicative functions, extended
+by zero on nonpositive integers, such that
+\[
+ g_1(p)=e(\vartheta\mathbf1_{p\in\mathcal P_0})
+ \quad(\lambda^A<p\le X^2),\qquad
+ \|\vartheta\|_{\mathbb R/\mathbb Z}\ge\tfrac12\lambda^{-1/4}.
+\]
+There are an absolute constant $C>0$ and a constant $a>0$ depending
+only on $\kappa$ such that, for $X$ sufficiently large in terms of
+$A,\kappa,B_0$, the following holds uniformly for every residue
+$b\bmod W$ and integers $W,h_1,h_2$ satisfying
+\[
+ 1\le W\le e^{a\sqrt\lambda},\qquad
+ h_1\ne h_2,\quad |h_i|\le e^{a\sqrt\lambda},\qquad
+ \sqrt X\le u\le X.
+\]
+For $I=(0,u]$ or $I=(u,2u]$,
+\[
+ \frac Wu\left|\sum_{\substack{n\in I\\n\equiv b\pmod W}}
+           g_1(n+h_1)g_2(n+h_2)\right|
+ \le C e^{-a\sqrt\lambda}.
+\]
+The second factor and all values at exceptional primes and higher
+prime powers are unrestricted within the closed unit disk.
+In the fully active case $a$ is absolute as well. In particular,
+$W\le\lambda^{25}$ and each fixed gap are allowed, at every
+$u\in[\sqrt X,X]$. No exceptional set of scales is discarded.
+
+\medskip\noindent\textbf{Relation to the literature.}
+OpenAI \cite[Theorem~1.2 and Proposition~18.4]{OAI007} prove two-point
+correlation estimates for natural averages qualitatively for two fixed
+$1$-bounded multiplicative functions, one of which satisfies their
+nonpretentiousness condition \cite[(1.2)]{OAI007}, with fixed distinct
+shifts and fixed progressions, without a rate in this generality. Theorem~\ref{L-thm:AS} adds the displayed rate and its
+uniformity for scale-dependent first factors, partial activation,
+frequencies down to $\lambda^{-1/4}/2$, arbitrary $1$-bounded second
+factors and local values, and growing distinct shifts and moduli, together with the
+distance criterion of Proposition~\ref{L-prop:AS-distance}.
+Wang--Yi \cite[Proposition~3.3]{WY26} already obtain an
+$\exp(-c\sqrt\lambda)$ rate for fully active $\Omega$-phases at
+fixed gap and modulus. Thus the distinction is the stated combination
+of uniformities and the distance criterion, not the rate alone.
+
+\medskip\noindent\textbf{Proof and use.}
+Appendix~\ref{L-app:AS} adapts the graph arguments of Part~I of
+\cite{OAI007}, an unrefereed manuscript, and states the other inputs
+and their exact locations. Parts~II and~III of that manuscript are
+not used in the proof. The upper-collision calculation integrates
+frequencies over sets of bounded total mass and sums polynomially
+many gaps; the exponential saving absorbs these costs. The arbitrary
+second factor is also needed for the nonlinear-shift application.
+An arbitrarily large fixed model modulus is not inserted into the
+progression range. This correlation route may have an ineffective
+threshold; the rate for independent integer bases below uses entropy.
+
+\section*{6. Main result C: multiplicative coefficients}
+\noindent\emph{Long version: Theorem C, \texttt{thm:main-multiplicative}.}
+For an integer $a\ge2$, the class $\mathcal M_a$ consists of
+\[
+ g(n)=\prod_pG(v_p(n)),\qquad G(0)=1,\quad G(1)=a,\quad
+ 0\le G(v)\le K_*^v,
+\]
+where $G$ is integer-valued and $K_*\ge2$ is fixed. It includes
+$a^\omega$, $a^\Omega$ and $d_a$. Integers $a,B\ge2$ are
+multiplicatively independent if $a^r\ne B^t$ for all positive
+integers $r,t$.
+\begin{maintheorem}[Multiplicative coefficients and resonance]
+\label{thm:main-multiplicative}\label{thm:main-multiplicative-summary}
+Let $g\in\mathcal M_a$ and let $B\ge2$ be an integer.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $a$ and $B$ are multiplicatively independent, then
+$\alpha_B(g)$ is normal in base $B$.
+\item If $a$ and $B$ are multiplicatively dependent, the support of $g$
+has a natural density $\delta(g)>0$, and for every $\epsilon>0$ and
+every sufficiently large integer $L$,
+\[
+ \liminf_{N\to\infty}\frac1N
+ \#\{N<n\le2N:\{B^n\alpha_B(g)\}<B^{-L}\}
+ \ge e^{-(\delta(g)+\epsilon)L}.
+\]
+Consequently $\alpha_B(g)$ is not normal when $\delta(g)<\log B$,
+in particular whenever $B\ge3$.
+\end{enumerate}
+Thus, for every $B\ge2$, $\alpha_B(g)$ is normal exactly when
+$a$ and $B$ are multiplicatively independent. For the resonant
+case $B=2$ not already covered by (ii), this conclusion follows from
+Theorem~\ref{L-thm:res-general}, whose proof uses the two-point estimate.
+In every dependent base the phase-conditioned and unrestricted
+word frequencies exist naturally, are given by that theorem, and are
+positive for every word.
+\end{maintheorem}
+The independent-base proof uses entropy and exchange of prime-factor
+contributions. The elementary zero-block estimate applies to a
+larger class, counting $\|B^n\alpha_B(g)\|<B^{-L}$ for signed
+coefficients, and proves resonant nonnormality when
+$\delta(g)<\log B$. The binary cases not covered by this inequality
+use the complete circle law. These are complementary uses of the
+same coefficient structure.
+
+The class $\mathcal M^\sharp(a_1,\ldots,a_r)$ allows disjoint active
+prime classes with first values $a_i\ge2$, value $1$ elsewhere,
+and finitely many signed exceptional local factors, with the local
+exponential growth bounds of Section~\ref{L-sec:frame}.
+If the independent classes carry a positive lower proportion of the
+active reciprocal mass, Theorem~\ref{L-thm:I} gives normality.
+If all values and $B$ are powers of the same integer,
+Theorem~\ref{L-thm:zero} gives the same zero-block bound.
+The one-value case is $\mathcal M_a^*$.
+
+For $g\in\mathcal M_a^*$ and independent $a,B$,
+Theorem~\ref{L-thm:rate} gives, with $\nu=\log A(Y)$,
+\[
+ \sup_{r\ge1}\max_{w\in\{0,\ldots,B-1\}^r}
+ \left|\operatorname{freq}_{(Y,2Y]}(w)-B^{-r}\right|
+ \ll_{g,B}\nu^{-\gamma}(\log\nu)^{1/3},\qquad
+ \gamma=\frac{\delta_F}{3(1+\delta_F)}=0.02641672\ldots,
+\]
+where $A(Y)=2+\sum_{p\le Y,\,p\in\mathcal P_0}1/p$ and
+$\delta_F=1-(1+\log\log2)/\log2$.
+The bound also holds on prefixes, with the stated endpoint error.
+For full activity or positive Mertens density,
+$\nu=\log\log\log Y+O(1)$. No rate is claimed for several values
+or for the resonant binary law. In nonintegral Pisot bases,
+Theorem~\ref{L-thm:rate-pisot} gives the same bound for Parry word
+frequencies, with $(\log\nu)^{2/3}$ in place of $(\log\nu)^{1/3}$.
+
+As a concrete consequence, $\sum_n d_k(n)B^{-n}$ is normal exactly
+when $k$ and $B$ are multiplicatively independent, and
+$\sum_n\tau(n^2)B^{-n}$ is normal exactly when $B$ is not a power
+of three (Corollary~\ref{L-cor:EB}). These classifications concern
+normality in the specified base; the resonant word laws provide
+finer information than nonnormality alone.
+
+\section*{7. Partial activity, half density and characters}
+For partially active pure data, fix $B=c^{\mathsf r}$,
+$a=c^{\mathsf t}$ with $c\ge2$, $\mathsf r,\mathsf t\ge1$.
+Outside a finite exceptional prime set, $G_p(0)=1$ and the first
+local value is $G_p(1)=a$ on $\mathcal P_0$ and $1$ otherwise;
+the exceptional factors satisfy $H_p(0)\ne0$. Assume
+\[
+ \sum_{\substack{p\le y\\p\in\mathcal P_0}}p^{-1}
+   =\kappa_0\log\log y+O(1),\qquad 0<\kappa_0\le1.
+\]
+A nonzero local value has the form $c^{e_p(v)}u_p(v)$ with integer
+$e_p(v)\ge0$, $(u_p(v),c)=1$, $e_p(v)\le Cv$ and
+$|u_p(v)|\le C(1+v)^C$; exceptional factors satisfy $e_p(v)\le e_p(0)+Cv$,
+as in Definition~\ref{L-def:res-pure}.
+Signs and zeros at higher prime powers are allowed.
+
+The lower collision and void conclusions hold for every
+$\kappa_0>0$. The full natural hitting and digit laws hold if
+$\kappa_0\ne1/2$, or under the following additional condition
+when $\kappa_0=1/2$ (Theorem~\ref{L-thm:res-partial}).
+Set $\lambda=\log\log X$, $Q_X=(\log X)^{1/125}$ and
+\[
+ \mathcal B_A(X)=(\lambda^A,\exp((\log X)^{2/5})],\qquad
+ \Delta_A(X)=\min_{\substack{q\le Q_X\\\xi\bmod q\ {\rm real}}}
+ \sum_{\substack{p\in\mathcal B_A(X)\\
+ p\in\mathcal P_0\triangle\{p:\xi(p)=-1\}}}\frac1p .
+\]
+Principal characters are included. It suffices that, for one fixed
+$A\ge1$ and the absolute constant $C_{\rm AS}$ in
+Proposition~\ref{L-prop:half-import},
+\[
+ \Delta_A(X)\ge C_{\rm AS}\log\lambda
+ \quad\text{for all sufficiently large }X.
+\]
+This gives the uniform $o(\lambda^{-2})$ correlation bound required
+for the polynomial gap sum. The stronger condition
+$\Delta_A(X)\ge c_1\sqrt\lambda$, $c_1>0$, gives the exponential
+bound and the growing shift/modulus range of Theorem~\ref{L-thm:AS}.
+
+\medskip\noindent\textbf{The distance criterion is the bridge.}
+For a $1$-bounded multiplicative function define
+\[
+ M(g;R,Q)=\inf_{\substack{|t|\le R,\ q\le Q\\\chi\bmod q}}
+ \sum_{p\le R}\frac{1-\Re(g(p)\overline{\chi(p)}p^{-it})}{p}.
+\]
+For the prime-phase factors of page~\pageref{summary:AS}, with
+$\kappa_0=1/2$ and the stated frequency cutoff, these hypotheses give,
+for a suitable auxiliary $L$,
+\[
+ M(g;X^2,Q_L)\ge24\log L,\qquad Q_L=(2L)^5,
+\]
+so Proposition~\ref{L-prop:AS-distance} applies; it imposes no
+condition on $\kappa_0$. This argument does not apply
+Theorem~\ref{L-thm:AS} at an excluded
+parameter. The assertion that the data are outside the character
+case alone would not supply this quantitative lower bound.
+
+\medskip\noindent\textbf{A concrete half-density family.}
+For a quadratic field $K$ of discriminant $D$, the split primes are
+active and the long paper proves
+$\Delta_A(X)\ge3\lambda/40-O_D(1)$. Hence the ideal Lambert series
+$E_K(3^{\mathsf r})$ has atomless marked-Poisson circle laws and
+positive natural frequencies for every word
+(Corollary~\ref{L-cor:galois-ternary}).
+Here $E_K(x)=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+(x^{N\mathfrak a}-1)^{-1}$, including the unit ideal.
+
+\begin{remark}[Character obstruction]
+If $\mathcal P_0$ differs from the minus-prime set of a primitive
+real character by a set of finite reciprocal-prime sum, then this
+character is unique, $\kappa_0=1/2$ and $\Delta_A(X)=o(1)$; a general
+resonant digit law in that character case is not obtained here.
+\end{remark}
+
+\section*{8. Main result D: Pisot bases}
+\noindent\emph{Long version: Theorem D, \texttt{thm:main-pisot}.}
+A Pisot number is a real algebraic integer $\beta>1$ whose other
+conjugates have modulus less than one. Normality means genericity
+of the full greedy expansion for the Parry measure; for integer
+bases this is the usual definition.
+\begin{maintheorem}[Pisot bases]\label{thm:main-pisot}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Let $\beta>1$ be a nonintegral Pisot number and let
+$g\in\mathcal M_a$. Then $\sum_{n\ge1}g(n)\beta^{-n}$ is normal in
+base $\beta$. In particular this holds for $g=a^\omega$, $g=a^\Omega$, $g=d_k$,
+and the Lambert series $\sum_{n\ge1}(\beta^n-1)^{-1}$.
+\item Let $\beta>1$ be any Pisot number and let $f$ be an
+integer-valued additive function with $|f(p^j)|\le Cj$ for all
+primes $p$ and $j\ge1$. Then
+\[
+ \sum_{n\ge1}f(n)\beta^{-n}\text{ is normal in base }\beta
+ \quad\Longleftrightarrow\quad
+ \sum_{p:f(p)\ne0}\frac1p=\infty.
+\]
+\end{enumerate}
+\end{maintheorem}
+Theorems~\ref{L-thm:J} and~\ref{L-thm:addpisot} prove both parts
+without the two-point estimate. The full classification of
+the Lambert series is
+\[
+ E(\beta)=\sum_{n\ge1}\frac1{\beta^n-1}
+ \text{ is normal in base }\beta
+ \quad\Longleftrightarrow\quad
+ \beta\notin\{2^j:j\ge1\}
+\]
+(Corollary~\ref{L-cor:pisot-lambert-complete}). Within this
+classification only the branch $\beta=2$ uses the two-point estimate.
+
+\medskip\noindent\textbf{Why the two directions differ.}
+For nonintegral Pisot bases, the multiplicative coefficients give a
+torus orbit whose genericity transfers to the greedy expansion.
+The proof includes nonunit bases and, in Theorem~\ref{L-thm:J},
+the full class $\mathcal M^\sharp$ with divergent total active mass. In the
+additive criterion, divergent active-prime reciprocal mass provides
+the independent local variation needed by the entropy method.
+When the sum converges, periodic approximations constrain the orbit
+and exclude normality. The latter mechanism does not rely on the
+resonant binary carry law.
+
+The condition in part (ii) permits an active-prime set of harmonic
+density zero, as long as its reciprocal sum diverges. It does not
+allow arbitrary unbounded values at prime powers: the fixed bound
+$|f(p^j)|\le Cj$ is essential to the stated theorem and its tail
+transfer. For negative values the digits are those of the absolute
+value, as specified in the introduction.
+
+\medskip\noindent\textbf{Arithmetic applications.}
+For a number field $K$, let $r_K(n)$ count integral ideals of norm $n$.
+Theorem~\ref{L-thm:fields} classifies
+$E_K(B)=\sum_n r_K(n)/(B^n-1)$: it is normal precisely when an
+unramified value $1+\#X^\sigma>1$ is independent of $B$, and it is
+Parry-generic in every nonintegral Pisot base. The values come from
+the action of the Galois closure on the embeddings of $K$.
+The reciprocal-prime masses follow from Dedekind zeta poles.
+The binary case with only powers of two as values is included,
+with the non-Galois proof in Appendix~\ref{L-app:fields-binary}.
+For Galois degree $d$ the only active value is $d+1$, recovering
+Corollary~\ref{L-cor:galois}. The quadratic resonant laws additionally
+identify natural cylinder frequencies.
+
+Reciprocal sums of second-order recurrences are Lambert series in
+the associated quadratic Pisot base. In the golden base
+$\phi=(1+\sqrt5)/2$, the method of part (i) shows that the reciprocal
+Fibonacci sum $\sum_{n\ge1}1/F_n$ is normal: its greedy digits are $0$ and $1$
+without two adjacent $1$'s, every admissible word has its Parry
+frequency, and the digit $1$ has frequency $(5-\sqrt5)/10$
+(Corollary~\ref{L-cor:golden}). Over prime indices the coefficients
+become additive functions times a periodic factor. The extension of
+part (ii) in Theorem~\ref{L-thm:addpisot-twist} then shows that the
+sums $\sum_p1/F_p$ and $\sum_p1/L_p$ over all primes, with the Lucas
+numbers $L_n$, are normal in base $\phi$ and lie outside
+$\mathbb Q(\sqrt5)$ (Corollary~\ref{L-cor:prime-index}). Over a set
+of primes $\mathcal A$, these sums are normal exactly when
+$\sum_{p\in\mathcal A}1/p$ diverges.
+
+\section*{9. Main result E: the profile criterion}
+\noindent\emph{Long version: Theorem E, \texttt{thm:main-profile}.}
+Additive functions can also enter through a profile. Since
+$\omega(n)$ fluctuates on the scale $\sqrt{\log\log n}$, the
+variation of the profile on this scale decides normality.
+\begin{maintheorem}[Profile criterion]\label{thm:main-profile}
+Let $f=\omega$ or $f=\Omega$, and let $B\ge2$ be an integer.
+Suppose that $\varphi$ is differentiable for all sufficiently large
+$x$, with $\varphi'(x)>0$, and that for some constants $a>0$ and $G\ge1$,
+\[
+ \varphi'(x')\le G\varphi'(x)
+ \quad\text{whenever }x,x'\text{ are sufficiently large and }
+ |x-x'|\le a\sqrt{x}.
+\]
+Assign arbitrary integer values to $\lfloor\varphi\rfloor$ at any
+remaining nonnegative integer arguments. Then
+\[
+ \sum_{n\ge1}\frac{\lfloor\varphi(f(n))\rfloor}{B^n}
+ \text{ is normal in base }B
+ \quad\Longleftrightarrow\quad
+ \varphi'(v)\sqrt v\longrightarrow\infty.
+\]
+In particular, for $C>0$ the series with coefficient
+$\lfloor Cf(n)^c\rfloor$ is normal in its base $B$ exactly when
+$c>1/2$. Every nonconstant integer-valued polynomial in $f(n)$ gives
+a normal series in each integer base $B\ge2$.
+\end{maintheorem}
+Thus $\lfloor\sqrt{\omega(n)}\rfloor$ is on the nonnormal side, while
+$\lfloor\sqrt{\omega(n)}\log\log(e^e+\omega(n))\rfloor$ is on the
+normal side. The integer-profile form is Theorem~\ref{L-thm:K}: if
+an eventually monotone integer profile $\psi$ is, on each window
+$[v,v+c\sqrt v]$, linear with some slope $s_v$ up to a bounded factor
+and rounding, then $\sum_n\psi(f(n))B^{-n}$ is normal exactly when
+$|\psi(v+\lfloor\sqrt v\rfloor)-\psi(v)|\to\infty$. The answer is
+therefore the same for every integer base $B\ge2$.
+Lemma~\ref{L-lem:floors} and Corollary~\ref{L-cor:sqrt} derive the
+formulation above.
+
+\medskip\noindent\textbf{Mechanism.}
+On a dyadic block the values of $f(n)$ fill a window of width about
+$\sqrt\lambda$ around $\lambda=\log\log n$
+(Figure~\ref{L-fig:profile-threshold}). The normality frame needs an
+atom bound, and one central Poisson count per pivot supplies it;
+only the encoding of the remainder changes. At small slope its
+correction after applying $\psi$ has entropy $o(1)$ per coefficient;
+at larger slope the original arithmetic remainder is cheap after
+averaging the read offsets (Appendix~\ref{L-ssec:positive}). If the
+variation stays bounded, a rational diagonal limit of the profiles
+and a shift of the scale give a nonzero Weyl average, which excludes
+normality (Appendix~\ref{L-ssec:bounded}).
+
+\medskip\noindent\textbf{An application.}
+The sum of $(B^m-1)^{-1}$ over the squarefree integers $m$ with
+exactly $k\ge1$ prime factors has the coefficients
+$\binom{\omega(n)}k$, a polynomial in $\omega(n)$. It is therefore
+normal in every integer base $B\ge2$. For all squarefree indices
+together the coefficient is $2^{\omega(n)}$, whose binary case has
+the nonuniform law of Theorem~\ref{thm:main-binary}.
+
+\section*{10. Equal values and further digit laws}
+\noindent\textbf{A single fixed gap.}
+For each fixed integer $b\ge1$, Corollary~\ref{L-cor:single-gap} also gives
+\[
+ \#\{n\le x:\Omega(n)=\Omega(n+b)\}\sim
+ \frac{x}{2\sqrt{\pi\log\log x}}
+\]
+through every real scale. For consecutive divisor values,
+\[
+ \#\{n\le x:\tau(n)=\tau(n+1)\}
+ \sim\frac{c_\tau x}{2\sqrt{\pi\log\log x}},
+ \qquad
+ c_\tau=d\{n:\operatorname{odd}(\tau(n+1))
+                    =\operatorname{odd}(\tau(n))\}>0.
+\]
+More generally, for each fixed positive rational
+$r=2^k a/a'$ with $a,a'$ coprime and odd, the same asymptotic for
+$\tau(n+1)=r\tau(n)$ has the constant
+\[
+ c_{\tau,a/a'}=d\{n:a'\operatorname{odd}(\tau(n+1))
+                         =a\operatorname{odd}(\tau(n))\}>0.
+\]
+The long corollary also treats a prescribed exponent difference
+with specified mark conditions for fully active pure data. It uses
+the progression form of Theorem~\ref{L-thm:AS} at high frequencies and a local
+Poisson-difference kernel at low frequencies. It is a one-dimensional
+count, not a joint local limit theorem.
+Eberhard had proved infinite occurrence of every positive rational
+divisor ratio \cite{Ebe25}.
+
+\medskip\noindent\textbf{Pure Galois resonances.}
+Let $K/\mathbb Q$ be finite Galois of degree $d$, with
+$d+1=c^{\mathsf t}$ and $B=c^{\mathsf r}$. If all local values of
+the divisor coefficient $g_K=1*r_K$ have the pure factorization
+specified in Section~7, then $E_K(B)$ has the phase-dependent circle
+laws and every word has positive natural frequency in each position
+phase (Corollary~\ref{L-cor:galois-pure-resonance}). In particular the purity
+condition holds for all dependent integer bases if $d+1$ is a
+prime power. Purity is retained as an assumption for the general
+composite case.
+
+For $K=\mathbb Q(i)$ in powers of three, the unit-mark density in
+this law satisfies
+\[
+ 0.51471917<d\{n:g_K(n)/3^{v_3(g_K(n))}=1\}<0.51471918.
+\]
+This is a mark density, not a zero-digit frequency.
+The rational enclosure, including prime and local-exponent tails,
+is reproduced by \path{certify_character_mass.py} from the Euler
+product \eqref{L-eq:gaussian-unit-mass}.
+
+\medskip\noindent\textbf{Signed local factors and phases.}
+The $q$-analogue
+$\mathcal L_q(2)=\sum_{n\ge1}(q^n+1)^{-1}$, for $q=B$ or $-B$,
+is normal in the positive base $B$ exactly when $B$ is not a power
+of two (Corollary~\ref{L-cor:qlog-dichotomy}). Its signed local
+factors fit the wider class, and the resonant circle law is
+transferred to digits by reflection when the series value is
+negative. The $d_4$ example in
+Proposition~\ref{L-prop:carry-phase-d4} illustrates why position
+phases can have distinct laws even after carrying.
+
+\section*{11. Scope and references}
+The long paper separates lower collision, void and full Poisson
+conclusions, and specifies when local signs, partial activation or
+arbitrary higher-prime-power values are allowed. None of the
+extensions removes another theorem's hypotheses. Every
+resonant Poisson digit law proved there gives positive probability
+to every word; this is a property of the Poisson circle model and
+needs no further arithmetic information.
+
+\begin{remark}[Remaining questions]
+The long paper does not prove a general digit law for partially
+active impure local factors, and no effective rate for the full
+carry-dependent digit frequencies. The general character case is not resolved by the
+half-density distance criterion.
+\end{remark}
+
+The nonvalue lower bound answers the positive-density question
+in \cite[Theorem~1 and Conjecture~1]{Kuch23}; the pair bound used
+without the two-point estimate is
+\cite[Theorem~3.1]{EPS87III}. The complete manuscript provides the
+full bibliographical discussion and exact references for all
+analytic, probabilistic and dynamical tools. Its formalization
+appendix records which statements are formalized.
+
+\begin{thebibliography}{99}\small
+\bibitem{BC}
+D.~H. Bailey and R.~E. Crandall,
+\emph{Random generators and normal numbers},
+Experiment. Math. \textbf{11} (2002), no.~4, 527--546,
+\href{https://doi.org/10.1080/10586458.2002.10504704}
+{doi:10.1080/10586458.2002.10504704}.
+
+\bibitem{Ca26}
+J.~M. Campbell,
+\emph{On the binary digits of the Erd\H{o}s--Borwein constant},
+preprint, arXiv:2605.24160v1, 22 May 2026,
+\url{https://arxiv.org/abs/2605.24160v1}.
+
+\bibitem{CS26}
+\emph{Disjunctivity of the Erd\H{o}s--Borwein constant},
+public manuscript, release v1.0.0, 7 September 2026,
+\url{https://github.com/CaptainSude/erdos-borwein-disjunctivity/releases/tag/v1.0.0}.
+
+\bibitem{E68}
+P.~Erd\H{o}s, \emph{On the irrationality of certain series},
+Math. Student \textbf{36} (1968), 222--226 (published 1969).
+
+\bibitem{Cook26}
+W.~Cook, \emph{Irrationality criteria for Lambert subseries}, preprint,
+30 September 2026,
+\url{https://github.com/wcook04/plectis-erdos/blob/31ce9342703cd14a5858f9263f62185a12154ca5/paper/257/erdos-257-mersenne-support-subseries.tex}.
+
+\bibitem{Kuch23}
+P. A. Kucheryavyi,
+\emph{On numbers not representable as $n+w(n)$},
+Math. Notes \textbf{113} (2023), 384--395,
+doi:10.1134/S0001434623030070.
+Russian original: Mat. Zametki \textbf{113} (2023), no.~3,
+392--404, doi:10.4213/mzm13718.
+Author preprint under the name P. Kucheriaviy,
+arXiv:2203.12006v3, 26 November 2022.
+
+\bibitem{EPS87III}
+P. Erd\H{o}s, C. Pomerance, and A. S\'ark\"ozy,
+\emph{On locally repeated values of certain arithmetic functions. III},
+Proc. Amer. Math. Soc. \textbf{101} (1987), no.~1, 1--7,
+doi:10.1090/S0002-9939-1987-0897061-6.
+
+\bibitem{OAI007}
+OpenAI,
+\emph{Ordinary two-point correlations of multiplicative functions},
+24 September 2026, unrefereed manuscript 007 in the public
+collection \url{https://github.com/openai/math}.
+
+\bibitem{WY26}
+B. Wang and S. Yi,
+\emph{Dynamical generalizations of the two-point Chowla conjecture},
+preprint, arXiv:2610.16394v1, 12 October 2026,
+\url{https://arxiv.org/abs/2610.16394v1}.
+
+\bibitem{TT}
+T. Tao and J. Ter\"av\"ainen,
+\emph{Quantitative correlations and some problems on prime factors
+of consecutive integers},
+arXiv:2512.01739v2, 25 April 2026,
+\url{https://arxiv.org/abs/2512.01739v2}.
+
+\bibitem{Ebe25}
+S. Eberhard,
+\emph{Ratios of consecutive values of the divisor function},
+J. Number Theory \textbf{281} (2026), 426--428,
+\href{https://doi.org/10.1016/j.jnt.2025.10.002}
+{doi:10.1016/j.jnt.2025.10.002}.
+Author preprint: arXiv:2505.00727v2, 30 October 2025.
+\end{thebibliography}
+\end{document}

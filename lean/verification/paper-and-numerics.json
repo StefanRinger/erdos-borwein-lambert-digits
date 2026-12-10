@@ -1,0 +1,120 @@
+{
+  "scope": "Paper rendering and exact numerical computations; no claim of a new run of the large binary digit simulations.",
+  "paper": [
+    {
+      "file": "paper/erdos_borwein_lambert_digits.pdf",
+      "pages": 158,
+      "sha256": "f7edce9417fdada4d232aa4355aea4a84832cf744247056e9fcfb48ec87f6d8b",
+      "author": "Stefan Ringer",
+      "title": "The Erdős–Borwein constant and the digits of Lambert series",
+      "producer": "pdfTeX-1.40.26",
+      "typesetting_log_sha256": "c8448e9b57154fb5744d1fb00648a3acbd4483c8293210b2590f69e2b5d6f65f",
+      "layout_checks": {
+        "tex_exit_code": 0,
+        "tex_sources_unchanged_during_typesetting": true,
+        "unresolved_references": 0,
+        "duplicate_references_or_destinations": 0,
+        "overfull_boxes": 0,
+        "latex_or_package_warnings": 0,
+        "nonfatal_pdftex_font_expansion_diagnostics": [
+          "pdfTeX warning (font expansion): font should be expanded before its first use"
+        ],
+        "underfull_box_diagnostics": 8
+      }
+    },
+    {
+      "file": "paper/overview.pdf",
+      "pages": 9,
+      "sha256": "807af7a6c4852372895d810938982cf254c00b61a3c3502e369bbfb8cf329661",
+      "author": "Stefan Ringer",
+      "title": "The Erdős–Borwein constant and the digits of Lambert series: an overview",
+      "producer": "pdfTeX-1.40.26",
+      "typesetting_log_sha256": "1316bc022c44ccb9e73413a8d7ba7b5478aa40ee20aab746a6831337efb304c5",
+      "layout_checks": {
+        "tex_exit_code": 0,
+        "tex_sources_unchanged_during_typesetting": true,
+        "unresolved_references": 0,
+        "duplicate_references_or_destinations": 0,
+        "overfull_boxes": 0,
+        "latex_or_package_warnings": 0,
+        "nonfatal_pdftex_font_expansion_diagnostics": [],
+        "underfull_box_diagnostics": 4
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "script": "certificates/certify_carry_bounds.py",
+      "arguments": [],
+      "exit_code": 0,
+      "result": "certificates/results/certify_carry_bounds.json",
+      "result_sha256": "d5d2825b13b2dba25be43fe81483e693bf1033f701ada0e6a15a4b85388ae422",
+      "result_matches_recorded_output": true
+    },
+    {
+      "script": "certificates/certify_character_mass.py",
+      "arguments": [],
+      "exit_code": 0,
+      "result": "certificates/results/certify_character_mass.json",
+      "result_sha256": "ae83e6c1e4be0daacecb9095eaf0f556fa4ade69809725461dcc08343101c237",
+      "result_matches_recorded_output": true
+    },
+    {
+      "script": "certificates/certify_elementary_bounds.py",
+      "arguments": [],
+      "exit_code": 0,
+      "result": "certificates/results/certify_elementary_bounds.json",
+      "result_sha256": "60d03d6e075f55b35a4e3185205add201dd857267a55d0ff07a9086e0786646c",
+      "result_matches_recorded_output": true
+    },
+    {
+      "script": "certificates/certify_zero_digit.py",
+      "arguments": [
+        "--model",
+        "all"
+      ],
+      "exit_code": 0,
+      "result": "certificates/results/certify_zero_digit.txt",
+      "result_sha256": "f5163366f8781e3c4d282193c29aaf9dd738c36d7f4878ca0a92e3dda4cf8994",
+      "result_matches_recorded_output": true
+    }
+  ],
+  "figures": {
+    "scripts": [
+      {
+        "script": "paper/figures/plot_hits.py",
+        "exit_code": 0
+      },
+      {
+        "script": "paper/figures/plot_profile_threshold.py",
+        "exit_code": 0
+      },
+      {
+        "script": "paper/figures/plot_regimes.py",
+        "exit_code": 0
+      }
+    ],
+    "outputs": [
+      {
+        "file": "paper/figures/hits.tex",
+        "sha256": "69cfea2a9d2820291e48dbd5196e94e98ddd06e6b58c68866e6ea444ebffbc47",
+        "matches_recorded_output": true
+      },
+      {
+        "file": "paper/figures/regimes.tex",
+        "sha256": "95ceb09dfe200902678edbb52dbae20c1402f594f149fc84bda1fbacd0e332f2",
+        "matches_recorded_output": true
+      },
+      {
+        "file": "paper/figures/hits.csv",
+        "sha256": "e7418a9a8c49d6ab5799e4cfbc4b68e798ebc2c1ecdf0735d48002e129492005",
+        "matches_recorded_output": true
+      },
+      {
+        "file": "paper/figures/profile_threshold.tex",
+        "sha256": "17a394b65507973c93b2ad271be901c8d4728b09f477bf577c7e891932d6da9d",
+        "matches_recorded_output": true
+      }
+    ]
+  }
+}

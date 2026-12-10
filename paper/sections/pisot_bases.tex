@@ -1,0 +1,213 @@
+\section{Pisot bases}\label{sec:pisot}
+
+A Pisot base has one expanding real direction. Forward coefficients act
+along this line. Past coefficients are weighted by an exponentially
+decaying kernel on the stable subspace. We prove the two parts of
+Theorem~\ref{thm:main-pisot}, the multiplicative theorem and the
+additive criterion, by applying the frame to torus itineraries.
+
+\subsection{Setting}
+Let $\Phi$ be an integer $q\times q$ matrix with irreducible
+characteristic polynomial, one eigenvalue $\beta>1$, and all other
+eigenvalues of modulus less than one. It is nonsingular: otherwise
+irreducibility would make its characteristic polynomial $x$, contrary
+to $\beta>1$. Write $P_u,P_s$ for the expanding
+and contracting projections. Fix $v\in\Z^q\setminus\{0\}$ and $e_u=P_uv$.
+Then $e_u\ne0$, since the rational span of the iterates of $v$ is the whole
+space by irreducibility. For $q>1$ let $\rho_\Phi$ be the largest modulus of a contracting
+eigenvalue; for $q=1$ put $\rho_\Phi=1/2$. The characteristic polynomial
+is separable, so $\Phi$ is diagonalizable over $\mathbb C$ and
+$\|\Phi^jP_s\|\ll_\Phi\rho_\Phi^j$ for $j\ge0$.
+Write $T_\Phi x=\Phi x\bmod\Z^q$, $h=\log_2\beta$, and
+$x_u=\sum_{n\ge1}u(n)\beta^{-n}e_u$.
+For the companion matrix and the integral trace vector,
+$e_u=(1,\beta,\ldots,\beta^{q-1})^T$. Uniform distribution of its
+power orbit is equivalent to normality of the full greedy expansion
+(Lemma~\ref{lem:mme}(ii)); this is the bridge from arithmetic
+coefficients to Pisot digits. The Pisot property enters twice: the
+other conjugates contract, so each coefficient affects the orbit only
+near its own position, and Lemma~\ref{lem:mme}(ii) is a statement about
+Pisot bases. With a further conjugate of modulus at least one, the
+whole past stays in the orbit. The finite partitions and target
+intervals used in the proof are specified in
+Appendix~\ref{app:pisot-verification}.
+
+\subsection{Euler-product coefficients in Pisot bases}
+
+\begin{theorem}\label{thm:J}
+In the setting above, let $q\ge2$ and $u\in\mathcal M^\sharp(a_1,\ldots,a_r)$.
+Then the orbit of
+\[
+ x_u=\sum_{n\ge1}u(n)\beta^{-n}P_uv
+\]
+under $T_\Phi$ is uniformly distributed on $\mathbb T^q$.
+No assumption that $\Phi$ is unimodular is required.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+The bilateral identity expresses the past through a contracting
+kernel. After truncation it is a fixed outer shift, while the forward
+terms use exactly the exchange construction of
+Appendix~\ref{app:exchange-construction}. At each scale choose a class of largest active mass. A nontrivial
+conjugate shows that $\log_{a_i}\beta$ is irrational for every $i$; the target intervals along
+the expanding direction have length $O(\beta^{-\ell})$.
+The full verification is in Appendix~\ref{app:pisot-verification}.
+\end{proof}
+
+\begin{corollary}[Scalar coefficient and Lambert series]\label{cor:pisot-lambert}
+Let $\beta>1$ be a Pisot number of degree at least two, and let
+$u\in\mathcal M^\sharp(a_1,\ldots,a_r)$.
+Then the full greedy base-$\beta$ expansion of
+$\alpha=\sum_{n\ge1}u(n)\beta^{-n}$ is generic for the Parry measure.
+In particular this holds for
+\[
+ \sum_{n\ge1}\frac1{\beta^n-1}
+ =\sum_{n\ge1}\tau(n)\beta^{-n}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take the companion matrix of the minimal polynomial, with
+$w(z)=(1,z,\ldots,z^{q-1})^T$ and $\Phi w(z)=zw(z)$.
+The integral trace vector $v=\sum_z w(z)$ satisfies
+$P_uv=w(\beta)$; hence $x_u=\alpha w(\beta)$.
+Theorem~\ref{thm:J} gives uniform distribution of
+$(\beta^m\alpha,\ldots,\beta^{m+q-1}\alpha)$, and
+Lemma~\ref{lem:mme}(ii) gives the assertion, with the stated sign
+convention if $\alpha<0$.
+For $\tau$, take $a=2$, no exceptional primes, and
+$G_p(v)=v+1\le2^v$. The displayed Lambert identity follows by
+absolutely convergent geometric summation.
+\end{proof}
+
+For $g\in\mathcal M_a^*$ the Parry word frequencies satisfy the rate
+of Theorem~\ref{thm:rate} up to a factor $(\log\nu)^{1/3}$
+(Theorem~\ref{thm:rate-pisot}). Its proof compares digits with torus
+itineraries directly, without Lemma~\ref{lem:mme}.
+
+\paragraph{Necessity of the active-prime condition.}\label{par:active-prime-sharpness}
+Retain the local conditions defining $\mathcal M^\sharp$ but suppose
+$\sum_{p\in\mathcal P_0}1/p<\infty$. Then the conclusions of
+Theorems~\ref{thm:I}, \ref{thm:J}, and
+Corollary~\ref{cor:pisot-lambert} fail. Thus divergence is necessary in every base considered here, and is
+the exact normality threshold for nonintegral Pisot bases, as in
+Theorem~\ref{thm:addpisot}. This is not an individual converse to
+the zero-block bound of Theorem~\ref{thm:zero}.
+
+The proof uses periodic coefficient approximations and is given in
+Appendix~\ref{app:active-prime-converse}.
+
+\subsection{Additive coefficients in every Pisot base}\label{ssec:addpisot}
+
+\begin{theorem}\label{thm:addpisot}
+Let $\beta>1$ be a Pisot number of degree $q$, and let $f$ be an
+integer-valued additive function with $|f(p^a)|\le Ca$ for every prime
+$p$ and $a\ge1$. Put $\alpha=\sum_{n\ge1}f(n)\beta^{-n}$. The following
+are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\sum_{p:f(p)\ne0}1/p=\infty$;
+\item $(\beta^m\alpha,\ldots,\beta^{m+q-1}\alpha)_{m\ge0}$ is uniformly
+distributed modulo $\Z^q$;
+\item the full greedy base-$\beta$ expansion of $\alpha$ is generic for the
+Parry measure.
+\end{enumerate}
+Under these conditions $\alpha\notin\mathbb Q(\beta)$.
+In particular, for any set of primes $\mathcal A$ the number
+$\sum_{p\in\mathcal A}(\beta^p-1)^{-1}$ is normal in base $\beta$ exactly
+when $\sum_{p\in\mathcal A}1/p$ diverges.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Prime-power increments are periodic in mean and do not change Haar
+genericity. If the reciprocal sum converges, they approximate the whole
+orbit and exclude normality. If it diverges, retain primes with one
+fixed nonzero value of $f(p)$, scale by their reciprocal sum, and use
+separated Poisson pivots in the common entropy frame.
+Appendix~\ref{app:additive-pisot} gives the complete argument, including
+arbitrarily slow divergence and the exclusion of $\mathbb Q(\beta)$.
+\end{proof}
+
+\subsection{Thin perturbations and periodic factors}\label{ssec:thin}
+
+The additive criterion is stable under two changes of the coefficients
+that occur in the applications: changes of the Lambert coefficients
+with convergent weighted sum, and periodic factors. Both are needed for
+the reciprocal quadratic sums in Section~\ref{ssec:quadratic-proof};
+the first also enters the remark on Erd\H{o}s Problem~257 in
+Section~\ref{ssec:erdos257}.
+
+Call an integer sequence $(c_a)_{a\ge1}$ \emph{thin} if
+$\sum_a|c_a|/a<\infty$, and put
+\[
+ e(n)=\sum_{a\mid n}c_a,\qquad
+ \eta_H=\sum_{a>H}\frac{|c_a|}{a}.
+\]
+A set $C\subset\mathbb N$ is thin if $\ind_C$ is.
+
+\begin{corollary}[Thin perturbations]\label{cor:thin}
+Let $\beta$ and $f$ be as in Theorem~\ref{thm:addpisot}, and let
+$(c_a)$ be thin. Then $\sum_{n\ge1}(f(n)+e(n))\beta^{-n}$ is normal in
+base $\beta$ if and only if $\sum_{p:f(p)\ne0}1/p=\infty$, and in that
+case it does not lie in $\mathbb Q(\beta)$.
+In particular, if $\mathcal A$ is a set of primes and
+$A\subset\mathbb N$ is such that $A\triangle\mathcal A$ is thin, then
+$\sum_{a\in A}(\beta^a-1)^{-1}$ is normal in base $\beta$ exactly when
+$\sum_{p\in\mathcal A}1/p$ diverges.
+\end{corollary}
+
+\begin{proof}
+The truncations $e_Q(n)=\sum_{a\mid n,\,a\le Q}c_a$ are integer-valued
+and periodic, and
+$X^{-1}\sum_{n\le X}|e(n)-e_Q(n)|\le\eta_Q\to0$.
+Lemma~\ref{transfer:periodic-approximation}, in the torus of the proof
+of Theorem~\ref{thm:addpisot}, shows that the orbit of $x_f+x_e$ is
+Haar-generic if and only if that of $x_f$ is; no additivity of $f+e$
+is required. Theorem~\ref{thm:addpisot} therefore gives the asserted
+normality criterion, and its trace argument applies unchanged to
+$\alpha=\sum_{n\ge1}(f(n)+e(n))\beta^{-n}$ and gives
+$\alpha\notin\mathbb Q(\beta)$ in the normal case.
+For the second assertion take $f(n)=\#\{p\in\mathcal A:p\mid n\}$ and
+$c_a=\ind_A(a)-\ind_{\mathcal A}(a)$.
+\end{proof}
+
+For example, the primes together with the squares give normal numbers
+in every Pisot base, since $\sum_{m\ge1}m^{-2}<\infty$.
+Theorem~\ref{thm:pisot-large-divisors} extends this transfer to vanishing
+fractional moments of the absolute divisor tails and decides membership
+in the base field in the nonnormal case.
+More generally, Lemma~\ref{transfer:periodic-approximation} shows that
+adding $\sum_{n\ge1}e(n)\beta^{-n}$ with thin $(c_a)$ preserves
+normality and its failure in every Pisot base, integers included.
+Theorems~\ref{thm:main-multiplicative}, \ref{thm:main-pisot}
+and~\ref{thm:fields} therefore decide normality also after such a
+change of the coefficients; digit frequencies, and the bound in
+Theorem~\ref{thm:main-multiplicative}(ii), may change.
+
+Periodic factors arise when a Lambert series carries alternating signs
+or is restricted to a residue class of exponents.
+
+\begin{theorem}[Periodic factors]\label{thm:addpisot-twist}
+Let $\beta$ and $f$ be as in Theorem~\ref{thm:addpisot}, let $(c_a)$
+be thin with $e(n)=\sum_{a\mid n}c_a$, and let $\chi,\pi:\Z\to\Z$ be
+periodic with a common period $k_0$. Suppose that $\chi(r)\ne0$
+whenever $\gcd(r,k_0)=1$, and put
+\[
+ \alpha=\sum_{n\ge1}\bigl(\chi(n)f(n)+e(n)+\pi(n)\bigr)\beta^{-n}.
+\]
+Then conditions \textup{(i)}--\textup{(iii)} of
+Theorem~\ref{thm:addpisot} are equivalent for this $\alpha$, and
+under them $\alpha\notin\mathbb Q(\beta)$. If \textup{(i)} fails,
+then \textup{(ii)} fails for every periodic $\chi$.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Periodic approximation removes the thin part and the periodic summand,
+as in Corollary~\ref{cor:thin}. For sufficiency the proof of
+Theorem~\ref{thm:addpisot} runs with the coefficient $\chi F$, where
+$F(n)=\sum_{p\mid n}f(p)$. The residue of the read position modulo
+$k_0$ becomes part of the remainder, at a cost of $\log_2k_0$ bits.
+At an unshared pivot the argument of $\chi$ has no prime factor at
+most $D$, so the factor is a nonzero bounded integer there and only
+rescales the retained Poisson count. Appendix~\ref{app:addpisot-twist}
+gives the details.
+\end{proof}

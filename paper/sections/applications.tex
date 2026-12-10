@@ -1,0 +1,843 @@
+\section{Applications}\label{sec:applications}
+Each application identifies a coefficient function and then applies a
+main theorem. Theorem~\ref{thm:main-multiplicative}, with
+Theorem~\ref{thm:main-pisot} in Pisot bases, classifies the
+Lambert-type series of the first three subsections and the ideal
+series; the binary law of Theorem~\ref{thm:main-binary} enters
+Erd\H{o}s Problem~257 (Section~\ref{ssec:erdos257}); and
+Theorem~\ref{thm:main-pisot} decides the reciprocal sums of quadratic
+recurrences (Section~\ref{ssec:quadratic-proof}).
+The signed and active-prime examples use the
+class $\mathcal M_a^*$ of Section~\ref{sec:frame}; the local factors
+needed in each case are given explicitly.
+
+\subsection{\texorpdfstring{The Lambert series $E(B)$}{The Lambert series E(B)}}
+\begin{corollary}\label{cor:EB}
+For every integer $B\ge2$, the number
+\[
+ E(B)=\sum_{n\ge1}\frac1{B^n-1}
+\]
+is normal in base $B$ exactly when $B$ is not a power of $2$.
+The same classification holds for
+$\sum_n2^{\omega(n)}B^{-n}$ and $\sum_n2^{\Omega(n)}B^{-n}$.
+More generally, for every integer $k\ge2$, $\sum_nd_k(n)B^{-n}$ is
+normal exactly when $k$ and
+$B$ are multiplicatively independent, and
+$\sum_n\tau(n^2)B^{-n}$ exactly when $B$ is not a power of $3$.
+\end{corollary}
+
+\begin{proof}
+The identities in \eqref{intro:lambert} follow by absolute geometric
+summation. The local factors are $v+1$ for $\tau$, $2$ for
+$2^\omega$ at $v\ge1$, $2^v$ for $2^\Omega$,
+$\binom{v+k-1}{k-1}$ for $d_k$, and $2v+1$ for $\tau(n^2)$.
+They belong to $\mathcal M_2$, $\mathcal M_2$, $\mathcal M_2$,
+$\mathcal M_k$ and $\mathcal M_3$, respectively.
+Apply Theorem~\ref{thm:main-multiplicative}.
+\end{proof}
+
+For the set $A_k$ of squarefree integers with exactly $k\ge1$ prime
+factors,
+\[
+ \sum_{m\in A_k}\frac1{B^m-1}
+ =\sum_{n\ge1}\binom{\omega(n)}{k}B^{-n}.
+\]
+Thus Theorem~\ref{thm:main-profile} gives normality in every integer base $B$.
+For all squarefree indices together the coefficient is $2^{\omega(n)}$;
+its binary case has the nonuniform natural digit law of
+Corollary~\ref{cor:bindigits}.
+
+\subsection{\texorpdfstring{The $q$-analogue of $\log 2$}{The q-analogue of log 2}}
+For real $q$ with $|q|>1$ use the normalization
+\[
+ \mathcal L_q(1+z)=\sum_{n\ge1}\frac{(-1)^{n-1}z^n}{q^n-1}
+ \qquad(|z|<|q|).
+\]
+Absolute geometric summation gives
+\begin{equation}\label{qlog:identities}
+ \mathcal L_q(1+z)=\sum_{n\ge1}\frac{z}{q^n+z},\qquad
+ \mathcal L_q(2)=\sum_{n\ge1}\frac1{q^n+1}
+ =E(q)-2E(q^2),
+\end{equation}
+where $E(q)=\sum_{n\ge1}(q^n-1)^{-1}$. Here $q$ is the base, so the
+parameter of the $q$-zeta values in \cite{KRZ06} is $1/q$.
+Irrationality and approximation properties of these $q$-logarithms
+have been studied in \cite{Bor91,MVZ06,Z16}.
+
+\begin{corollary}\label{cor:qlog-dichotomy}
+Let $B\ge2$ be an integer and let $q=B$ or $q=-B$.
+Then $\mathcal L_q(2)$ is normal in the positive base $B$ if and only
+if $B$ is not a power of $2$.
+\end{corollary}
+
+\begin{proof}
+For $n=2^vm$ with $m$ odd, the coefficient of $q^{-n}$ is
+$\sum_{d\mid n}(-1)^{d-1}=(1-v)\tau(m)$.
+For $q=B$ this belongs to $\mathcal M_2^*$: outside the exceptional
+prime $2$ use $G_p(v)=v+1$, and at $2$ use $H_2(v)=1-v$.
+For $q=-B$ only $H_2(0)$ changes, from $1$ to $-1$.
+In both cases $H_2(0)\ne0$ and $|H_2(v)|\le2^v$.
+Theorem~\ref{thm:I} gives the independent case. The signed
+form of Theorem~\ref{thm:zero} gives the resonant case for
+$B\ge3$. For $B=2$, all primes outside the exceptional prime
+$2$ are active and Theorem~\ref{thm:res-general} applies,
+with the same local factors; this last branch uses the
+two-point estimate.
+\end{proof}
+
+\begin{remark}\label{rem:signed-lambert-combinations}
+For an integer $B\ge2$ and $q=\pm B$, the same dichotomy holds for
+every nontrivial rational linear combination of $E(q)$ and $\mathcal L_q(2)$, for
+$\mathcal L_q(1\pm q^{-r})$ with integer $r\ge0$, and for
+$\sum_{n\ge1}\operatorname{csch}(n\log B)$.
+To prove the first assertion, clear denominators and write the
+integer coefficients as $c_1,c_2$. At $n=2^vm$, $m$ odd, the
+coefficient of $B^{-n}$ in the entire combination for $q=B$ is
+\[
+ \bigl((c_1+c_2)+(c_1-c_2)v\bigr)\tau(m).
+\]
+For $q=-B$, only the value at $v=0$ changes sign.
+If $c_1+c_2\ne0$, these are the exceptional local factors at two
+of a coefficient in $\mathcal M_2^*$; at the other primes the
+factor is $v+1$. Theorems~\ref{thm:I}, \ref{thm:zero} and
+\ref{thm:res-general} give the independent, resonant $B\ge3$,
+and binary cases, respectively.
+If $c_1+c_2=0$, \eqref{qlog:identities} reduces the combination
+to $2c_1E(q^2)=2c_1E(B^2)$.
+Lemma~\ref{lem:normal-transfers} transfers its classification
+between bases $B^2$ and $B$ and removes the rational multiplier.
+The remaining assertions follow from the exact identities
+\[
+ \begin{split}
+ \mathcal L_q(1-q^{-r})
+   &=-E(q)+\sum_{j=1}^r(q^j-1)^{-1},\\
+ \mathcal L_q(1+q^{-r})
+   &=\mathcal L_q(2)-\sum_{j=1}^r(q^j+1)^{-1},\\
+ \sum_{n\ge1}\operatorname{csch}(n\log B)
+   &=E(B)+\mathcal L_B(2).
+ \end{split}
+\]
+The finite corrections are rational, so the same transfer lemma
+applies. These arguments use the coefficients of each entire
+combination. The binary value $\mathcal L_2(2)$ has the signed
+natural digit law of Corollary~\ref{cor:res-plus-lambert}; we do not prove a rate of convergence.
+\end{remark}
+
+\subsection{Support filters in base two}
+
+Here $\mu_{\rm Mob}$ is the M\"obius function and $\phi_{\rm E}$ is
+Euler's totient function.
+
+\begin{corollary}[Support filters in base two]\label{cor:binary-support}
+Each of the following numbers is not normal in base $2$:
+\[
+ \sum_{n\ge1}\mu_{\rm Mob}^2(n)\tau(n)2^{-n},\qquad
+ \sum_{\substack{n\ge1\\n\text{ odd}}}\tau(n)2^{-n},\qquad
+ \sum_{\substack{n\ge1\\3\nmid n}}\tau(n)2^{-n}.
+\]
+More generally, the same holds for
+$\sum_{(n,q)=1}\tau(n)2^{-n}$ whenever $\phi_{\rm E}(q)/q<\log2$.
+\end{corollary}
+
+\begin{proof}
+For the first sequence use $G_p(1)=2$ and $G_p(v)=0$ for $v\ge2$.
+Its support density is
+$\prod_p(1-p^{-2})\le(1-2^{-2})(1-3^{-2})=2/3<\log2$.
+The last strict inequality follows, for example, by integrating the
+strictly convex function $1/x$ on $[1,2]$ and comparing with its value
+at the midpoint. Thus no evaluation of the infinite product is needed.
+For the filter $(n,q)=1$ take $S_0=\{p:p\mid q\}$,
+$H_p(0)=1$ and $H_p(v)=0$ for $v\ge1$; outside $S_0$ use
+$G_p(v)=v+1$. Its support density is
+$\prod_{p\mid q}(1-1/p)=\phi_{\rm E}(q)/q$. The cases $q=2$ and $q=3$
+have densities $1/2$ and $2/3$. Apply Theorem~\ref{thm:zero} with
+$a=B=2$ and a sufficiently small positive $\epsilon$.
+\end{proof}
+
+The first coefficient sequence in Corollary~\ref{cor:binary-support}
+differs from that of the Lambert series over squarefree \emph{indices}:
+\[
+ \sum_{m\ge1}\frac{\mu_{\rm Mob}^2(m)}{B^m-1}
+ =\sum_{n\ge1}2^{\omega(n)}B^{-n}.
+\]
+The latter coefficients are nonzero for every $n$ and have support
+density $1$.
+
+
+\subsection{\texorpdfstring{Thin Lambert series and Erd\H{o}s Problem~257}{Thin Lambert series and Erdos Problem 257}}\label{ssec:erdos257}
+Erd\H{o}s Problem~257 asks whether
+$X_A=\sum_{a\in A}(2^a-1)^{-1}$ is irrational for every infinite
+$A\subset\mathbb N$. Through the binary law of
+Corollary~\ref{cor:bindigits}, Theorem~\ref{thm:main-binary} gives a
+necessary condition for rationality on the complement of $A$
+(Remark~\ref{rem:erdos257}). The tool is a description of the
+Lambert series with thin coefficients in the sense of
+Section~\ref{ssec:thin}. For an integer base $B\ge2$ the associated
+series is
+$\sum_{n\ge1}e(n)B^{-n}=\sum_{a\ge1}c_a(B^a-1)^{-1}$.
+Proposition~\ref{prop:badic}(ii) and Corollary~\ref{cor:cothin}
+together give the statement \eqref{eq:erdos257-both} on Problem~257.
+Corollary~\ref{cor:thin} and Proposition~\ref{prop:badic} do not use
+the two-point estimate;
+Corollary~\ref{cor:cothin} uses it through
+Corollary~\ref{cor:bindigits}.
+
+A thin series alone is never normal (Corollary~\ref{cor:thin} with
+$f=0$). The next statement shows that it is not well approximable by
+$B$-adic rationals unless it is an integer, and that it is irrational
+unless only finitely many coefficients are nonzero.
+Write $\|\cdot\|$ for the distance to the nearest integer.
+
+\begin{proposition}[Thin series]\label{prop:badic}
+Let $B\ge2$ be an integer, let $(c_a)$ be thin, and put
+$x=\sum_{a\ge1}c_a(B^a-1)^{-1}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $x$ is not an integer, then for every $\eta>0$ and all
+sufficiently large integers $h\ge1$,
+\[
+ |x-pB^{-h}|>B^{-(1+\eta)h}\qquad(p\in\Z).
+\]
+In particular $x$ is not a $B$-adic rational, and if $x$ is rational
+then its reduced denominator is coprime to $B$.
+\item If $c_a\ne0$ for infinitely many $a$, then $x$ is irrational.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof idea]
+Multiplication by $B^N-1$ leaves a displacement whose mean over
+multiples of $\lcm(1,\ldots,k)$ is at most $\eta_k+o(1)$.
+This gives (i), as shown in Appendix~\ref{app:thin}; (ii) is the
+case $\beta=B$, $\alpha=1$ of Theorem~\ref{thm:pisot-large-divisors}
+below.
+\end{proof}
+
+The \emph{$B$-adic approximation exponent} of a real number $x$ is the
+supremum of all $\mu$ such that $|x-pB^{-h}|<B^{-\mu h}$ has a solution
+$p\in\Z$ for infinitely many integers $h\ge1$. Taking
+$p=\lfloor B^hx\rfloor$ shows that it is at least one, and
+Proposition~\ref{prop:badic}(i) says that it equals one for the numbers
+$x$ considered there.
+Equivalently, under the hypotheses of Proposition~\ref{prop:badic}(i), a
+block of zeros, or of digits $B-1$, in the base-$B$ expansion of $|x|$
+that begins at the $h$-th digit after the radix point has length $o(h)$
+as $h\to\infty$.
+
+Put \(g_R(n)=\sum_{a\mid n,\,a>R}|c_a|\). Thin coefficients have
+\(X^{-1}\sum_{n\le X}g_R(n)\le\sum_{a>R}|c_a|/a\).
+It suffices to control a positive fractional moment of this tail.
+
+\begin{theorem}[Rare large divisors]\label{thm:pisot-large-divisors}
+Let \(\beta>1\) be a Pisot number, let \(c_a\in\Z\), and suppose that
+for some \(0<\alpha\le1\)
+\begin{equation}\label{eq:pisot-large-moment}
+ t_R=\sup_{X\ge1}X^{-1}\sum_{n\le X}g_R(n)^\alpha
+ \longrightarrow0 .
+\end{equation}
+Then \(x=\sum_a c_a/(\beta^a-1)\) belongs to \(\mathbb Q(\beta)\)
+if and only if \(c\) has finite support. Its expansion is not normal
+in base \(\beta\).
+The same assertions hold for
+\(\sum_{n\ge1}\chi(n)(\sum_{a\mid n}c_a)\beta^{-n}\)
+if \(\chi\) is integer-valued of period \(d\), is nonzero on the units
+modulo \(d\), and every index in the support of \(c\) is coprime to \(d\).
+\end{theorem}
+
+\begin{proof}[Proof idea]
+A value in the base field makes the trace of the past and the real
+tail satisfy an integral relation. Both sides of the observation
+time matter. We first change one prime-power divisibility condition,
+keeping a window on either side fixed. The relation then forces every
+prime power in a support index \(a\) to be \(O(\log(2a))\).
+On such a sparse support a second comparison isolates one coefficient.
+Reading it a few places before it occurs puts it strictly between
+two consecutive integers. The details are in
+Appendix~\ref{ssec:pisot-divisor-proof}.
+\end{proof}
+
+For \(c=\ind_A\), \(A\) infinite, there is also a one-sided conclusion
+in an integer base \(B\): for every \(\varepsilon>0\) there are
+infinitely many \(N\ge1\) with \(B^N x\in x+(0,\varepsilon)+\Z\).
+Equivalently, every initial digit block of $x$ recurs infinitely often
+with a larger continuation. For signed coefficients satisfying
+\eqref{eq:pisot-large-moment},
+the integer-base approximation bound of Proposition~\ref{prop:badic}(i)
+also holds. Under \eqref{eq:pisot-large-moment} addition of the Lambert series
+preserves the normality criterion of Corollary~\ref{cor:thin}, by
+the same periodic approximations.
+
+\begin{corollary}[Shifted prime indices]\label{cor:pisot-prime-shifts}
+For every integer \(s\) and every Pisot number \(\beta>1\),
+\[
+ \sum_{p+s\ge1}\frac1{\beta^{p+s}-1}\notin\mathbb Q(\beta),
+ \qquad
+ \sum_{p+s\ge1}\frac1{F_{p+s}}\notin\mathbb Q(\sqrt5),
+\]
+where \(p\) runs over primes and \(F_n\) denotes the Fibonacci numbers.
+The first sum is normal in base \(\beta\) exactly when \(s=0\).
+The second is normal in the golden base exactly when \(s=0\).
+\end{corollary}
+
+\begin{proof}
+At \(s=0\) use Theorem~\ref{thm:addpisot} and
+Corollary~\ref{cor:prime-index}. For \(s\ne0\) the large-divisor
+estimate of Lemmas~\ref{lem:ew} and~\ref{lem:shifted-omega}, followed
+by Lemma~\ref{lem:rate-to-moment}, gives \eqref{eq:pisot-large-moment}
+with every $0<\alpha<1/384$ for the shifted primes and all their subsets. This proves the first assertion. The same proof applies to every infinite subset
+of a finite union of positive integer multiples of the shifted indices
+when \(s\ne0\): a divisor \(k(p+s)>y\) supplies a divisor \(p+s>y/k\).
+
+For Fibonacci sums the more general conclusion proved at the end of
+Appendix~\ref{ssec:pisot-divisor-proof} is useful. Every infinite set
+\(A\) satisfying \eqref{eq:pisot-large-moment} for \(\ind_A\) gives
+an irrational sum, nonnormal in the golden base. It belongs to
+\(\mathbb Q(\sqrt5)\) exactly when its odd part is finite and its
+even part \(E\) satisfies \(|E\triangle 2E|<\infty\).
+Omit the possible term for \(p=2\). For even \(s\) there are infinitely
+many odd indices. For odd \(s\) the even part has \(\gg X/\log X\)
+elements up to \(X\), whereas \(|E\triangle2E|<\infty\) permits only
+finitely many doubling chains and \(O(\log X)\) elements. This gives
+the second assertion.
+\end{proof}
+
+Theorem~\ref{thm:pisot-large-divisors} completes Corollary~\ref{cor:thin}
+in every Pisot base. If $f$ is as there and $\sum_{p:f(p)\ne0}1/p<\infty$,
+write $f=1*c'$ with $c'_{p^j}=f(p^j)-f(p^{j-1})$ and $c'_a=0$
+away from prime powers. Then $c'$ is thin: $c'_p=f(p)$ and
+$|c'_{p^j}|\le2Cj$. Thus, for any integer sequence $c$ satisfying
+\eqref{eq:pisot-large-moment}, the perturbed series belongs to
+$\mathbb Q(\beta)$ exactly when $c+c'$ has finite support.
+Subadditivity proves the moment condition for $c+c'$; if needed,
+use $g^\alpha\le g$ for nonnegative integers $g$ to lower the exponent
+for $c'$.
+
+\begin{corollary}[Thin complements]\label{cor:cothin}
+Let $(c_a)$ be thin and $x=\sum_{a\ge1}c_a(2^a-1)^{-1}$. Then
+$E(2)+x$ and $Q_2+x$ are irrational. In particular
+$\sum_{n\notin C}(2^n-1)^{-1}$ is irrational for every thin set $C$.
+\end{corollary}
+
+\begin{proof}
+The idea is that a rational value would make the orbit of the
+perturbed number almost periodic in mean, while the binary law of
+Theorem~\ref{thm:main-binary} is mixing and atomless.
+Recall $Q_2=\sum_{a\ge1}\mu_{\rm Mob}(a)^2(2^a-1)^{-1}$, by
+$2^{\omega(n)}=\sum_{a\mid n}\mu_{\rm Mob}(a)^2$.
+Let $\alpha\in\{E(2),Q_2\}$ and let $\mu$ be the corresponding law in
+Corollary~\ref{cor:bindigits}. Let $Ty=2y$ on $\mathbb R/\Z$. Since
+the $S_j$ are integers,
+$T\{\sum_{j\ge1}S_j2^{-j}\}=\{\sum_{j\ge1}S_{j+1}2^{-j}\}$. Thus $\mu$
+is $T$-invariant and $(T,\mu)$ is a factor of the Bernoulli shift of
+the independent identically distributed sequence $(S_j)$; in
+particular it is mixing. Put
+$\kappa_s=\int\|T^sy-y\|\,d\mu(y)$. Approximating $\|y'-y\|$ uniformly
+by finite sums of products, mixing gives
+\[
+ \lim_{s\to\infty}\kappa_s
+ =\iint\|y'-y\|\,d\mu(y)\,d\mu(y')=:\kappa>0,
+\]
+because $\mu$ is atomless. In both binary specializations
+$\mathsf t'=1$, and $y\mapsto\|(2^s-1)y\|$ is continuous on the circle.
+By Theorem~\ref{thm:res-digits}(i), for every fixed $s$,
+\begin{equation}\label{eq:cothin-limit}
+ \frac1Y\sum_{Y<m\le2Y}\|2^{m+s}\alpha-2^m\alpha\|\longrightarrow\kappa_s
+ \qquad(Y\to\infty\text{ through all real scales}).
+\end{equation}
+Suppose that $\alpha+x=r\in\mathbb Q$. Fix $H$ and split $x=x'+x''$
+with $x'=\sum_{a\le H}c_a(2^a-1)^{-1}\in\mathbb Q$. The sequence
+$2^m(r-x')$ modulo one is periodic for $m\ge m_0$, with some period
+$q$. Hence, for $q\mid s$ and $m\ge m_0$,
+\[
+ \|2^{m+s}\alpha-2^m\alpha\|\le\|2^{m+s}x''\|+\|2^mx''\|.
+\]
+Now $2^mx''\equiv\sum_{i\ge1}2^{-i}e_{>H}(m+i)$ modulo one, where
+$e_{>H}(n)=\sum_{a\mid n,\,a>H}c_a$ satisfies
+$\sum_{n\le Z}|e_{>H}(n)|\le Z\eta_H$. Therefore
+$\sum_{m\le Z}\|2^mx''\|\le(Z+2)\eta_H$, and the sum in
+\eqref{eq:cothin-limit} is at most $(4Y+s+4)\eta_H$ for
+$Y\ge m_0$. Consequently $\kappa_s\le4\eta_H$ whenever $q\mid s$.
+Letting $s\to\infty$ through multiples of $q$ gives
+$\kappa\le4\eta_H$, and $H\to\infty$ gives $\kappa=0$, a
+contradiction. For the last assertion take $\alpha=E(2)$ and
+$c=-\ind_C$.
+\end{proof}
+
+\begin{remark}[Entropy]\label{rem:bindigits-entropy}
+Let $\alpha$, $\mu$ and $T$ be as in the proof of Corollary~\ref{cor:cothin}.
+In this remark entropy uses natural logarithms. Every binary word has
+frequency equal to its $\mu$-probability (Corollary~\ref{cor:bindigits}),
+so $\alpha$ is generic for $\mu$. The cylinder bound
+$\mu(I_w)\le q^{|w|}$, $q=(1+e^{-2})/2<1$, in the proof of that
+corollary gives $h(\mu)\ge-\log q>0$, whereas
+$h(\mu)\le-p_0\log p_0-(1-p_0)\log(1-p_0)<\log2$ because $p_0\ne1/2$.
+For thin $(c_a)$ and an integer base $B\ge2$, adding
+$x=\sum_ac_a(B^a-1)^{-1}$ preserves normality in base $B$
+(Lemma~\ref{transfer:periodic-approximation}). Thus Rauzy's theorem
+\cite[Theorem~(ii) and Lemma~2]{Rau76} makes $x$ completely deterministic
+in that base: every empirical limit measure has entropy zero.
+Addition of such a number preserves both lower and upper entropy
+\cite[Proposition~4.9]{BD25}. Taking $B=2$, every binary empirical limit
+measure for $\alpha+x$ therefore has entropy $h(\mu)>0$, giving the
+irrationality in Corollary~\ref{cor:cothin} once more; reflection does
+not change these entropies. Since $\mu$ is $T$-invariant and ergodic,
+Host's theorem \cite{Host95,Hoch22} implies that $\mu$-almost every
+number is normal in base three. These results decide neither the
+base-three normality nor the transcendence of $E(2)$.
+The usual Borel normality conjecture that every irrational algebraic
+number is normal in every integer base \cite[p.~547]{AB07} would imply the latter,
+since $E(2)$ is irrational and not simply normal in base two.
+\end{remark}
+
+\begin{remark}[Problem~257]\label{rem:erdos257}
+For $X_A=\sum_{a\in A}(2^a-1)^{-1}$, Proposition~\ref{prop:badic}(ii)
+and Corollary~\ref{cor:cothin} give
+\begin{equation}\label{eq:erdos257-both}
+ \text{if $A$ is infinite and $X_A\in\mathbb Q$, then}\qquad
+ \sum_{a\in A}\frac1a=\infty
+ \quad\text{and}\quad
+ \sum_{n\notin A}\frac1n=\infty .
+\end{equation}
+The first half holds in every integer base and does not use the
+two-point estimate. It was stated by Erd\H{o}s~\cite[p.~222]{E68}, who
+proved it for pairwise coprime $A$; Cook gives a complete proof
+\cite[Theorem~A.1]{Cook26}, also by averaging over multiples of a modulus. Again in every integer base and without
+the two-point estimate, the sum in the first half may be restricted
+to the elements of $A$ that are not prime: if that sum converges,
+then $A$ differs from the set of its primes by a thin set, and $X_A$
+is normal by Corollary~\ref{cor:thin} if $\sum_{p\in A}1/p$ diverges
+and irrational by Proposition~\ref{prop:badic}(ii) otherwise, $A$
+then being thin. In particular $X_A$ is irrational for every infinite
+pairwise coprime $A$, and more generally for every infinite $A$ such
+that each prime $p$ divides at most $K_p$ elements of $A$ with
+$\sum_pK_p/p^2<\infty$,
+for instance with $K_p$ bounded or $K_p\le p/\log p$. Indeed, a
+nonprime element of $A$ other than $1$ is divisible by its least
+prime factor $p$ and is at least $p^2$, so the nonprime elements
+contribute at most $1+\sum_pK_p/p^2$. For pairwise coprime $A$,
+Erd\H{o}s's case is the one with $\sum_{a\in A}1/a<\infty$.
+The second half uses the two-point estimate. Duverney and Tachiya~\cite[Corollary~1.2 and Example~1.1]{DT19} had
+shown that the sums over the nonsquares and over the squarefree
+numbers are irrational. By Corollary~\ref{cor:thin}, $X_A$ is
+moreover normal whenever $A$ differs by a thin set from a set of
+primes with divergent reciprocal sum.
+It is not normal in base two whenever $A$ differs by a thin set from
+$\mathbb N$ or from the squarefree numbers, for instance for the
+nonsquares: then $X_A$ differs from $E(2)$ or $Q_2$ by a thin Lambert
+series, and adding one preserves normality in both directions
+(Lemma~\ref{transfer:periodic-approximation}).
+Applied to $c=\ind_A-\ind_{A'}$, Proposition~\ref{prop:badic}(ii)
+shows that $X_A-X_{A'}$ is irrational whenever $A\triangle A'$ is
+infinite and thin, so at most one of $X_A$ and $X_{A'}$ is rational;
+the same holds with $2$ replaced by any integer $B\ge2$.
+Thinness cannot be dropped in Proposition~\ref{prop:badic}:
+$\sum_{j\ge1}\mu_{\rm Mob}(j)(2^{aj}-1)^{-1}=2^{-a}$ for every $a\ge1$, and
+$\sum_{a\ge1}\phi_{\rm E}(a)(2^a-1)^{-1}=\sum_{n\ge1}n2^{-n}=2$.
+Theorem~\ref{thm:pisot-large-divisors} allows divergent reciprocal sums
+when large divisor tails have a vanishing positive moment. In particular,
+$X_{\mathcal P-1}$ is irrational and nonnormal, whereas
+$\sum_{a\in\mathcal P\cup(\mathcal P-1)}(\beta^a-1)^{-1}$ is normal
+in every Pisot base: the added set $(\mathcal P-1)\setminus\mathcal P$
+satisfies the moment condition, and the periodic approximation transfer
+preserves the prime-series criterion. Here $\mathcal P$ denotes the primes.
+For $\mathcal P-1$, the large-divisor bound originates in
+\cite[Theorem~2]{EW80}; the complete sieve argument below covers every
+fixed nonzero shift. Problem~257 itself remains open.
+\end{remark}
+
+\begin{remark}[The set of values]\label{rem:erdos257-values}
+For $\beta>1$ put
+$\mathcal V_\beta=\{\sum_{a\in A}(\beta^a-1)^{-1}:A\subseteq\mathbb N\}$,
+including finite and empty $A$, and write
+$w_n=(\beta^n-1)^{-1}$, $R_n=\sum_{m>n}w_m$ and
+$E(\beta)=\sum_{n\ge1}w_n$. The identity
+\[
+ w_n-R_n=\sum_{k\ge1}\frac{\beta^k-2}{\beta^k-1}\,\beta^{-nk}
+\]
+gives the following description. For $\beta\ge2$ every value has a
+unique representing set $A$, and $\mathcal V_\beta$ is a Cantor set;
+for integer bases this is already observed in
+\cite[Remark~4.1]{KT25}, and the same strict-tail argument applies here.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $\beta>2$, then $\mathcal V_\beta$ is null and has Hausdorff
+dimension $\log2/\log\beta$. Indeed, it is the decreasing intersection
+of the $2^n$ disjoint intervals $[s,s+R_n]$, where
+$s=\sum_{m\le n,\,m\in A}w_m$. Their lengths are $O_\beta(\beta^{-n})$
+and their mutual distances are at least
+$\frac{\beta-2}{\beta-1}\beta^{-n}$. The intervals give the upper
+dimension bound; assigning each mass $2^{-n}$ gives the lower bound.
+\item If $\beta=2$, then $w_n-R_n\asymp4^{-n}$, but
+$\lambda(\mathcal V_2)=\lim_n2^nR_n=1$, where $\lambda$ is Lebesgue
+measure. Thus the nowhere dense set has positive measure.
+\item If $1<\beta<2$, then $w_n/R_n\to\beta-1<1$, so $w_n\le R_n$
+for $n\ge n_0$. Every $t\in(0,R_{n_0-1}]$ has a representation by
+an infinite $A\subseteq\{n_0,n_0+1,\ldots\}$. Namely, take $w_n$
+exactly when the current remainder exceeds $R_n$. This keeps the
+remainder in $(0,R_n]$; since $R_n\to0$, infinitely many terms are
+taken and their sum is $t$. This is the interval criterion of
+Kakeya~\cite[p.~251]{Kakeya14}; see also \cite[Remark~3.1]{KT25}.
+In particular, every rational in this interval is an infinite subsum.
+The same holds throughout $(0,\sum_{n\ge1}1/F_n]$ for Fibonacci
+subsums, since
+\[
+ \sum_{m>n}\frac1{F_m}\ge
+ \frac1{F_{n+1}}+\frac1{F_{n+2}}+\frac1{F_{n+3}}
+ \ge\frac{31}{30F_n}>\frac1{F_n}\qquad(n\ge1).
+\]
+Here $F_{n+1}\le2F_n$, $F_{n+2}\le3F_n$ and $F_{n+3}\le5F_n$.
+Thus an irrationality statement for arbitrary infinite Fibonacci
+subsums needs a restriction on the indices, as in Problem~267.
+\end{enumerate}
+The analogue of Problem~257 therefore fails for $1<\beta<2$.
+For $\beta\ge2$, neither measure nor dimension decides whether an
+infinite subsum can be rational. For fixed $n$, equidistribution of
+reduced fractions with denominator at most $Q$ gives the limiting
+proportion $2^nR_n/E(\beta)$ in the level-$n$ interval union, relative
+to all such fractions in $[0,E(\beta)]$. Letting $n\to\infty$
+after $Q\to\infty$ gives $1/E(2)$ for $\beta=2$ and $0$ for
+$\beta>2$. For the limiting set these are upper bounds, which
+exclude no individual rational value.
+\end{remark}
+
+\subsection{Lambert series over ideals}
+
+For a finite extension $K/\mathbb Q$, let $\mathcal O_K$ be its ring of
+integers and let $N\mathfrak a=[\mathcal O_K:\mathfrak a]$ be the absolute
+norm of a nonzero integral ideal. Put
+\[
+ E_K(x)=\sum_{0\ne\mathfrak a\subseteq\mathcal O_K}
+             \frac{1}{x^{N\mathfrak a}-1}\qquad(x>1).
+\]
+The unit ideal is included. These series and their divisor coefficients
+are studied in \cite{BK21,BK25}. The following classification uses the
+local ideal factors and the simple pole of the Dedekind zeta function.
+
+Let $L$ be a Galois closure of $K$, let $G=\operatorname{Gal}(L/\mathbb Q)$,
+and let $X=\operatorname{Hom}(K,L)$. Define the active prime values by
+\[
+ \mathcal V_K=\{1+\#X^\sigma:\sigma\in G,\ \#X^\sigma>0\}.
+\]
+These are exactly the values greater than one at unramified primes:
+every class of $G$ occurs as a Frobenius class
+(Appendix~\ref{app:galois-proof}).
+
+\begin{theorem}[Number fields]\label{thm:fields}
+Let $K$ be any number field.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every integer $B\ge2$, if some $v\in\mathcal V_K$ is
+multiplicatively independent of $B$, then $E_K(B)$ is normal in base $B$.
+\item For every integer $B\ge2$, if every $v\in\mathcal V_K$ is
+multiplicatively dependent on $B$,
+then $E_K(B)$ is not normal in base $B$.
+\item For every Pisot number $\beta>1$ of degree at least two, the full
+greedy expansion of $E_K(\beta)$ is generic for the Parry measure.
+\end{enumerate}
+\end{theorem}
+
+The coefficients $g_K=1*r_K$, where $r_K(n)$ counts ideals of norm $n$,
+belong to $\mathcal M^\sharp$ with the values in $\mathcal V_K$.
+Each class has a positive proportion of the active reciprocal mass,
+by the poles of finitely many Dedekind zeta functions. Theorems
+\ref{thm:I}, \ref{thm:zero} and~\ref{thm:J} give the classification
+except when $B=2$ and all active values are powers of two. In that case
+$[K:\mathbb Q]=2^m-1$; the binary proof in
+Appendix~\ref{app:fields-binary} treats the non-Galois fields, and the
+Galois cases use Corollaries~\ref{cor:galois-binary-degree-one}
+and~\ref{cor:galois-binary}. The complete proof is in
+Appendix~\ref{app:galois-proof}.
+
+\begin{corollary}[Galois Lambert series]\label{cor:galois}
+Let $K/\mathbb Q$ be finite Galois of degree $d$. In each integer
+base $B\ge2$, $E_K(B)$ is normal if and only if $B$ and $d+1$ are
+multiplicatively independent. For every nonintegral Pisot number
+$\beta>1$, the full greedy expansion of $E_K(\beta)$ is generic
+for the Parry measure.
+\end{corollary}
+
+\begin{proof}
+In the regular action of a Galois group only the identity has fixed
+points, so $\mathcal V_K=\{d+1\}$. Apply Theorem~\ref{thm:fields}.
+\end{proof}
+
+\begin{remark}[Examples]\label{rem:field-examples}
+For a non-Galois cubic the values are $1,2,4$, of respective group
+proportions $1/3,1/2,1/6$; thus $E_K(B)$ is normal precisely when
+$B$ is not a power of two. Quartic fields with Galois group
+$A_4,D_4,S_4$ have active values $\{2,5\}$, $\{3,5\}$,
+$\{2,3,5\}$ respectively, so they are normal in every integer base
+\cite[Example~8.37]{MilneANT}.
+More generally a transitive linear action on
+$\mathbb F_2^m\setminus\{0\}$ has values $2^{\dim\ker(\sigma-1)}$.
+For a number field whose faithful Galois action is such a linear
+action, the field is non-Galois exactly when its point stabilizer is
+nontrivial; regular actions give the Galois case.
+\end{remark}
+
+\begin{corollary}[Gaussian and cyclotomic examples]\label{cor:gaussian}
+For every integer $B\ge2$, the Gaussian ideal series
+\[
+ E_{\mathbb Q(i)}(B)
+ =\frac14\sum_{(m,n)\in\mathbb Z^2\setminus\{(0,0)\}}
+                  \frac1{B^{m^2+n^2}-1}
+\]
+is normal in base $B$ exactly when $B$ is not a power of $3$.
+For an odd prime $\ell$, the series $E_{\mathbb Q(\zeta_\ell)}(B)$
+is normal in base $B$ exactly when $B$ is not a power of $\ell$.
+Both families are normal in every nonintegral Pisot base at the
+corresponding argument.
+\end{corollary}
+
+\begin{proof}
+Every nonzero Gaussian ideal is principal and has four generators;
+the norm of $(m+in)$ is $m^2+n^2$
+\cite[Chapter~I, Propositions~1.2, 1.3 and~10.2, and \S6, p.~35]{Neuk}.
+This gives the lattice identity. The degrees are $2$ and $\ell-1$,
+respectively \cite[Chapter~I, Lemma~10.1]{Neuk}, so the assertions
+follow from Corollary~\ref{cor:galois}.
+\end{proof}
+
+Appendix~\ref{app:partial-ideal} also gives the digit laws of $E_K(B)$
+in the dependent bases: in base two, for quadratic fields in powers of
+three, where the split primes have density one half
+(Corollary~\ref{cor:galois-ternary}), and for the other locally pure
+resonances (Corollary~\ref{cor:galois-pure-resonance}). Theorem~\ref{thm:fields} also covers every non-Galois field.
+
+\subsection{Reciprocal quadratic recurrences}\label{ssec:quadratic-proof}
+Reciprocal sums of second-order linear recurrences are Lambert series
+in the associated quadratic Pisot base. Theorem~\ref{thm:main-pisot},
+in the form of Theorems~\ref{thm:J} and~\ref{thm:addpisot-twist},
+therefore decides their normality; the golden base with the Fibonacci
+and Lucas numbers is the leading example.
+Lambert-series identities for Fibonacci--Lucas-type sequences are
+classical; see \cite{AJ90}. Their known irrationality properties are described in
+\cite{Duv97,Tac04Report}. The following assertion concerns the full
+word frequencies in the associated Pisot base.
+
+\begin{corollary}\label{cor:quadratic-reciprocals}
+Let $k$ be an integer. Suppose either $\varepsilon=-1$ and $k\ge1$, or $\varepsilon=1$ and $k\ge3$.
+Put
+\[
+ \beta=\frac{k+\sqrt{k^2-4\varepsilon}}2,\qquad
+ \Delta=k^2-4\varepsilon.
+\]
+Define
+\[
+ U_0=0,\quad U_1=1,\qquad V_0=2,\quad V_1=k,
+ \qquad R_{n+2}=kR_{n+1}-\varepsilon R_n.
+\]
+For both permitted signs, the full greedy base-$\beta$ expansion of
+$\sum_{n\ge1}1/U_n$ is generic for the Parry measure.
+For $\varepsilon=-1$ the same holds for $\sum_{n\ge1}1/V_n$.
+In each case the consecutive pair orbit is uniformly distributed
+modulo $\mathbb Z^2$.
+Moreover, when $\varepsilon=-1$, the normalized even part
+\[
+ A_{\rm even}=\frac1{\sqrt\Delta}\sum_{n\ge1}\frac1{U_{2n}}
+\]
+has $(\beta^{2m}A_{\rm even},\beta^{2m+2}A_{\rm even})_{m\ge0}$
+uniformly distributed modulo $\mathbb Z^2$.
+For $\varepsilon=1$, put $\xi=\sum_{n\ge1}1/V_n$.
+The pairs $(\beta^m\xi,\beta^{m+1}\xi)$ tend to zero modulo
+$\mathbb Z^2$ along a set of natural density one. The full greedy
+base-$\beta$ expansion of $\xi$ has digit $0$ with natural frequency one,
+and $\xi$ is not normal in base $\beta$.
+\end{corollary}
+
+\begin{proof}[Proof idea]
+Geometric expansion turns each reciprocal sum into a Lambert series
+in base $\beta$ or $\beta^2$. Its main coefficients are divisor
+functions restricted to odd divisors and satisfy Theorem~\ref{thm:J};
+the factor $1/\sqrt\Delta$ is removed by an integral torus
+endomorphism. The remaining coefficient comes from a character
+modulo four; it has support of density zero and bounded mean, so its
+orbit tends to zero in density. For $\varepsilon=1$ this coefficient
+alone forms $\xi$, and the greedy digits of $\xi$ vanish wherever the
+orbit is small. Appendix~\ref{app:quadratic} gives the proof.
+\end{proof}
+
+The normal sums lie outside $\mathbb Q(\beta)$ by eventual
+periodicity in this field \cite[Th\'eor\`eme~V, p.~282]{BM86}.
+For $A_{\rm even}$ apply Lemma~\ref{lem:mme}(ii) in base $\beta^2$
+and use $\mathbb Q(\beta^2)=\mathbb Q(\beta)$.
+For $\varepsilon=-1$, $k=1$ gives the Fibonacci and Lucas sequences,
+and $k=2$ gives the Pell and Pell--Lucas sequences, with associated
+bases $(1+\sqrt5)/2$ and $1+\sqrt2$, respectively.
+
+For $\varepsilon=1$ and $k=3$, $\beta=\phi^2$ with
+$\phi=(1+\sqrt5)/2$, and $V_n=L_{2n}$. For all $k\ge3$,
+$\xi$ is transcendental by \cite[Theorem~3, p.~94]{DNNS98}.
+The corollary applies to $\xi_j=\sum_{n\ge1}1/V_{jn}$ in base
+$\beta^j$ with trace $V_j$, for every $j\ge1$.
+In base $\beta$ the coefficients of $\xi$ are
+$h(N)=\sum_{d\mid N,\ d\ {\rm odd}}\chi_4(d)$, where $\chi_4$ is the
+nonprincipal character modulo $4$ (Appendix~\ref{app:quadratic}).
+By Jacobi's two-square theorem \cite[Theorem~278]{HW08},
+$4h(N)=r_2(N)=\#\{(u,v)\in\mathbb Z^2:u^2+v^2=N\}$ for $N\ge1$.
+Thus
+$1+4\xi_j=\theta_3(\beta^{-j})^2$, where
+$\theta_3(q)=\sum_{\nu\in\mathbb Z}q^{\nu^2}$.
+At the algebraic nome $e^{\pi i\tau}=\beta^{-1}$,
+\cite[Theorem~1, p.~72]{ELT19} gives pairwise algebraic independence
+of the theta values over $\mathbb Q$. This property passes to
+their squares and hence to the $\xi_j$.
+
+\begin{corollary}[The golden base]\label{cor:golden}\label{cor:psi}\label{cor:tauphi}
+Put $\phi=(1+\sqrt5)/2$, and let $F_0=0$, $F_1=1$ and
+$F_{n+2}=F_{n+1}+F_n$. Each of
+\[
+ \psi=\sum_{n\ge1}\frac1{F_n},\qquad
+ \alpha_\tau=\sum_{n\ge1}\frac1{\phi^n-1}
+\]
+is normal in base $\phi$. Its greedy expansion has digits $0,1$, no
+two consecutive $1$'s, and every admissible word has its Parry
+frequency. In particular, the frequency of $1$ is
+\[
+ \frac1{\phi^2+1}=\frac{5-\sqrt5}{10}=0.2763\ldots.
+\]
+For either number $\alpha$, the pairs
+$(\{\phi^m\alpha\},\{\phi^{m+1}\alpha\})_{m\ge0}$ are uniformly
+distributed in $[0,1)^2$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:quadratic-reciprocals}, with $k=1$ and
+$\varepsilon=-1$, treats $\psi$; Corollary~\ref{cor:pisot-lambert}
+treats $\alpha_\tau$. Lemma~\ref{lem:mme}(ii) gives the pair
+formulation. For $\beta=\phi$, Parry's density is
+\[
+ \frac{1+\phi^{-1}\mathbf1_{[0,\phi^{-1})}(x)}{1+\phi^{-2}}.
+\]
+The digit $1$ is read on $[\phi^{-1},1)$, whose measure is
+$\phi^{-2}/(1+\phi^{-2})=1/(\phi^2+1)$.
+The greedy map sends this interval into $[0,\phi^{-1})$, so a $1$
+is followed by a $0$; Parry's admissibility criterion
+\cite[Theorem~3, p.~406]{Par60} gives exactly the binary words
+with no adjacent $1$'s.
+\end{proof}
+
+\begin{corollary}[Prime indices]\label{cor:prime-index}
+Let $k,\varepsilon,\beta,U_n,V_n$ be as in
+Corollary~\ref{cor:quadratic-reciprocals}, with either permitted
+sign, and let $\mathcal A$ be a set of primes. Each of
+$\sum_{p\in\mathcal A}1/U_p$ and $\sum_{p\in\mathcal A}1/V_p$ is
+normal in base $\beta$ if and only if $\sum_{p\in\mathcal A}1/p$
+diverges, and in that case it does not lie in $\mathbb Q(\beta)$. In
+particular, with the Lucas numbers $L_0=2$, $L_1=1$,
+$L_{n+2}=L_{n+1}+L_n$, the sums $\sum_p1/F_p$ and $\sum_p1/L_p$ over
+all primes are normal in base $\phi$ and do not lie in
+$\mathbb Q(\sqrt5)$.
+Moreover, for every Pisot number $\beta>1$ and every set of primes
+$\mathcal A$, the number $\sum_{p\in\mathcal A}(\beta^p+1)^{-1}$ is
+normal in base $\beta$ exactly when $\sum_{p\in\mathcal A}1/p$
+diverges. The same conclusions hold if the prime-index set $\mathcal A$
+is replaced throughout by any $A\subset\mathbb N$ with
+$\sum_{a\in A\triangle\mathcal A}1/a<\infty$, with the criterion still
+expressed in terms of $\mathcal A$.
+\end{corollary}
+
+\begin{proof}[Proof idea]
+Over odd primes the reciprocal sums are Lambert series whose
+coefficients are additive functions counting the primes of
+$\mathcal A$ that divide the exponent, multiplied by the periodic
+factor $\ind_{\rm odd}$, $\chi_4$ or $(-1)^{N-1}$. These factors do
+not vanish on residues prime to their period, so
+Theorem~\ref{thm:addpisot-twist} applies. The prime $2$ adds rational
+terms, and a thin change of indices is removed by periodic
+approximation. Appendix~\ref{app:quadratic} gives the proof.
+\end{proof}
+
+Duverney, Suzuki and Tachiya \cite{DST20} proved that
+$\sum_\ell1/F_{n_\ell}$, $\sum_\ell1/L_{n_\ell}$ and $1$ are linearly
+independent over $\mathbb Q(\sqrt5)$ for pairwise coprime odd indices
+with convergent reciprocal sum. In Example~1.3 of their preprint they
+recorded that irrationality was unknown for the sums over all primes.
+Corollary~\ref{cor:prime-index} gives normality for the full prime
+sums. Combining the two results places each sum outside
+$\mathbb Q(\sqrt5)$ for every infinite set of primes. Since the
+$j$th element $n_j$ of such a set is at least the $j$th prime, this
+covers prime indices in the variant $n_j/j\to\infty$ of
+Erd\H{o}s Problem~267 on the irrationality of $\sum_j1/F_{n_j}$.
+
+\subsection{Further questions}\label{ssec:further-questions}
+As noted in the introduction, $E(\beta)$ and $\mathcal L_\beta(2)$ are
+values at $q=1/\beta$ of $q$-analogues of weight one. Each has
+companions of higher weight, obtained by inserting the factor
+$n^{s-1}$: the $q$-zeta values
+$\zeta_q(s)=\sum_{n\ge1}n^{s-1}q^n/(1-q^n)
+=\sum_{n\ge1}\sigma_{s-1}(n)q^n$ \cite[Section~1]{KRZ06} in the first
+case and $\sum_{n\ge1}n^{s-1}/(\beta^n+1)$ in the second; the ideal
+series of Corollary~\ref{cor:galois} have companions of the same kind.
+Two parameters lead beyond the results of this paper.
+
+\emph{The weight.} Is
+$\sum_{n\ge1}n/(B^n-1)=\sum_{n\ge1}\sigma(n)B^{-n}$ normal in base
+$B$ for every integer $B\ge2$? The method of this paper follows where
+a single coefficient lands. For each fixed integer $s\ge2$ the coefficient
+$\sigma_{s-1}(n)$ has about $(s-1)\log_Bn$ digits, so the digit strings
+of about that many consecutive summands overlap before carrying. The same
+question arises for the other families.
+
+\emph{The base.} The proofs use the Pisot property at the two places
+named at the beginning of Section~\ref{sec:pisot}; neither step applies
+as it stands beyond Pisot bases, for instance to Salem numbers, which
+have conjugates on the unit circle. In Pisot bases
+$q=1/\beta$ is at most $0.7548\ldots$, the reciprocal of the smallest
+Pisot number \cite{Siegel44}; whether Salem numbers come arbitrarily
+close to $1$ is a case of Lehmer's problem \cite[Section~2]{Smyth15}.
+The Tribonacci constant is a Pisot number, but the reduction to Lambert
+series in Section~\ref{ssec:quadratic-proof} uses that the second root
+is $\pm1/\beta$ and is not available for the reciprocal sum
+$\sum_{n\ge1}1/T_n$ of the Tribonacci numbers ($T_0=0$, $T_1=T_2=1$);
+we do not know its digit statistics in that base.
+
+\emph{Mixed coefficients.} By Corollary~\ref{cor:pisot-lambert-complete}
+and Lemma~\ref{lem:normal-transfers}\textup{(b)},
+no $E(2^p)$ is normal in base two. Nevertheless
+$\sum_pE(2^p)=\sum_{n\ge1}\omega(n)/(2^n-1)$ and
+$\sum_{n\ge1}\Omega(n)/(2^n-1)$ are normal in base two, and so is
+$\sum_{p\in Q}E(2^p)$ for every set of primes $Q$ carrying a positive
+proportion of the reciprocal prime sum, for instance the primes
+$p\equiv1\pmod4$ (Corollary~\ref{cor:lattice-lambert}). Their
+coefficients, for instance $\sum_{d\mid n}\Omega(d)=\tfrac12\Omega(n)\tau(n)$,
+multiply the resonant divisor count of $E(2)$ by an additive factor,
+which supplies the scatter. Neither
+Theorem~\ref{thm:main-multiplicative} nor Theorem~\ref{thm:main-profile}
+applies, and Proposition~\ref{prop:lattice-profile} extends the exchange
+argument with the heights as cards. Which property of such mixed
+coefficients decides normality?
+
+\emph{Rigidity.} Theorem~\ref{thm:main-multiplicative} parallels the
+rigidity theorems for multiplication by independent integers $a,b$ on
+the circle; Lagarias drew a related analogy between Bailey--Crandall's
+Hypothesis~A and Furstenberg's measure conjecture \cite[Section~6]{Lag01}.
+Furstenberg proved that every infinite closed set invariant
+under both maps is the whole circle \cite{Furst67}. For a probability
+measure invariant under both maps, ergodic under their joint action and
+of positive entropy under one map, Rudolph proved that the measure is
+Lebesgue when $(a,b)=1$ \cite{Rud90}; Johnson removed the coprimality
+assumption \cite{John92}. For a $\times a$-invariant ergodic probability
+measure of positive entropy, almost every point is normal in base $b$:
+Host proved this for $(a,b)=1$ \cite{Host95}, Lindenstrauss when
+$a\nmid b^k$ for every $k\ge1$ \cite[Theorem~3.2]{Lind01}, and Hochman
+and Shmerkin for all independent $a,b$ \cite[Theorem~1.10]{HS15}.
+Host relates entropy to conservativity under translations by $a$-adic
+rationals \cite[Abstract]{Host95}; Lindenstrauss uses $p$-adic foliations and estimates in
+residue classes \cite[Sections~2--3]{Lind01}.
+Our exchange proof concerns explicit numbers. It uses the rotation by
+$\log_aB$, also present in Hochman's proof \cite[Section~4.2]{Hoch22},
+with a quantitative Diophantine bound from \cite{BW}, as in the second
+proof of \cite[Theorem~1.4]{BLMV09}. It also gives Parry-genericity in
+Pisot bases (Theorem~\ref{thm:main-pisot}); the criterion in
+\cite[Theorem~1.10]{HS15} applies to Pisot bases as well.
+
+For ideal Lambert series, Theorem~\ref{thm:fields} identifies the same
+algebraic condition: $E_K(B)$ is normal precisely when $B$ and the
+\emph{unramified} prime values $1+\#X^\sigma$, with $1$ omitted,
+generate a non-lacunary semigroup. For $g\in\mathcal M_a^*$ and
+independent $a,B$, Theorem~\ref{thm:rate} gives a bound $O(\nu^{-\gamma}(\log\nu)^{1/3})$ for word-frequency errors,
+uniformly in word length, where $\nu=\log A(Y)$ and
+$\gamma=\delta_F/[3(1+\delta_F)]$. For
+$A(Y)\asymp\log\log Y$, this is
+$O((\log\log\log Y)^{-\gamma}(\log\log\log\log Y)^{1/3})$;
+it is in particular a bound by every smaller negative power of the
+triple logarithm. A triple logarithm also occurs in the covering-radius
+bound for finite rational $\times a,\times b$ orbits in
+\cite[Theorem~1.10]{BLMV09}.

@@ -1,0 +1,132 @@
+\section{The profile criterion}\label{sec:additive}
+
+For Theorem~\ref{thm:main-profile} use $u(n)=\psi(f(n))$, with
+$f=\omega,\Omega$ and integer profile $\psi$. The growth bound in
+Appendix~\ref{app:profile-comparison} places the regular profiles
+below in $\mathcal A$. On a dyadic block, $f$ has bulk width about
+$\sqrt{\log\log n}$ around $\log\log n$. Normality holds exactly
+when the profile's absolute variation over that width tends to
+infinity (Figure~\ref{fig:profile-threshold}).
+We write $e(x)=e^{2\pi ix}$ and
+$\Delta\psi(v,w)=|\psi(w)-\psi(v)|$.
+
+\subsection{The criterion}
+
+\begin{theorem}[Profile criterion]\label{thm:K}
+Let $f=\omega$ or $f=\Omega$, and let $\psi:\Z_{\ge0}\to\Z$ be monotone on
+$[x_\psi,\infty)$. Suppose there are constants $c>0$ and $\Gamma\ge1$
+and, for every integer $v\ge x_\psi$, a number $s_v\ge0$ such that
+\begin{equation}\label{K:slope}
+ \frac{s_v}\Gamma\,(w'-v')-1\le\Delta\psi(v',w')\le\Gamma\,s_v\,(w'-v')+1
+ \qquad\text{for all integers }v\le v'<w'\le v+c\sqrt v.
+\end{equation}
+Then for every integer $B\ge2$ the number $\sum_{n\ge1}\psi(f(n))B^{-n}$ is
+normal in base $B$ if and only if
+\[
+ s_v\sqrt v\longrightarrow\infty\quad(v\to\infty),\qquad\text{equivalently}\qquad
+ \bigl|\psi(v+\lfloor\sqrt v\rfloor)-\psi(v)\bigr|\longrightarrow\infty .
+\]
+Thus, for a fixed profile $\psi$, the family
+$\alpha_B=\sum_{n\ge1}\psi(f(n))B^{-n}$ is normal in its respective
+bases either for every integer $B\ge2$ or for none.
+\end{theorem}
+
+Condition \eqref{K:slope} makes the profile linear on
+$[v,v+c\sqrt v]$, up to $\Gamma$ and rounding, without a positive
+lower slope bound. Its lower inequality prevents concentration;
+large total increase alone does not, as $2^x$ illustrates.
+Comparing overlapping windows in Appendix~\ref{app:profile-comparison}
+propagates the bounds across boundedly many windows when
+$s_v\sqrt v\to\infty$, proves the equivalence in Theorem~\ref{thm:K},
+and gives $|\psi(n)|\le C_\psi2^n$, hence $\psi\circ f\in\mathcal A$.
+
+\begin{lemma}[Floors of smooth profiles]\label{lem:floors}
+Let $\varphi:[x_\varphi,\infty)\to\mathbb R$ be differentiable with
+$\varphi'>0$, and suppose that for some constants $c>0$ and
+$G\ge1$: $\varphi'(x')\le G\varphi'(x)$ for all $x,x'\ge x_\varphi$ with
+$|x-x'|\le c\sqrt x$. Define $\psi(k)=\lfloor\varphi(k)\rfloor$ for integers
+$k\ge x_\varphi$, and assign arbitrary integer values at the finitely
+many remaining nonnegative integers. Then $\psi$ satisfies the
+hypotheses of Theorem~\ref{thm:K} with $\Gamma=G$ and $s_v=\varphi'(v)$.
+Thus $\sum_n\psi(f(n))B^{-n}$ is normal in base $B$ if and
+only if $\varphi'(v)\sqrt v\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The profile is eventually non-decreasing. For
+$v\le v'<w'\le v+c\sqrt v$, the mean value theorem gives
+$\varphi(w')-\varphi(v')=(w'-v')\varphi'(\xi)$, with
+$\xi\in[v,v+c\sqrt v]$. Since $|\xi-v|\le c\sqrt v\le c\sqrt\xi$,
+both comparisons apply:
+$\varphi'(v)/G\le\varphi'(\xi)\le G\varphi'(v)$.
+The floor-error difference has modulus less than $1$, proving
+\eqref{K:slope}. Appendix~\ref{app:profile-comparison} supplies the
+$\mathcal A$ growth bound, also after arbitrary initial values.
+For $v=\lfloor x\rfloor$, similarly
+$G^{-1}\varphi'(v)\le\varphi'(x)\le G\varphi'(v)$; since
+$\sqrt{x}/\sqrt v\to1$, the integer and real divergence criteria agree.
+\end{proof}
+
+\begin{corollary}[Examples]\label{cor:sqrt}
+Let $f=\omega$ or $f=\Omega$. Any unspecified value of the profile at
+$0$ is assigned an arbitrary integer.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\sum_n\psi(f(n))B^{-n}$ is normal in every base $B\ge2$ for every
+nonconstant integer-valued polynomial $\psi$ and for
+$\psi=\lfloor\varphi\rfloor$ with $\varphi(x)=cx$ ($c>0$ real),
+$x\log x$, $Cx^{c}$ ($c>1/2$, $C>0$), $\sqrt x\,\log(2+x)$ and
+$\sqrt x\,\log\log(e^{e}+x)$.
+\item It is not normal in any base $B\ge2$ for
+$\psi=\lfloor\varphi\rfloor$ with $\varphi(x)=Cx^{c}$ ($c\le1/2$,
+$C>0$) and with $\varphi(x)=\log(1+x)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For the increasing smooth profiles, $\varphi'$ varies by a factor at
+most $2$ over windows of
+length $x^{2/3}$ for large $x$, hence also over $\sqrt x$-windows,
+so Lemma~\ref{lem:floors} applies with $c=1$, $G=2$, and $\varphi'(v)\sqrt v$ tends to infinity in (a) and stays bounded
+for the positive powers and the logarithm in (b). For $c\le0$ the integer
+profile on positive integers is eventually constant, so
+Theorem~\ref{thm:K} applies directly with $s_v=0$. A polynomial $P$ of degree $k\ge1$ with positive leading
+coefficient is its own $\varphi$ on the integers. If the leading
+coefficient is negative, apply this to $-P$; the hypotheses and the
+conclusion of Theorem~\ref{thm:K} do not change under $\psi\mapsto-\psi$.
+\end{proof}
+
+For $\lfloor C\sqrt x\rfloor$ with large $C$ no single value of the
+coefficient is dominant on the bulk, and the number is still not normal.
+The last example of (a) has only about $\log\log\log\log n$ values on the
+bulk.
+
+\begin{figure}[t]
+\centering
+\input{figures/profile_threshold}
+\caption{The threshold of Theorem~\ref{thm:K}, schematically, at
+$\lambda=400$. On a dyadic block the values of $\omega(n)$ fill a window
+of width about $\sqrt\lambda$ around $\lambda=\log\log n$ (shaded). The
+profile $\lfloor v^{3/4}\rfloor$ rises by about $\lambda^{1/4}$ across one
+standard deviation and gives a normal number; $\lfloor v^{1/2}\rfloor$
+takes boundedly many values on the bulk and does not. Both profiles
+are shifted to vanish at $v=\lambda$.}\label{fig:profile-threshold}
+\end{figure}
+
+\begin{remark}\label{rem:additive}
+\emph{(i)} For $\psi(x)=x$ this is the normality of
+$\sum_n\omega(n)B^{-n}$ and $\sum_n\Omega(n)B^{-n}$ in base $B$,
+also obtained, with its additive prime-set extension, from
+Theorem~\ref{thm:addpisot}.
+\emph{(ii)} Not covered are profiles that violate \eqref{K:slope}:
+irregular profiles, profiles that are not eventually monotone, and signed profiles
+such as $(-1)^xx$.
+\end{remark}
+
+\emph{Plan of the proof.} For spread tending to infinity, one central Poisson
+count per pivot gives the atom bound of the frame. Only the encoding of
+the remainder changes: at small slope its correction after applying
+$\psi$ has entropy $o(1)$ per coefficient; at larger slope the original
+arithmetic remainder is cheap after averaging the read offsets
+(Appendix~\ref{ssec:positive}). For the converse, a rational diagonal
+limit of the profiles and a shift of the scale give a nonzero Weyl
+average (Appendix~\ref{ssec:bounded}).

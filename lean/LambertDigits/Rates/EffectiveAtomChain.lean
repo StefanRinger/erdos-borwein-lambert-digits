@@ -1,0 +1,109 @@
+import LambertDigits.Normality.Divergence.Exponential.ConcreteAtomChain
+import LambertDigits.Rates.EffectiveRowsAtoms
+
+namespace LambertDigits.Rates.EffectiveAtoms.ModelData
+open LambertDigits.Normality.Divergence LambertDigits.Normality.Divergence.Exponential LambertDigits.Normality.Divergence.Exponential.ModelData
+
+noncomputable section
+open Finset LambertDigits.Resonance.ZeroBlocks LambertDigits.Digits.Foundation.PoissonCells LambertDigits.Digits.Foundation.EntropyTransfer
+open LambertDigits.Resonance.Geometry.Converse
+open scoped Classical
+
+variable {a : ℕ} {d : MStarDataDiv a} (C : LambertDigits.Normality.Divergence.Exponential.ModelData d)
+
+structure ExplicitActualAtomChain (B Y s : ℕ) (w : C.Remainder Y s) (angle : ℝ)
+    (hangle : 0 < angle) (vbar : ℤ) (L0 k : ℕ) (τ : ℝ) (x₀ : C.Source Y)
+    (ktype c₀ : ℝ) (ha : 1 < (a : ℝ)) (hk : 2 ≤ ktype) (hc₀ : 0 < c₀)
+    (htype : ∀ p : ℤ, ∀ q : ℕ, 1 ≤ q →
+      c₀ * (q : ℝ) ^ (-ktype) ≤ |angle - (p : ℝ) / q|) where
+  R : ℕ
+  cell : Fin R → C.ActualCell Y angle
+  rank : ∀ i, C.ActualCellSites Y s w angle vbar L0 (cell i)
+  opened : Fin R → ∀ c, Finset (C.ActualCellSites Y s w angle vbar L0 c)
+  length_eq : R = ∑ r : C.Dilation Y, C.actualRowPivotCount Y s w angle vbar L0 k τ x₀ r
+  rank_not_opened : ∀ i, rank i ∉ opened i (cell i)
+  opened_mono : ∀ i j, j.val < i.val → ∀ c, opened j c ⊆ opened i c
+  earlier_opened : ∀ i j, j.val < i.val → rank j ∈ opened i (cell j)
+  window_large : ∀ c : C.ActualCell Y angle, LambertDigits.Rates.explicitMantissaThreshold ktype c₀ ≤
+    cellWindowLength angle (C.mean Y) vbar (poissonCellHeight (C.mean Y)) c.2
+  free_cards : ∀ i r, r ∉ opened i (cell i) →
+    gridCellLower (poissonCellHeight (C.mean Y)) (cell i).2 -
+        2 * (poissonCellHeight (C.mean Y) : ℝ) ≤
+          (C.actualCellHeight Y s w angle vbar L0 x₀ (cell i) r : ℝ) ∧
+    (C.actualCellHeight Y s w angle vbar L0 x₀ (cell i) r : ℝ) ≤
+      gridCellLower (poissonCellHeight (C.mean Y)) (cell i).2 +
+        (poissonCellHeight (C.mean Y) : ℝ)
+  H : Fin R → ℝ
+  tail : Fin R → ℝ
+  gap : ∀ i, H i + tail i <
+    1 / |(d.coeff 1 : ℝ)| - (1 / (B : ℝ) ^ C.L Y) / |(d.coeff 1 : ℝ)|
+  values_le : ∀ i u, (a : ℝ) ^ C.actualCellHeight Y s w angle vbar L0 x₀ (cell i) (rank i) *
+    C.actualMemberMantissa Y s w angle vbar L0 (cell i) u ≤ H i
+  hidden_le : ∀ i σ, towerHiddenValue (C.ActualCellSites Y s w angle vbar L0)
+    Prod.fst (a : ℝ) (fun v => C.actualCellHeight Y s w angle vbar L0 x₀ v.1 v.2)
+    (C.actualMemberMantissa Y s w angle vbar L0) (opened i) ⟨cell i, rank i⟩ σ ≤ tail i
+  width_le : ∀ i,
+    ((1 / (B : ℝ) ^ C.L Y) / |(d.coeff 1 : ℝ)| + tail i) /
+        (a : ℝ) ^ C.actualCellHeight Y s w angle vbar L0 x₀ (cell i) (rank i) ≤
+      (a : ℝ) ^ (-(L0 : ℝ)) * Real.log a * cellWidth ktype
+        (cellWindowLength angle (C.mean Y) vbar (poissonCellHeight (C.mean Y)) (cell i).2)
+  budget_le : ∀ i, Real.exp 7 *
+    (4 * (cellWindowLength angle (C.mean Y) vbar (poissonCellHeight (C.mean Y)) (cell i).2 : ℝ) *
+      cellWidth ktype (cellWindowLength angle (C.mean Y) vbar
+        (poissonCellHeight (C.mean Y)) (cell i).2)) /
+    ((Fintype.card (C.ActualCellSites Y s w angle vbar L0 (cell i)) -
+      (opened i (cell i)).card : ℕ) : ℝ) ≤ C.theta Y
+
+/-- Paper: X:atom, exact atom bound on the actual full raw fiber from its concrete card chain.
+-/
+theorem actual_raw_atom_of_explicit_chain {B : ℕ} (hB : 0 < B)
+    (Y s : ℕ) (w : C.Remainder Y s) (angle : ℝ) (hangle : 0 < angle)
+    (vbar : ℤ) (L0 k : ℕ) (τ : ℝ) (x₀ : C.Source Y)
+    (ktype c₀ : ℝ) (ha : 1 < (a : ℝ)) (hk : 2 ≤ ktype) (hc₀ : 0 < c₀)
+    (htype : ∀ p : ℤ, ∀ q : ℕ, 1 ≤ q →
+      c₀ * (q : ℝ) ^ (-ktype) ≤ |angle - (p : ℝ) / q|)
+    (hlog : Real.log a * angle = Real.log B)
+    (hμ : 36 ≤ C.mean Y) (hH : 0 < poissonCellHeight (C.mean Y))
+    (hθ : 0 < C.theta Y)
+    (K : ExplicitActualAtomChain C B Y s w angle hangle vbar L0 k τ x₀ ktype c₀ ha hk hc₀ htype)
+    (word : JointWordAlphabet B (C.L Y) (C.D Y)) :
+    weightedEventMass (C.reference Y)
+      {x | C.actualRawProtocol Y s w angle vbar L0 x =
+        C.actualRawProtocol Y s w angle vbar L0 x₀ ∧ C.code hB Y s w x = word} ≤
+      weightedEventMass (C.reference Y)
+        {x | C.actualRawProtocol Y s w angle vbar L0 x =
+          C.actualRawProtocol Y s w angle vbar L0 x₀} *
+        Real.exp (-C.score Y (C.actualPivotCounts Y s w angle vbar L0 k τ x₀)) := by
+  let G := C.actualCellReadGeometry Y s w angle vbar L0 hH
+  let q := C.actualCellHeight Y s w angle vbar L0 x₀
+  let e := C.actualCellExponent Y s w angle vbar L0
+  let j₀ := fun c : C.ActualCell Y angle =>
+    cellWindowStart angle (C.mean Y) vbar (poissonCellHeight (C.mean Y)) c.2
+  let Δ := fun c : C.ActualCell Y angle =>
+    cellWindowLength angle (C.mean Y) vbar (poissonCellHeight (C.mean Y)) c.2
+  have h := LambertDigits.Rates.EffectiveAtoms.CellReadGeometry.actual_row_words_raw_fiber_atom_explicit G hB (C.L Y) ha hk hc₀ hlog htype hμ vbar
+    (fun c => gridCellLower (poissonCellHeight (C.mean Y)) c.2) e q
+    (C.coefficient Y s w) (fun _ => (d.coeff 1 : ℝ))
+    (fun _ => exceptional_constant_ne_zero d)
+    (fun c u => (C.actualCellExponent_spec Y s w angle vbar L0 c u).1)
+    (outsideCounts (C.ActualCellSites Y s w angle vbar L0)
+      (C.actualCellLocation Y s w angle vbar L0) x₀) word
+    K.cell K.rank K.opened K.rank_not_opened K.opened_mono K.earlier_opened
+    j₀ Δ (C.actualCellExponentProfile Y s w angle vbar L0)
+    (C.actualCellIndex Y s w angle hangle vbar L0)
+    (C.actualCellIndex_injective Y s w angle hangle vbar L0)
+    (C.actualCellIndex_spec Y s w angle hangle vbar L0)
+    (C.actualCellExponentProfile_spec Y s w angle vbar L0) K.window_large
+    (fun _ => (a : ℝ) ^ (-(L0 : ℝ)))
+    (fun _ => Real.rpow_pos_of_pos (by linarith : 0 < (a : ℝ)) _)
+    (fun c j hj => (C.actualCellMantissa_bounds Y s w angle vbar L0 ha c _).1)
+    (C.actualCellIndex_in_paperCell Y s w angle hangle vbar L0)
+    K.free_cards K.H K.tail K.gap K.values_le K.hidden_le K.width_le
+    (C.theta Y) hθ.le K.budget_le
+  rw [C.actualPivotScore_pow Y s w angle vbar L0 k τ x₀ hθ K.R K.length_eq] at h
+  exact h
+
+#print axioms actual_raw_atom_of_explicit_chain
+
+end
+end LambertDigits.Rates.EffectiveAtoms.ModelData

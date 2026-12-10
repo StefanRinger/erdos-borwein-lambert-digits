@@ -1,0 +1,32 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw,rounded corners=2pt,align=center,inner sep=5pt,
+ text width=43mm,font=\footnotesize},
+ link/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (sieve) at (0,0) {Sieve with relative error\\Lemma~\ref{lem:sieve}};
+\node[box] (model) at (5.2,0) {Prime model and remainder\\Lemma~\ref{lem:model}};
+\node[box] (as) at (10.4,0) {Correlations and distance\\Theorem~\ref{thm:AS}, Proposition~\ref{prop:half-import}};
+\node[box] (zero) at (0,-1.9) {Zero blocks, Theorem~\ref{thm:zero}\\\textbf{C}(ii)};
+\node[box] (count) at (5.2,-1.9) {Counting theorem\\Theorem~\ref{thm:inc-array}};
+\node[box] (pairs) at (10.4,-1.9) {Matching upper pair count\\Proposition~\ref{prop:res-collision-upper}};
+\node[box] (norm) at (0,-4.1) {Entropy frame\\Proposition~\ref{prop:frame},\\Theorems~\ref{thm:I}, \ref{thm:J}, \ref{thm:addpisot}, \ref{thm:K}\\\textbf{C}(i), \textbf{D}, \textbf{E}};
+\node[box] (lower) at (5.2,-4.1) {Void and collision bounds\\Proposition~\ref{prop:arith-interface}(i),(iii)\\\textbf{B}(i)};
+\node[box] (law) at (10.4,-4.1) {Poisson heights, carry laws\\Theorems~\ref{thm:res-digits}, \ref{thm:res-general}, \ref{thm:additive-shift}\\\textbf{A}, \textbf{B}(ii), \textbf{C}};
+\draw[link] (sieve)--(model);
+\draw[link] (sieve)--(zero);
+\draw[link] (model.south west)--(norm.north east);
+\draw[link] (model)--(count);
+\draw[link] (as)--(pairs);
+\draw[link] (model.east)--(pairs.north west);
+\draw[link] (count)--(lower);
+\draw[link] (count.east)--(law.north west);
+\draw[link] (pairs)--(law);
+\end{tikzpicture}
+\caption{The dependencies of the main theorems (bold letters). The
+lower bounds use the middle column alone. The upper pair estimate
+gives the finite Poisson laws, which pass to natural word frequencies
+after the carry transfer. The normality proofs use the same prime
+model in the entropy frame; the zero blocks need only the sieve.}
+\label{fig:proof}\label{fig:resonant-dependencies}
+\end{figure}
